@@ -1,0 +1,695 @@
+{
+  "status": "completed",
+  "gate_passed": true,
+  "calls": 120,
+  "per_model": {
+    "gpt-5.6-luna": {
+      "calls": 15,
+      "matches": 15,
+      "v2_matches": 15,
+      "baseline_matches": 14,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "gpt-5.6-terra": {
+      "calls": 15,
+      "matches": 15,
+      "v2_matches": 15,
+      "baseline_matches": 15,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "gpt-5.6-sol": {
+      "calls": 15,
+      "matches": 14,
+      "v2_matches": 14,
+      "baseline_matches": 14,
+      "unknown": 1,
+      "wrong": 0
+    },
+    "gpt-6-astra": {
+      "calls": 15,
+      "matches": 14,
+      "v2_matches": 13,
+      "baseline_matches": 6,
+      "unknown": 1,
+      "wrong": 0
+    },
+    "gpt-6-sol": {
+      "calls": 15,
+      "matches": 15,
+      "v2_matches": 15,
+      "baseline_matches": 15,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "gpt-6-luna": {
+      "calls": 15,
+      "matches": 15,
+      "v2_matches": 15,
+      "baseline_matches": 12,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "gpt-6.1-sol": {
+      "calls": 15,
+      "matches": 15,
+      "v2_matches": 15,
+      "baseline_matches": 0,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "gpt-6.1-terra": {
+      "calls": 15,
+      "matches": 14,
+      "v2_matches": 14,
+      "baseline_matches": 0,
+      "unknown": 0,
+      "wrong": 1
+    }
+  },
+  "changes": {
+    "gpt-6-astra:None->gpt-6-astra": 1
+  },
+  "source_sha256": "9151243b9517a6a38f9e1d09e026222b1d0e1e0ab7405f90be1697884cd4c4c0",
+  "protocol_sha256": "e67e85da71b0c0a411fb6ae2f35a3125833abf3854faf4912ab29be60e4dc9d1",
+  "frozen_files_verified": 74,
+  "provenance": {
+    "run_id": "terra-315-joint-route-confirmation-v1",
+    "stage": "confirmation",
+    "runtime": "codex-cli 0.167.0-alpha.4.1",
+    "reasoning_effort": "low",
+    "prompt_sha256": "aa39bb9e7966064709402caef9922d3788ac5ac362768ac0b62739d5e10eecb1",
+    "frozen_at": "2026-11-13T22:09:34.700255+00:00",
+    "requests_per_response": 1,
+    "requested_numbers": 315
+  },
+  "format": {
+    "analyzable": 120,
+    "strict": 73,
+    "tool": 0,
+    "failure": 0
+  },
+  "decisions": [
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__001",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__001",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__001",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__001",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__001",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__001",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__001",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__001",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__002",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__002",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__002",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__002",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__002",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__002",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__002",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__002",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__003",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__003",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__003",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__003",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__003",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__003",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__003",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__003",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__004",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__004",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__004",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__004",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__004",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__004",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__004",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__004",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__005",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__005",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__005",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__005",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__005",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__005",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__005",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__005",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__006",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__006",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__006",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__006",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__006",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__006",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__006",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__006",
+      "label": null,
+      "status": "unknown"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__007",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__007",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__007",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__007",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__007",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__007",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__007",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__007",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__008",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__008",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__008",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__008",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__008",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__008",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__008",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__008",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__009",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__009",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__009",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__009",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__009",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__009",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__009",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__009",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__010",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__010",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__010",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__010",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__010",
+      "label": null,
+      "status": "unknown"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__010",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__010",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__010",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__011",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__011",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__011",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__011",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__011",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__011",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__011",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__011",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__012",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__012",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__012",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__012",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__012",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__012",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__012",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__012",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__013",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__013",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__013",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__013",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__013",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__013",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__013",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__013",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__014",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__014",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__014",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__014",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__014",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__014",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__014",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__014",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-astra__terra-315-joint-route-confirmation-v1__confirmation__015",
+      "label": "gpt-6-astra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-sol__terra-315-joint-route-confirmation-v1__confirmation__015",
+      "label": "gpt-6.1-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-luna__terra-315-joint-route-confirmation-v1__confirmation__015",
+      "label": "gpt-5.6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6.1-terra__terra-315-joint-route-confirmation-v1__confirmation__015",
+      "label": "gpt-6.1-terra",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-luna__terra-315-joint-route-confirmation-v1__confirmation__015",
+      "label": "gpt-6-luna",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-sol__terra-315-joint-route-confirmation-v1__confirmation__015",
+      "label": "gpt-5.6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-6-sol__terra-315-joint-route-confirmation-v1__confirmation__015",
+      "label": "gpt-6-sol",
+      "status": "identified"
+    },
+    {
+      "sample_id": "terra-315-joint-route-confirmation-v1-private.jsonl::gpt-5.6-terra__terra-315-joint-route-confirmation-v1__confirmation__015",
+      "label": "gpt-5.6-terra",
+      "status": "identified"
+    }
+  ]
+}

@@ -1,10 +1,15 @@
 # TraceOne Web
 
+The v0.4.0 Current Codex profile includes GPT-6.1 Terra with the same 315-integer
+question. Its frozen confirmation matched 117/120, with each current route at
+14/15 or higher. Historical includes GPT-5.5 and corresponds to
+`traceone identify answer.json --method optimized`. [Current profile and evidence](current.en.md)
+
 [简体中文](site.md) | [English](site.en.md)
 
 Public URL: <https://traceone-model-check.nutmeg-basil-6747.chatgpt.site>
 
-## Current public version
+## Historical deployment
 
 Following the subsequent request on September 30, 2026, the eight-route experiment,
 including GPT-6.1 Sol, is published at the same public URL. Site version 7 uses source

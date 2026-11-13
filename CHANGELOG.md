@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-11-13
+
+- Added GPT-6.1 Terra using the same one-question, 315-integer format.
+- Frozen confirmation reached 117/120 on eight current Codex routes, with at least 14/15 per route. The v0.3.0 classifier matched 76/120 on the same responses.
+- Retained the v0.3.0 classifier and GPT-5.5 through the Historical web profile and `--method optimized`.
+- Published the complete confirmation data with private collector fields removed, and documented the reference and synthetic rejection checks.
+
 ## Website synchronization — 2026-09-30
 
 - Published the same frozen eight-route experiment to the existing public Site,

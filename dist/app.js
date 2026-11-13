@@ -4,6 +4,9 @@ import {
   loadArtifacts,
   targetRelativeWeights,
 } from "./traceone.js";
+import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
+
+const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra"];
 
 const copyButton = document.querySelector("#copyPrompt");
 const promptText = document.querySelector("#promptText");
@@ -17,6 +20,7 @@ const degradationModeButton = document.querySelector("#degradationMode");
 const modeSwitch = document.querySelector("#modeSwitch");
 const expectedModelField = document.querySelector("#expectedModelField");
 const expectedModelSelect = document.querySelector("#expectedModel");
+const profileSelect = document.querySelector("#profileSelect");
 const identityPrompt = promptText.textContent.replace(/\s+/g, " ").trim();
 const MODEL_DISPLAY_NAMES = {
   "gpt-5.5": "GPT-5.5",
@@ -27,6 +31,7 @@ const MODEL_DISPLAY_NAMES = {
   "gpt-6-sol": "GPT-6 Sol",
   "gpt-6-luna": "GPT-6 Luna",
   "gpt-6.1-sol": "GPT-6.1 Sol",
+  "gpt-6.1-terra": "GPT-6.1 Terra",
 };
 
 const copy = {
@@ -39,7 +44,7 @@ const copy = {
     aboutNav: "关于",
     pageTitle: "一次提问<br />看见模型的行为指纹",
     introCopy: "分析在你的浏览器中完成，不会上传回答。",
-    routeNotice: "八模型实验版已包含 GPT-6.1 Sol。请使用下方最新版 315 数字问题；Astra 与 6.1 Sol 仍可能混淆，指纹结果不能单独证明模型身份或降智。",
+    routeNotice: "现已支持 GPT-6.1 Terra。当前配置按 Codex Low reasoning 验证。GPT-5.5 请选历史版。",
     modelSimilarityNote: "OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。",
     modelSimilaritySource: "官方说明",
     astraOverlapWarning: "GPT-6 Astra 与 GPT-6.1 Sol 的行为分布有重叠，这两类结果需要谨慎解释。",
@@ -74,7 +79,7 @@ const copy = {
     principle1Title: "一次响应",
     principle1Copy: "315 个微选择被装入一个严格的 JSON 响应。",
     principle2Title: "分层判断",
-    principle2Copy: "结合数字分布与重复、顺序特征，区分八条目标路由并检查支持范围。",
+    principle2Copy: "结合数字分布、重复和顺序特征判断路由，并检查回答是否落在模型的支持范围内。",
     principle3Title: "允许未知",
     principle3Copy: "证据不足时返回 unknown，而不是强行指定模型。",
     aboutPrefix: "TraceOne 建立在",
@@ -94,7 +99,10 @@ const copy = {
     format: "有效数字",
     margin: "适配间隔",
     support: "支持距离",
-    candidates: "八个候选",
+    candidates: "候选模型",
+    profile: "识别配置",
+    currentProfile: "当前 Codex",
+    historicalProfile: "历史版（含 GPT-5.5）",
     relativeOnly: "相对权重，仅用于可视化",
     warning: "行为指纹会随系统提示、推理强度、运行时和服务端更新漂移。结论表示统计相似性，不证明实际服务权重。",
     degradationWarning: "这里检测的是行为指纹是否与所选模型一致。不一致可提示路由变化或指纹漂移，但不能单独证明能力下降。",
@@ -121,7 +129,7 @@ const copy = {
     aboutNav: "About",
     pageTitle: "One question<br />See the model's behavioral trace",
     introCopy: "Analysis stays in your browser; the response is never uploaded.",
-    routeNotice: "The eight-model experiment includes GPT-6.1 Sol. Use the updated 315-choice question below. Astra and 6.1 Sol may still be confused; a fingerprint cannot establish model identity or degradation by itself.",
+    routeNotice: "GPT-6.1 Terra is now supported. The current profile was validated on Codex with Low reasoning. Use the historical profile for GPT-5.5.",
     modelSimilarityNote: "OpenAI states that GPT-6.1 Sol and GPT-6 Astra share data and training types and the same safeguards stack; this is a possible background factor for similar fingerprints, not evidence that it caused the overlap.",
     modelSimilaritySource: "Official source",
     astraOverlapWarning: "GPT-6 Astra and GPT-6.1 Sol have overlapping behavioral distributions; interpret these results cautiously.",
@@ -156,7 +164,7 @@ const copy = {
     principle1Title: "One response",
     principle1Copy: "315 micro-choices are packed into one strict JSON response.",
     principle2Title: "Layered decision",
-    principle2Copy: "Combine number distributions, repetition and order to separate eight routes and check target support.",
+    principle2Copy: "Use number distributions, repetition and order to identify a route and check its support.",
     principle3Title: "Unknown is valid",
     principle3Copy: "Return unknown when evidence is weak instead of forcing a label.",
     aboutPrefix: "TraceOne builds on the excellent open-source work of",
@@ -176,7 +184,10 @@ const copy = {
     format: "Usable numbers",
     margin: "Adapter margin",
     support: "Support distance",
-    candidates: "Eight candidates",
+    candidates: "Candidate models",
+    profile: "Identification profile",
+    currentProfile: "Current Codex",
+    historicalProfile: "Historical (includes GPT-5.5)",
     relativeOnly: "Relative weight, visualization only",
     warning: "Behavioral fingerprints can drift with system prompts, reasoning effort, runtime, and server updates. This is statistical similarity, not proof of served weights.",
     degradationWarning: "This checks whether the behavioral fingerprint matches the selected model. A mismatch can flag rerouting or drift, but cannot by itself prove a capability loss.",
@@ -251,6 +262,9 @@ function setLanguage(nextLanguage) {
   document.querySelector("#page-title").innerHTML = t.pageTitle;
   setText("introCopy", t.introCopy);
   setText("routeNotice", t.routeNotice);
+  setText("profileLabel", t.profile);
+  profileSelect.options[0].textContent = t.currentProfile;
+  profileSelect.options[1].textContent = t.historicalProfile;
   setText("modelSimilarityNote", t.modelSimilarityNote);
   setText("modelSimilaritySource", t.modelSimilaritySource);
   setText("copyKicker", t.copyKicker);
@@ -278,13 +292,19 @@ function updateInputStatus() {
   inputStatus.textContent = missingModel ? t.chooseModel : length ? t.input(length) : t.waiting;
 }
 
-function candidateWeights(result) {
+function candidateWeights(result, models) {
   const scores = result.adapter.adapterScores;
-  if (scores && Object.keys(scores).length) return targetRelativeWeights(scores);
+  if (scores && Object.keys(scores).length) {
+    if (models === TARGET_MODELS) return targetRelativeWeights(scores);
+    const peak = Math.max(...models.map((model) => scores[model] ?? -Infinity));
+    const weights = models.map((model) => Math.exp((scores[model] ?? -Infinity) - peak));
+    const total = weights.reduce((a, b) => a + b, 0);
+    if (total > 0) return weights.map((value) => value / total);
+  }
   const candidateMap = new Map(
     result.adapter.outerGuard.candidates.map((candidate) => [candidate.model, candidate.closedSetProbability]),
   );
-  const values = TARGET_MODELS.map((model) => candidateMap.get(model) ?? 0);
+  const values = models.map((model) => candidateMap.get(model) ?? 0);
   const total = values.reduce((sum, value) => sum + value, 0) || 1;
   return values.map((value) => value / total);
 }
@@ -311,7 +331,8 @@ function formatNumber(value, digits = 2) {
 
 function candidateMarkup(result) {
   const t = copy[language];
-  const weights = candidateWeights(result);
+  const models = result.historical || result.label === "gpt-5.5" ? TARGET_MODELS : DISPLAY_MODELS.filter((m) => m !== "gpt-5.5");
+  const weights = candidateWeights(result, models);
   const maximum = Math.max(...weights, 1e-12);
   return `
     <div class="distribution">
@@ -320,7 +341,7 @@ function candidateMarkup(result) {
         <span>${t.relativeOnly}</span>
       </div>
       <div class="candidate-list">
-        ${TARGET_MODELS.map((model, index) => {
+        ${models.map((model, index) => {
           const primary = model === (result.label ?? result.adapter.label) ? " primary" : "";
           const width = Math.max(3, (weights[index] / maximum) * 100);
           return `<div class="candidate-row${primary}">
@@ -355,9 +376,9 @@ function resultPresentation(result) {
     <span class="comparison-arrow" aria-hidden="true">→</span>
     <div><span>${t.predictedModel}</span><strong>${predictedName}</strong></div>
   </div>`;
+  const closelyRelated = ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra"];
   const ambiguousPair = expected !== result.label
-    && ["gpt-6-astra", "gpt-6.1-sol"].includes(expected)
-    && ["gpt-6-astra", "gpt-6.1-sol"].includes(result.label);
+    && closelyRelated.includes(expected) && closelyRelated.includes(result.label);
   if (!identified || ambiguousPair) {
     return {
       pillClass: " unknown",
@@ -433,7 +454,10 @@ async function runAnalysis(responseText) {
   resultPanel.innerHTML = `<div class="result-loading"><div><div class="loading-ring"></div><h2>${t.loadingTitle}</h2><p>${t.loadingCopy}</p></div></div>`;
   try {
     const artifacts = await loadArtifacts();
-    const result = identifyWithArtifacts(responseText, artifacts);
+    const historical = profileSelect.value === "historical";
+    const result = historical
+      ? { ...identifyWithArtifacts(responseText, artifacts), historical: true }
+      : identifyCurrentProfile(responseText, { ...artifacts, current: await loadCurrentProfile() });
     lastResult = result;
     if (mode === "identity" || expectedModelSelect.value) renderResult(result);
     else renderEmptyState();
@@ -493,6 +517,14 @@ expectedModelSelect.addEventListener("change", () => {
   updateInputStatus();
   if (lastResult && expectedModelSelect.value) renderResult(lastResult);
   else if (!expectedModelSelect.value) renderEmptyState();
+});
+profileSelect.addEventListener("change", () => {
+  const historical = profileSelect.value === "historical";
+  const terra = [...expectedModelSelect.options].find((option) => option.value === "gpt-6.1-terra");
+  terra.disabled = historical;
+  if (historical && expectedModelSelect.value === terra.value) expectedModelSelect.value = "";
+  lastResult = null;
+  setMode(mode);
 });
 languageButton.addEventListener("click", () => setLanguage(language === "zh" ? "en" : "zh"));
 

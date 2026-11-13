@@ -11,6 +11,7 @@ const hash = (relativePath) => crypto.createHash("sha256").update(read(relativeP
 const mirroredAssets = [
   "unified_bank_v2_16.json",
   "codex_low_v8_optimized.json",
+  "codex_low_current.json",
 ];
 const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json"));
 if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(mirroredAssets.slice().sort())) {
@@ -36,11 +37,12 @@ if (hash("src/traceone/data/identity-replacement-v1.txt") !== hash("prompts/iden
 }
 if (!visiblePrompt.includes("make 315 independent")
     || !app.includes("identifyWithArtifacts(responseText, artifacts)")
+    || !app.includes("identifyCurrentProfile(responseText")
     || app.includes("identifyLongWithArtifacts")) {
   throw new Error("the public site must use the 315-choice classifier");
 }
 
-for (const marker of ["identifyMode", "degradationMode", "expectedModel"]) {
+for (const marker of ["identifyMode", "degradationMode", "expectedModel", "profileSelect"]) {
   if (!html.includes(`id="${marker}"`)) throw new Error(`${marker} control is missing`);
 }
 if (!html.includes('id="routeNotice"') || !app.includes('setText("routeNotice", t.routeNotice)')
@@ -50,7 +52,7 @@ if (!html.includes('id="routeNotice"') || !app.includes('setText("routeNotice", 
 if (!html.includes('value="gpt-6.1-sol"') || !app.includes("ambiguousPair")) {
   throw new Error("the eighth option and conservative pair-mismatch verdict are required");
 }
-for (const model of ["gpt-6-sol", "gpt-6-luna"]) {
+for (const model of ["gpt-6-sol", "gpt-6-luna", "gpt-6.1-terra"]) {
   if (!html.includes(`value="${model}"`) || !app.includes(`"${model}"`)) {
     throw new Error(`${model} is missing from the page`);
   }

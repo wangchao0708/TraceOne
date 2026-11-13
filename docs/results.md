@@ -2,6 +2,8 @@
 
 [简体中文](results.md) | [English](results.en.md)
 
+v0.4.0 的新增 GPT-6.1 Terra 确认结果和拒识压力测试见 [当前 Codex 配置](current.md)。以下保留历史试验。
+
 ## 八模型 v12 实验实现：网页条件确认未过门槛
 
 本版本增加真实同环境登记、独立校准与一次全新八类确认，全部使用 Codex 订阅

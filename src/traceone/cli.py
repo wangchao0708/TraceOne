@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .adapter import identify_text_adapted
 from .canary import score_canary
+from .current import identify_text_current
 from .degradation import compare_paired_outcomes, compare_stratified_outcomes, plan_mcnemar
 from .fingerprint import (
     ADAPTIVE_GUARD,
@@ -59,7 +60,7 @@ def main() -> None:
         default="release",
     )
     identify.add_argument(
-        "--method", choices=("optimized", "supported", "enrolled", "bank"), default="optimized"
+        "--method", choices=("current", "optimized", "supported", "enrolled", "bank"), default="current"
     )
 
     prompt_command = commands.add_parser("prompt", help="print the current one-call identity prompt")
@@ -99,8 +100,8 @@ def main() -> None:
 
     args = parser.parse_args()
     if args.command == "identify":
-        if args.method == "optimized" and (args.format != "grid" or args.guard != "release"):
-            parser.error("optimized uses its frozen support gate and grid format; choose a legacy method for other guards/formats")
+        if args.method in ("current", "optimized") and (args.format != "grid" or args.guard != "release"):
+            parser.error("current and optimized use their frozen support gate and grid format; choose a legacy method for other guards/formats")
         guard = {
             "release": ENROLLED_OUTER_GUARD,
             "adaptive": ADAPTIVE_GUARD,
@@ -108,6 +109,7 @@ def main() -> None:
             "strict": STRICT_GUARD,
         }[args.guard]
         identify_function = {
+            "current": identify_text_current,
             "optimized": identify_text_optimized,
             "supported": identify_text_supported,
             "enrolled": identify_text_adapted,

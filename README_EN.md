@@ -8,38 +8,18 @@
   </a>
 </p>
 
-TraceOne offers experimental fingerprint identification for eight Codex model routes
-with one 315-choice call. Route-fingerprint drift and capability degradation remain
-separate, reproducible questions:
+TraceOne identifies behavioral fingerprints from one question requesting 315 integers.
+Version 0.4.0 adds GPT-6.1 Terra and covers all eight public routes in the current
+Codex picker: GPT-5.6 Luna, Terra, and Sol; GPT-6 Astra, Sol, and Luna; and
+GPT-6.1 Sol and Terra. GPT-5.5 remains available in the historical profile.
 
-- `gpt-5.5`
-- `gpt-5.6-luna`
-- `gpt-5.6-terra`
-- `gpt-5.6-sol`
-- `gpt-6-astra`
-- `gpt-6-sol`
-- `gpt-6-luna`
-- `gpt-6.1-sol`
-
-Version `0.3.0` publishes the preselected, frozen eight-class experimental configuration, including GPT-6.1 Sol, still
-using one question requesting 315 integers. The revised question explicitly permits
-repetition. The classifier combines ModelTrace-derived bank features, raw frequencies,
-and repetition/order statistics with concurrent eight-route enrollment and separate
-support calibration collected through Codex CLI 0.159.2. Inspected three-fold
-development matched 543/576 (Astra 59/72, 6.1 Sol 58/72), **not an independent accuracy
-estimate**. Fresh web-condition confirmation matched only 101/120 (84.2%): Astra
-9/15, 6.1 Sol 10/15, and 6 Luna 10/15. The requirement that EVERY route reach ≥14/15 was not met.
-Strict-format compliance and failure denominators are documented in the
-[evidence ledger](docs/results.en.md).
-**Astra and 6.1 Sol can still be confused. We claim neither comprehensive superiority
-over ModelTrace nor authenticated model identity.** Historical failures and the
-seven-class `supported` method remain reproducible; `traceone prompt --legacy` prints
-the old question. Enrollment and evaluation cover Codex subscription Low reasoning;
-other providers, API wrappers, and reasoning settings are not qualified by these data.
-**The public site now serves the eight-route experiment, including GPT-6.1 Sol,
-using the same assets as the local CLI and web source.** Deployment is not qualification against the
-research gate. The configuration is selected by the documented development rule,
-not an independent confirmation comparison of every configuration.
+**Frozen confirmation matched 117/120 (97.5%), versus 76/120 (63.3%) for v0.3.0
+on the same responses.** GPT-6.1 Terra, GPT-6 Astra, and GPT-5.6 Sol each matched
+14/15. The other five matched 15/15. All routes met the preset floor, with
+no existing-route regression on this batch. The evaluation used Codex
+subscription, CLI 0.167.0-alpha.4.1, and Low reasoning. Unknown responses count
+in the denominator. Other API wrappers, reasoning settings, and outside models
+remain unvalidated under these conditions. [Confirmation and rejection evidence](docs/current.en.md)
 
 ## Use it online
 
@@ -47,8 +27,8 @@ not an independent confirmation comparison of every configuration.
 
 The web question embeds the output shape in the same prompt, so users need no
 installation or separate JSON Schema: copy the question, ask the model, and paste the
-complete answer. The 16-model bank features, eight-class ridge adapter, and target-support rejection
-all run locally in the browser; responses are not uploaded.
+complete answer. Classification and support checks run locally in the browser. Both profiles use
+the same 315-choice question.
 
 The page switches between “Identify model” and “Degradation signal.” In the latter,
 users choose the model they are actually using; the page automatically compares that
@@ -57,11 +37,8 @@ selection with the fingerprint prediction and returns “Fingerprint consistent,
 consistency screen. Capability loss still requires the separate canary evaluation and
 cannot be concluded from one fingerprint mismatch alone.
 
-The new eight-route confirmation is checked field by field against browser JavaScript.
-All 105 historical seven-route results are also retained and reproduced. Both the
-current web question and confirmation are self-contained, without an external Schema;
-the historical 103/105 Schema result must not be relabeled as current web accuracy.
-See [docs/site.en.md](docs/site.en.md).
+The default is the current Codex profile. Use the historical profile for GPT-5.5
+or to reproduce v0.3.0. [Web workflow](docs/site.en.md)
 
 ## Extensions built on ModelTrace
 
@@ -207,15 +184,14 @@ python3 scripts/collect_codex.py \
 Identify a saved JSON response offline:
 
 ```text
-traceone identify answer.json --format grid --method optimized
+traceone identify answer.json --format grid --method current
 ```
 
-`optimized` is the repository's default eight-class experimental method. Use the revised question and its
-independently calibrated target-support gate. `supported` and `enrolled` retain the
+`current` is the default. `optimized` preserves the v0.3.0 profile, including GPT-5.5. `supported` and `enrolled` retain the
 historical seven-class methods and old outer guard. `unknown` is a valid result and
 must not be forced into a model label.
 
-Reproduce the final evaluation and verify frozen assets:
+Reproduce the historical v0.3.0 evaluation and verify frozen assets:
 
 ```text
 python3 scripts/verify_frozen.py config/release-candidate-v12.json

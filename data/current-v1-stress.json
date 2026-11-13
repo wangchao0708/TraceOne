@@ -1,0 +1,85 @@
+{
+  "status": "fixed-profile stress test; reference labels are registered in the bank; not an independent provider test",
+  "uniform_seeds": [
+    20261113,
+    20261114,
+    20261115
+  ],
+  "references": {
+    "gpt-5.4": {
+      "calls": 24,
+      "candidate_accept": 4,
+      "released_accept": 2,
+      "terra_labels": 1
+    },
+    "claude-haiku-4-5-20251001": {
+      "calls": 13,
+      "candidate_accept": 6,
+      "released_accept": 9,
+      "terra_labels": 0
+    },
+    "claude-sonnet-4-6": {
+      "calls": 24,
+      "candidate_accept": 11,
+      "released_accept": 16,
+      "terra_labels": 0
+    },
+    "claude-sonnet-5": {
+      "calls": 25,
+      "candidate_accept": 1,
+      "released_accept": 1,
+      "terra_labels": 0
+    },
+    "claude-opus-4-6": {
+      "calls": 27,
+      "candidate_accept": 10,
+      "released_accept": 10,
+      "terra_labels": 0
+    },
+    "claude-opus-4-7": {
+      "calls": 27,
+      "candidate_accept": 4,
+      "released_accept": 5,
+      "terra_labels": 0
+    },
+    "claude-opus-4-8": {
+      "calls": 25,
+      "candidate_accept": 1,
+      "released_accept": 1,
+      "terra_labels": 0
+    },
+    "claude-opus-5": {
+      "calls": 26,
+      "candidate_accept": 6,
+      "released_accept": 7,
+      "terra_labels": 0
+    }
+  },
+  "uniform": {
+    "uniform": {
+      "calls": 192,
+      "candidate_accept": 2,
+      "released_accept": 0,
+      "terra_labels": 0
+    }
+  },
+  "references_total": {
+    "calls": 191,
+    "candidate_accept": 43,
+    "released_accept": 51,
+    "terra_labels": 1
+  },
+  "uniform_total": {
+    "calls": 192,
+    "candidate_accept": 2,
+    "released_accept": 0,
+    "terra_labels": 0
+  },
+  "upstream": {
+    "repository": "https://github.com/xqy2006/ModelTrace",
+    "reference_sha256": {
+      "gpt_reference.jsonl": "68ad7a9b542fe5216b9adcf8efc4da7ac9468dcf59a1a2b6c381a17568859bcd",
+      "claude_reference.jsonl": "1193fd5f7aea96760e282f209a08ef1c92485c3143734cb60cd29b56ea3137c3"
+    }
+  }
+}

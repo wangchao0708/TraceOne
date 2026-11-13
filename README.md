@@ -8,51 +8,31 @@
   </a>
 </p>
 
-TraceOne 用一次 315 数字提问为八条 Codex 模型路由提供实验性指纹识别，并把行为身份
-漂移与能力降质拆成两个独立、可复现的统计问题：
+TraceOne 用一次提问、315 个数字识别 Codex 的模型行为指纹。v0.4.0 新增 GPT-6.1 Terra，
+覆盖当前模型选择器中的八款公开模型：GPT-5.6 Luna、Terra、Sol，GPT-6 Astra、Sol、Luna，
+以及 GPT-6.1 Sol、Terra。GPT-5.5 保留在历史配置。
 
-- `gpt-5.5`
-- `gpt-5.6-luna`
-- `gpt-5.6-terra`
-- `gpt-5.6-sol`
-- `gpt-6-astra`
-- `gpt-6-sol`
-- `gpt-6-luna`
-- `gpt-6.1-sol`
-
-`0.3.0` 将预先选型并冻结的八类配置作为实验实现加入仓库，包含 GPT-6.1 Sol，
-仍只问一次、要求 315 个数字。它是当前开发选型规则选出的配置，不代表所有配置
-都已做独立盲测比较。
-新问题明确允许重复；分类器结合 ModelTrace 衍生的 bank 特征、原始频率及重复、顺序
-统计，并采用同一 Codex CLI 0.159.2 的八类登记数据及独立支持范围校准。
-开发三折结果为 543/576，Astra 为 59/72、6.1 Sol 为 58/72，**不能当作独立准确率**。
-冻结后真实网页条件确认只有 101/120（84.2%）：Astra 9/15、6.1 Sol 10/15、6 Luna 10/15，
-未达到每类 ≥14/15 的预设门槛。完整分母和格式情况见 [结果与证据](docs/results.md)。
-**Astra 与 6.1 Sol 仍可能混淆；本项目不宣称八款全面优于 ModelTrace，也不提供模型身份认证。**
-旧版失败证据和七模型 `supported` 方法保留，`traceone prompt --legacy` 可取旧问题。
-**在线网站已同步八模型实验版，包含 GPT-6.1 Sol；本地 CLI 与网页使用同一套资产。**
-上线不表示通过科研性能门槛，不能把失败确认冒充性能提升。
-登记与评测覆盖 Codex 订阅 Low reasoning；其他平台、API wrapper 或推理设置不属于
-这批数据已验证的范围。
+**冻结后的同批盲测达到 117/120（97.5%），v0.3.0 为 76/120（63.3%）。**
+GPT-6.1 Terra、GPT-6 Astra 和 GPT-5.6 Sol 各为 14/15，另外五款为 15/15。
+每款均达到预设门槛，已登记路由在同批比较中均无回退。
+测试环境为 Codex 订阅、CLI 0.167.0-alpha.4.1、Low reasoning。
+`unknown` 仍计入分母。其他 API、推理配置或域外模型没有同等验证。
+[盲测与拒识证据](docs/current.md)
 
 ## 在线使用
 
 [打开 TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
 
 网页把输出形状直接写进同一个问题，用户无需安装软件或附加 JSON Schema：复制
-问题、向模型提问、粘贴完整回答即可。16-model bank 特征、八类 ridge adapter 与
-target-support rejection 全部在浏览器本地运行，回答不会被上传。
+问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。当前和历史配置使用同一个 315 数字问题。
 
 网页提供“模型识别”和“降智线索”两个切换模式。后者让用户选择自己实际使用的
 模型，由网页自动比较所选模型与指纹预测，并给出“指纹一致”“指纹异常”或
 “无法判断”。这只是路由指纹一致性筛查；能力下降仍需独立 canary 评测，不能仅凭
 一次指纹不一致下结论。
 
-浏览器 JavaScript 与 Python 对新八类确认逐字段验证；旧版 105 条响应的历史结果也保留并复核。
-新版网页和确认均使用同一个自包含问题、不附加 Schema。历史 103/105 来自七模型
-Schema 确认，不能直接当成当前网页问题的准确率。历史五模型网页 pilot 为 5/5
-路由匹配、1/5 严格格式合规，只是兼容性 smoke test。详见
-[docs/site.md](docs/site.md)。
+网页默认使用当前 Codex 配置。历史 GPT-5.5 或需要复现 v0.3.0 时，选择历史版。
+[网页用法](docs/site.md)
 
 ## 在 ModelTrace 基础上的扩展
 
@@ -79,7 +59,7 @@ ModelTrace 还明确致谢了更早的
 
 ## 我们的一问
 
-八类实验实现的本地网页、CLI 和新盲测使用同一条自包含问题，不需要附加 JSON Schema。
+当前网页、CLI 和盲测使用同一条自包含问题，不需要附加 JSON Schema。
 它要求 9×35 个整数；“独立、允许重复”是生成指令，不保证真正独立均匀随机。
 
 ```text
@@ -185,14 +165,14 @@ python3 scripts/collect_codex.py \
 离线识别保存的 JSON 响应：
 
 ```text
-traceone identify answer.json --format grid --method optimized
+traceone identify answer.json --format grid --method current
 ```
 
-`optimized` 是仓库默认的八类实验模式，要求使用新版问题并经过独立校准的支持范围检查。
+`current` 是默认方法。`optimized` 保留 v0.3.0 八类实验配置，包含 GPT-5.5。
 `supported`、`enrolled` 是保留的七类历史方法，两者先经过旧 outer guard。
 `unknown` 是有效结果，不应强制改成某个模型。
 
-复现最终评测与冻结检查：
+复现历史 v0.3.0 评测与冻结检查：
 
 ```text
 python3 scripts/verify_frozen.py config/release-candidate-v12.json

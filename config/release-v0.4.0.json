@@ -1,0 +1,93 @@
+{
+  "schema": "traceone-release-manifest-v2",
+  "version": "0.4.0",
+  "release_date": "2026-11-13",
+  "current_routes": [
+    "gpt-5.6-luna",
+    "gpt-5.6-terra",
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra"
+  ],
+  "historical_method": "optimized",
+  "prompt": {
+    "path": "prompts/identity-replacement-v1.txt",
+    "sha256": "441797bb623cee418ae557bfb481232d0a2becef4dbcbdc366dd8d55e7c58992",
+    "requests": 1,
+    "requested_numbers": 315,
+    "normalized_text_sha256": "aa39bb9e7966064709402caef9922d3788ac5ac362768ac0b62739d5e10eecb1"
+  },
+  "assets": [
+    {
+      "path": "src/traceone/data/unified_bank_v2_16.json",
+      "sha256": "1c2cb74d372f9f0f30d0dabbb7b7a838660d2f769a88d0c8489e4c662e088c21"
+    },
+    {
+      "path": "src/traceone/data/codex_low_v8_optimized.json",
+      "sha256": "9deaa49ce8ce46b43088b133afe36ee20a1f64a227e53df7cd96a1fb1514109b"
+    },
+    {
+      "path": "src/traceone/data/codex_low_current.json",
+      "sha256": "14f23e2050f532326dd19a64515a4b950c890fd3fd800b5d09aa6ec7e47fbc61"
+    },
+    {
+      "path": "dist/data/codex_low_current.json",
+      "sha256": "14f23e2050f532326dd19a64515a4b950c890fd3fd800b5d09aa6ec7e47fbc61"
+    },
+    {
+      "path": "src/traceone/current.py",
+      "sha256": "65b086d364104041434ba96bfe534506e1aa04e3a617b4a2e75c86dd39cabb23"
+    },
+    {
+      "path": "dist/current.js",
+      "sha256": "a1452c419a91eef7153d7332ceaf6706299b6cb9bd56d7763711b5f7e0a49b74"
+    }
+  ],
+  "confirmation": {
+    "gate_passed": true,
+    "matches": 117,
+    "baseline": 76,
+    "calls": 120,
+    "format": {
+      "analyzable": 120,
+      "strict": 73,
+      "tool": 0,
+      "failure": 0
+    },
+    "frozen_files_verified": 74,
+    "provenance": {
+      "run_id": "terra-315-joint-route-confirmation-v1",
+      "stage": "confirmation",
+      "runtime": "codex-cli 0.167.0-alpha.4.1",
+      "reasoning_effort": "low",
+      "prompt_sha256": "aa39bb9e7966064709402caef9922d3788ac5ac362768ac0b62739d5e10eecb1",
+      "frozen_at": "2026-11-13T22:09:34.700255+00:00",
+      "requests_per_response": 1,
+      "requested_numbers": 315
+    },
+    "source_sha256": "9151243b9517a6a38f9e1d09e026222b1d0e1e0ab7405f90be1697884cd4c4c0",
+    "protocol_sha256": "e67e85da71b0c0a411fb6ae2f35a3125833abf3854faf4912ab29be60e4dc9d1",
+    "frozen_artifact_sha256": "d7d70f7973ac72f85d711114a9c728b8b906cb47b22e06b1b1a6a9f5852bd34e",
+    "outputs": [
+      {
+        "path": "data/public/confirmation-current-v1.jsonl",
+        "sha256": "ee68a069f6a50b1e58ea4c02627ce3616f6c8e212864f54c18ca33166da9f01a"
+      },
+      {
+        "path": "data/public/confirmation-current-v1.manifest.json",
+        "sha256": "f3e081f423b7d6e68f5438d04f7dd76d8a9225358dd36ec416f48c01326fa79e"
+      },
+      {
+        "path": "data/confirmation-current-v1-evaluation.json",
+        "sha256": "5b8825cb2ce8947e997d28bd24fa848c95ba19df232a7b10c06f60edeb7bae5f"
+      },
+      {
+        "path": "data/current-v1-stress.json",
+        "sha256": "401edc22c70210694806ab19cfd8c3c199352c2354f88119e77bb2f2b30c2ae3"
+      }
+    ]
+  }
+}

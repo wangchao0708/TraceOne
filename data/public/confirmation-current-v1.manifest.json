@@ -1,0 +1,16 @@
+{
+  "schema": "traceone-public-export-manifest-v1",
+  "output": "data/public/confirmation-current-v1.jsonl",
+  "rows": 120,
+  "sha256": "ee68a069f6a50b1e58ea4c02627ce3616f6c8e212864f54c18ca33166da9f01a",
+  "excluded_fields": [
+    "thread_id",
+    "stderr_tail"
+  ],
+  "sources": [
+    {
+      "source_file": "terra-315-joint-route-confirmation-v1-private.jsonl",
+      "sha256": "9151243b9517a6a38f9e1d09e026222b1d0e1e0ab7405f90be1697884cd4c4c0"
+    }
+  ]
+}

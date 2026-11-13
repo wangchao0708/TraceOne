@@ -2,6 +2,8 @@
 
 [简体中文](results.md) | [English](results.en.md)
 
+See the [current Codex profile](current.en.md) for v0.4.0 confirmation and rejection stress tests. The sections below retain the historical experiments.
+
 ## Eight-route v12 experiment: web-condition confirmation failed the gate
 
 This version adds concurrent enrollment, separate calibration and fresh
