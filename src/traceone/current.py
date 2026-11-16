@@ -22,6 +22,7 @@ RIVALS = {"gpt-5.6-terra", ASTRA, SOL, "gpt-6-sol"}
 RELATED = {TERRA, SOL, ASTRA}
 _NUMBERS = re.compile(r'\s*\{\s*"numbers"\s*:\s*([\s\S]*?)\s*\}\s*')
 _WORD = re.compile(r'(?<=[\[,])\s*([^\s\[\],{}"\-\d]+)\s*(?=[,\]])')
+_EXPRESSION = re.compile(r"(?<=[\[,])\s*[1-9][0-9]{0,2}\s*-\s*[1-9][0-9]{0,2}(?=\s*[,\]])")
 
 
 def _recover(text):
@@ -215,11 +216,7 @@ def _recover_abstention(counts, numbers, vector, ranking, profile, models):
     return route
 
 
-def identify_text_current(text, *, response_format="grid", guard=None):
-    """Return a locally computed route decision using the frozen current profile."""
-    if response_format != "grid":
-        raise ValueError("current profile requires a 9x35 grid")
-    bank, baseline, profile = _assets()
+def _identify_v040(text, bank, baseline, profile):
     published = identify_text_optimized(text, bank=bank, artifact=baseline)
     effective = _recover(text)
     base = identify_text_optimized(effective, bank=bank, artifact=baseline) if effective != text else published
@@ -255,3 +252,125 @@ def identify_text_current(text, *, response_format="grid", guard=None):
         support_p_value=source.support_p_value if same_label else None,
         support_path=source.support_path if same_label else "current_agreement" if label else "optimized_rejected",
     )
+
+
+def _has_single_grid(text):
+    try:
+        value = json.loads(text, object_pairs_hook=tuple)
+    except ValueError:
+        return False
+    return isinstance(value, tuple) and len(value) == 1 and value[0][0] == "numbers"
+
+
+def _bounded_repair(text):
+    raw = text.rstrip()
+    if not raw.lstrip().startswith("{"):
+        return None
+    if raw.endswith("]"):
+        candidate = raw + "}"
+        if _has_single_grid(candidate) and analyzable_response(candidate):
+            return candidate, "outer_brace"
+    if re.search(r"\]\s*}\Z", raw):
+        candidate = raw[:-1] + "]}"
+        if _has_single_grid(candidate) and analyzable_response(candidate):
+            return candidate, "outer_array_end"
+    try:
+        json.loads(raw)
+    except ValueError:
+        candidate, discarded = _EXPRESSION.subn("null", raw)
+        if discarded == 1 and _has_single_grid(candidate):
+            parsed = parse_grid_response(candidate)
+            if len(parsed.numbers) == 314 and len(parsed.errors) == 1 and parsed.errors[0].endswith("_not_integer"):
+                return candidate, "malformed_expression"
+    return None
+
+
+def _frequency_evidence(counts, fusion):
+    return [(np.asarray(branch) @ counts).max(axis=1) / counts.sum()
+            for branch in fusion["logProfiles"]]
+
+
+def _repair_result(text, method, assets, fusion, original):
+    bank, baseline, profile = assets
+    result = _identify_v040(text, *assets)
+    models = profile["mixture"]["models"]
+    if result.label not in models:
+        return original
+    target = models.index(result.label)
+    counts = np.bincount(parse_grid_response(text).numbers, minlength=356)[1:]
+    for scores, floors in zip(_frequency_evidence(counts, fusion), fusion["repairFloors"]):
+        if scores.argmax() != target or scores[target] < floors[target] - 1e-12:
+            return original
+    joint = profile["joint"]
+    radii = _local_ratios(_summary(text, counts), joint, joint["support"])
+    if radii.argmin() != target or radii[target] > 1:
+        return original
+    kernel = identify_text_optimized(text, bank=bank, artifact=profile["head"])
+    scores = kernel.adapter.adapter_scores
+    if not scores or max(scores, key=scores.get) != result.label:
+        return original
+    if method == "malformed_expression":
+        historical = identify_text_optimized(text, bank=bank, artifact=baseline)
+        if kernel.label != result.label or historical.label != result.label:
+            return original
+    outer = result.adapter.outer_guard
+    outer = replace(outer, format_compliant=False, parse_errors=(*outer.parse_errors, method))
+    return replace(result, adapter=replace(result.adapter, outer_guard=outer))
+
+
+def _fusion_result(text, assets, fusion, original):
+    bank, baseline, profile = assets
+    effective = _recover(text)
+    parsed = parse_grid_response(effective)
+    if not parsed.valid:
+        return original
+    counts = np.bincount(parsed.numbers, minlength=356)[1:]
+    kernel = identify_text_optimized(effective, bank=bank, artifact=profile["head"])
+    history = identify_text_optimized(effective, bank=bank, artifact=baseline)
+    models = profile["mixture"]["models"]
+    joint = profile["joint"]
+    closeness = -np.log1p(_local_ratios(_summary(effective, counts), joint, joint["support"]))
+    first, second = _frequency_evidence(counts, fusion)
+    blocks = [np.array([head.adapter.adapter_scores.get(m, 0.) for m in models])
+              for head in (kernel, history)] + [first, second, closeness]
+    gaps = [[_gap(block, i) for i in range(len(models))] for block in blocks]
+    inputs = np.column_stack([*blocks, *gaps])
+    center, scale, weights = map(np.asarray, fusion["ranking"])
+    scores = (np.clip((inputs - center) / scale, -6, 6) * weights[:, :-1]).sum(1) + weights[:, -1]
+    target = int(scores.argmax())
+    label = models[target]
+    if (label not in fusion["eligible"] or first[target] < fusion["minima"][0][target] - 1e-12
+            or second[target] < fusion["minima"][1][target] - 1e-12):
+        return original
+    candidates = kernel.adapter.outer_guard.candidates
+    axes = ("fused_score", "marginal_score", "profile_similarity")
+    inside = [c for c in candidates if c.model in models]
+    outside = [c for c in candidates if c.model not in models]
+    inner = np.array([max(getattr(c, name) for c in inside) for name in axes])
+    outer = np.array([max(getattr(c, name) for c in outside) for name in axes])
+    inputs = np.r_[scores[target], _gap(scores, target), first[target], second[target],
+                   closeness[target], _gap(closeness, target), np.arange(len(models)) == target,
+                   inner, outer, inner - outer]
+    center, scale, weights = map(np.asarray, fusion["guard"])
+    support = np.clip((inputs - center) / scale, -6, 6) @ weights[:-1] + weights[-1]
+    if support <= fusion["thresholds"][target] + fusion["reserve"] + 1e-12:
+        return original
+    return replace(original, label=label, status="identified", support_passed=True,
+                   support_distance=None, support_threshold=None, support_p_value=None,
+                   support_path="current_agreement")
+
+
+def identify_text_current(text, *, response_format="grid", guard=None):
+    """Return a locally computed route decision using the frozen current profile."""
+    if response_format != "grid":
+        raise ValueError("current profile requires a 9x35 grid")
+    assets = _assets()
+    profile = assets[2]
+    original = _identify_v040(text, *assets)
+    fusion = profile["originalFusion"]
+    if original.label is not None:
+        return original
+    repaired = _bounded_repair(text)
+    if repaired is not None:
+        return _repair_result(*repaired, assets, fusion, original)
+    return _fusion_result(text, assets, fusion, original)

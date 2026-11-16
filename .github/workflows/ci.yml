@@ -27,7 +27,8 @@ jobs:
       - run: python scripts/evaluate_gpt61_development.py --verify-only
       - run: python scripts/verify_frozen.py config/release-candidate-v12.json
       - run: python scripts/verify_frozen.py config/release-v0.3.0.json
-      - run: python scripts/verify_release.py config/release-v0.4.0.json
+      - run: python scripts/verify_release.py config/release-v0.4.0.json --revision 9cf64b8a4fbb3e22db19c9d2f13a890ed66565a3
+      - run: python scripts/verify_release.py config/release-v0.4.1.json
       - run: python scripts/evaluate_eight_optimized.py --verify-only
 
   web-classifier:

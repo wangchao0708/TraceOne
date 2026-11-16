@@ -6,9 +6,10 @@
 
 ## 当前线上版本
 
-v0.4.0 的默认“当前 Codex”配置包括 GPT-6.1 Terra，使用同一个 315 数字问题。网页和
-CLI 的独立盲测达到 117/120，每款至少 14/15。GPT-5.5 选择“历史版”，与
-`traceone identify answer.json --method optimized` 对应。 [当前配置和证据](current.md)
+默认“当前 Codex”配置为 v0.4.1。新一批盲测达到 116/120，每款至少 14/15。
+两个模式共用一问、315 个数字的分类器，受支持的格式恢复会显示提示。
+GPT-5.5 选择“历史版”，与 `traceone identify answer.json --method optimized` 对应。
+[当前配置和证据](current.md)
 
 ## 历史发布记录
 

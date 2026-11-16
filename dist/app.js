@@ -44,7 +44,7 @@ const copy = {
     aboutNav: "关于",
     pageTitle: "一次提问<br />看见模型的行为指纹",
     introCopy: "分析在你的浏览器中完成，不会上传回答。",
-    routeNotice: "现已支持 GPT-6.1 Terra。当前配置按 Codex Low reasoning 验证。GPT-5.5 请选历史版。",
+    routeNotice: "v0.4.1：一问 315 个数字，Codex Low reasoning 盲测 116/120。GPT-5.5 请选历史版。",
     modelSimilarityNote: "OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。",
     modelSimilaritySource: "官方说明",
     astraOverlapWarning: "GPT-6 Astra 与 GPT-6.1 Sol 的行为分布有重叠，这两类结果需要谨慎解释。",
@@ -107,6 +107,7 @@ const copy = {
     warning: "行为指纹会随系统提示、推理强度、运行时和服务端更新漂移。结论表示统计相似性，不证明实际服务权重。",
     degradationWarning: "这里检测的是行为指纹是否与所选模型一致。不一致可提示路由变化或指纹漂移，但不能单独证明能力下降。",
     reset: "重新检测",
+    repairWarning: "回答有 JSON 语法偏差。已用保留的有效数字完成指纹判定。",
     formatWarning: "格式存在偏差；越界值被丢弃、没有补造数字。保留至少 280 个有效整数时可分析，请谨慎解释。",
     unknownReasons: {
       invalid: "无法读取完整 JSON。请只粘贴数组或 {\"numbers\": [...]}，并移除 ``` 代码围栏。",
@@ -129,7 +130,7 @@ const copy = {
     aboutNav: "About",
     pageTitle: "One question<br />See the model's behavioral trace",
     introCopy: "Analysis stays in your browser; the response is never uploaded.",
-    routeNotice: "GPT-6.1 Terra is now supported. The current profile was validated on Codex with Low reasoning. Use the historical profile for GPT-5.5.",
+    routeNotice: "v0.4.1 · 315 integers in one question · 116/120 in blind tests on Codex Low reasoning. Use the historical profile for GPT-5.5.",
     modelSimilarityNote: "OpenAI states that GPT-6.1 Sol and GPT-6 Astra share data and training types and the same safeguards stack; this is a possible background factor for similar fingerprints, not evidence that it caused the overlap.",
     modelSimilaritySource: "Official source",
     astraOverlapWarning: "GPT-6 Astra and GPT-6.1 Sol have overlapping behavioral distributions; interpret these results cautiously.",
@@ -192,6 +193,7 @@ const copy = {
     warning: "Behavioral fingerprints can drift with system prompts, reasoning effort, runtime, and server updates. This is statistical similarity, not proof of served weights.",
     degradationWarning: "This checks whether the behavioral fingerprint matches the selected model. A mismatch can flag rerouting or drift, but cannot by itself prove a capability loss.",
     reset: "Check another",
+    repairWarning: "The response had a JSON syntax error. Identification used the remaining valid numbers.",
     formatWarning: "The format is imperfect. Out-of-range values are discarded, never fabricated. At least 280 usable integers permit analysis; interpret cautiously.",
     unknownReasons: {
       invalid: "The JSON could not be read. Paste only the array or {\"numbers\": [...]}, without ``` code fences.",
@@ -404,7 +406,10 @@ function renderResult(result) {
   const presentation = resultPresentation(result);
   const similarity = result.adapter.outerGuard.similarity ?? 0;
   const orbit = Math.max(0, Math.min(1, similarity));
-  const formatNote = result.parsed.valid ? "" : `<div class="error-detail">${t.formatWarning}</div>`;
+  const boundedRepair = result.parsed.repairs?.some((repair) =>
+    ["outer_brace", "outer_array_end", "malformed_expression"].includes(repair));
+  const formatNote = result.parsed.valid ? ""
+    : `<div class="error-detail">${boundedRepair ? t.repairWarning : t.formatWarning}</div>`;
   const reason = identified ? "" : `<div class="error-detail">${unknownReason(result)}</div>`;
   const supportValue = Number.isFinite(result.supportDistance)
     ? `${formatNumber(result.supportDistance, 1)} / ${formatNumber(result.supportThreshold, 1)}`

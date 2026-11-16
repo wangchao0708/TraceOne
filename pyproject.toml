@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "traceone"
-version = "0.4.0"
+version = "0.4.1"
 description = "Single-call behavioral route attribution and degradation auditing for Codex models"
 license = {file = "LICENSE"}
 readme = "README.md"

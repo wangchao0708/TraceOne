@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-11-15
+
+- Kept one question requesting 315 integers in the CLI and web.
+- Added score-based abstention recovery and bounded JSON repairs with independent agreement checks.
+- Passed independent confirmation with 116/120 versus 115/120 for v0.4.0 on the same responses. Each route reached 14/15 or higher.
+- Published per-model results and a sanitized replay set.
+
 ## 0.4.0 — 2026-11-13
 
 - Added GPT-6.1 Terra using the same one-question, 315-integer format.

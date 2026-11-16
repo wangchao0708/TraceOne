@@ -1,4 +1,31 @@
-# v0.4.0 current Codex profile
+# Current Codex profile
+
+## v0.4.1 independent confirmation
+
+The CLI and web share frozen parameters. The profile keeps one question requesting
+315 integers and adds two checks after a v0.4.0 abstention. For a conforming grid,
+it combines classifier scores, frequency evidence, local support and reference-bank
+scores from inside and outside the enrolled routes. For three bounded JSON syntax
+failures, it evaluates the remaining numbers only when the evidence agrees and
+the support checks pass. It can restore one outer delimiter or skip one malformed
+subtraction-like entry. The output retains the format warning.
+
+The November 15, 2026 blind batch covered eight routes at 15 replies each.
+v0.4.1 scored 116/120 and v0.4.0 scored 115/120 on those replies. One GPT-5.6 Luna
+abstention became correct. The other 119 decisions agreed. All routes met the
+preset 14/15 floor. Of the 120 replies, 68 strictly followed the prompt format
+and 118 were analyzable by v0.4.0. The recovered reply had 314 usable values and
+retained the format warning.
+
+Both versions named 43/191 reference samples and 14/768 new uniform controls.
+Each version named zero controls under each of the three deliberate malformations
+applied to those uniform samples and 252 matched-length ModelTrace slices.
+These related variants and reference samples measure stress-test behavior.
+Real outside-API rejection remains unvalidated.
+
+[Per-model results](../README_EN.md#v041-per-model-blind-confirmation) · [Public replay samples](../data/public/confirmation-bounded-repairs-v1.jsonl) · [Frozen manifest](../config/release-v0.4.1.json)
+
+## v0.4.0 historical confirmation
 
 [简体中文](current.md) | [English](current.en.md)
 

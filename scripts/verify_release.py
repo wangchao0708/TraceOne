@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -28,6 +29,7 @@ def entries(value: object, location: str = "root") -> list[tuple[str, str, str]]
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("manifest", type=Path)
+    parser.add_argument("--revision", help="verify historical assets at this git revision")
     args = parser.parse_args()
     payload = json.loads(args.manifest.read_text(encoding="utf-8"))
     checks = []
@@ -37,7 +39,12 @@ def main() -> None:
             path.relative_to(PROJECT.resolve())
         except ValueError as error:
             raise ValueError(f"manifest path escapes project: {relative}") from error
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if args.revision:
+            blob = f"{args.revision}:{path.relative_to(PROJECT).as_posix()}"
+            content = subprocess.check_output(["git", "-C", str(PROJECT), "show", blob])
+        else:
+            content = path.read_bytes()
+        actual = hashlib.sha256(content).hexdigest()
         checks.append(
             {
                 "entry": location,

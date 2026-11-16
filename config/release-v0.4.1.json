@@ -1,0 +1,258 @@
+{
+  "schema": "traceone-release-manifest-v2",
+  "version": "0.4.1",
+  "release_date": "2026-11-15",
+  "current_routes": [
+    "gpt-5.6-luna",
+    "gpt-5.6-terra",
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra"
+  ],
+  "historical_method": "optimized",
+  "prompt": {
+    "path": "prompts/identity-replacement-v1.txt",
+    "sha256": "441797bb623cee418ae557bfb481232d0a2becef4dbcbdc366dd8d55e7c58992",
+    "requests": 1,
+    "requested_numbers": 315,
+    "normalized_text_sha256": "aa39bb9e7966064709402caef9922d3788ac5ac362768ac0b62739d5e10eecb1"
+  },
+  "assets": [
+    {
+      "path": "src/traceone/data/unified_bank_v2_16.json",
+      "sha256": "1c2cb74d372f9f0f30d0dabbb7b7a838660d2f769a88d0c8489e4c662e088c21"
+    },
+    {
+      "path": "src/traceone/data/codex_low_v8_optimized.json",
+      "sha256": "9deaa49ce8ce46b43088b133afe36ee20a1f64a227e53df7cd96a1fb1514109b"
+    },
+    {
+      "path": "src/traceone/data/codex_low_current.json",
+      "sha256": "c6c484ecb75d408cfd79465b0556429869fe8f79070b2d5731903502cb806b1e"
+    },
+    {
+      "path": "dist/data/codex_low_current.json",
+      "sha256": "c6c484ecb75d408cfd79465b0556429869fe8f79070b2d5731903502cb806b1e"
+    },
+    {
+      "path": "src/traceone/current.py",
+      "sha256": "8c028949d0bd3eda73f0b06ba671eb7728151275f017278c2eaef6d94ce18b0c"
+    },
+    {
+      "path": "dist/current.js",
+      "sha256": "8ae11ea0a886a9a3442d38090fbb2acc99f356656a869ccff88f121933eb85bd"
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "a8bed4de8e9b052d274964f86b779595b503f2581ae66f395123d2affee2a6ab"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "caf1a5cbe5bd9f2d3b6e83b8be0c3d9c139ea40e62c0306d62795fb3ddad65da"
+    },
+    {
+      "path": "dist/traceone.js",
+      "sha256": "719b8c9b49ccd7a22045a7cf763a6bb72b566bc7fa34918465cfff0890e316c6"
+    },
+    {
+      "path": "dist/data/unified_bank_v2_16.json",
+      "sha256": "1c2cb74d372f9f0f30d0dabbb7b7a838660d2f769a88d0c8489e4c662e088c21"
+    },
+    {
+      "path": "dist/data/codex_low_v8_optimized.json",
+      "sha256": "9deaa49ce8ce46b43088b133afe36ee20a1f64a227e53df7cd96a1fb1514109b"
+    },
+    {
+      "path": "src/traceone/optimized.py",
+      "sha256": "5897d871897d3dc84441163fd058ddd0805671ea165e442d84697be5980b475d"
+    },
+    {
+      "path": "src/traceone/data/identity-replacement-v1.txt",
+      "sha256": "441797bb623cee418ae557bfb481232d0a2becef4dbcbdc366dd8d55e7c58992"
+    }
+  ],
+  "confirmation": {
+    "complete": true,
+    "gate_passed": true,
+    "source_sha256": "62d5e0845ead68e1326ee8bd88a9968588eed2250a5717ce2a4f4498cc5b5a8d",
+    "protocol_sha256": "c221580b113dc0307509ccfa5fa3b30c0352bd6aeb60e6794ea5c44c0e5fb1ee",
+    "verified_frozen_files": 136,
+    "calls": 120,
+    "per_route": {
+      "gpt-5.6-luna": {
+        "calls": 15,
+        "incumbent": 13,
+        "candidate": 14,
+        "candidate_unknown": 1,
+        "incumbent_unknown": 2
+      },
+      "gpt-5.6-terra": {
+        "calls": 15,
+        "incumbent": 15,
+        "candidate": 15,
+        "candidate_unknown": 0,
+        "incumbent_unknown": 0
+      },
+      "gpt-5.6-sol": {
+        "calls": 15,
+        "incumbent": 15,
+        "candidate": 15,
+        "candidate_unknown": 0,
+        "incumbent_unknown": 0
+      },
+      "gpt-6-astra": {
+        "calls": 15,
+        "incumbent": 14,
+        "candidate": 14,
+        "candidate_unknown": 0,
+        "incumbent_unknown": 0
+      },
+      "gpt-6-sol": {
+        "calls": 15,
+        "incumbent": 14,
+        "candidate": 14,
+        "candidate_unknown": 0,
+        "incumbent_unknown": 0
+      },
+      "gpt-6-luna": {
+        "calls": 15,
+        "incumbent": 15,
+        "candidate": 15,
+        "candidate_unknown": 0,
+        "incumbent_unknown": 0
+      },
+      "gpt-6.1-sol": {
+        "calls": 15,
+        "incumbent": 15,
+        "candidate": 15,
+        "candidate_unknown": 0,
+        "incumbent_unknown": 0
+      },
+      "gpt-6.1-terra": {
+        "calls": 15,
+        "incumbent": 14,
+        "candidate": 14,
+        "candidate_unknown": 0,
+        "incumbent_unknown": 0
+      }
+    },
+    "changes": {
+      "gpt-5.6-luna:None->gpt-5.6-luna": 1
+    },
+    "paired": {
+      "both_correct": 115,
+      "both_wrong": 4,
+      "improvements": 1,
+      "regressions": 0,
+      "exact_p_for_improvement": 0.5
+    },
+    "diagnostics": {
+      "strict_prompt_objects": 68,
+      "analyzable": 118,
+      "tool_calls": 0,
+      "usage": {
+        "input_tokens": {
+          "recorded": 120,
+          "median": 15210.0,
+          "total": 1872668
+        },
+        "cached_input_tokens": {
+          "recorded": 120,
+          "median": 13440.0,
+          "total": 1555968
+        },
+        "output_tokens": {
+          "recorded": 120,
+          "median": 676.5,
+          "total": 85365
+        },
+        "reasoning_output_tokens": {
+          "recorded": 120,
+          "median": 26.0,
+          "total": 3401
+        }
+      },
+      "median_seconds": 34.051566750044
+    },
+    "baseline": "v0.4.0",
+    "baseline_revision": "9cf64b8a4fbb3e22db19c9d2f13a890ed66565a3",
+    "provenance": {
+      "run_id": "traceone-315-bounded-repairs-confirmation-v1",
+      "stage": "confirmation",
+      "runtime": "codex-cli 0.169.0-alpha.11.1",
+      "reasoning_effort": "low",
+      "prompt_sha256": "aa39bb9e7966064709402caef9922d3788ac5ac362768ac0b62739d5e10eecb1",
+      "frozen_at": "2026-11-15T17:45:13.594831+00:00",
+      "requests_per_response": 1,
+      "requested_numbers": 315,
+      "repeats": 15,
+      "gate": {
+        "minimum_per_model": 14,
+        "no_model_regression": true,
+        "minimum_additional_matches": 1,
+        "no_new_stress_acceptances": true
+      }
+    },
+    "stress": {
+      "protocol_sha256": "c221580b113dc0307509ccfa5fa3b30c0352bd6aeb60e6794ea5c44c0e5fb1ee",
+      "pass": true,
+      "groups": {
+        "registered_reference": {
+          "calls": 191,
+          "incumbent": 43,
+          "candidate": 43,
+          "newly_named": 0
+        },
+        "new_uniform": {
+          "calls": 768,
+          "incumbent": 14,
+          "candidate": 14,
+          "newly_named": 0
+        },
+        "damaged_new_uniform/outer_brace": {
+          "calls": 768,
+          "incumbent": 0,
+          "candidate": 0,
+          "newly_named": 0
+        },
+        "damaged_new_uniform/outer_array_end": {
+          "calls": 768,
+          "incumbent": 0,
+          "candidate": 0,
+          "newly_named": 0
+        },
+        "damaged_new_uniform/malformed_expression": {
+          "calls": 768,
+          "incumbent": 0,
+          "candidate": 0,
+          "newly_named": 0
+        },
+        "damaged_matched_reference/outer_brace": {
+          "calls": 252,
+          "incumbent": 0,
+          "candidate": 0,
+          "newly_named": 0
+        },
+        "damaged_matched_reference/outer_array_end": {
+          "calls": 252,
+          "incumbent": 0,
+          "candidate": 0,
+          "newly_named": 0
+        },
+        "damaged_matched_reference/malformed_expression": {
+          "calls": 252,
+          "incumbent": 0,
+          "candidate": 0,
+          "newly_named": 0
+        }
+      }
+    },
+    "replay": {
+      "path": "data/public/confirmation-bounded-repairs-v1.jsonl",
+      "sha256": "562ae395c7b29f34f14a0df1e0673348b1e4eb905a7b7bea9aacc927b648f1a6"
+    }
+  }
+}

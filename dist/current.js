@@ -346,7 +346,126 @@ function decision(text, bank, baseline, profile) {
     }
     return [route, before, baseline];
   }
-  return identifyJoint(text)[0];
+  function frequencyEvidence(numbers, fusion) {
+    const counts = Array(355).fill(0);
+    for (const value of numbers) counts[value - 1] += 1;
+    return fusion.logProfiles.map((branch) => branch.map((components) =>
+      Math.max(...components.map((row) => row.reduce((sum, logp, i) => sum + logp * counts[i], 0) / numbers.length))));
+  }
+  function recoverFusion(before) {
+    const fusion = profile.originalFusion;
+    if (before !== null || !fusion) return before;
+    const [effective] = recover(text);
+    const parsed = parseGridResponse(effective);
+    if (!parsed.valid) return before;
+    // Match the Python parser's integer-token requirement on the recovery path.
+    const tokens = effective.matchAll(/"(?:[^"\\]|\\[\s\S])*"|(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/gu);
+    if ([...tokens].some(([, number]) => number !== undefined && /[.eE]/u.test(number))) return before;
+
+    const numbers = parsed.numbers;
+    const [first, second] = frequencyEvidence(numbers, fusion);
+    const nucleus = identifyWithArtifacts(effective, { bank, adapter: head }).adapter;
+    const historical = identifyWithArtifacts(effective, { bank, adapter: baseline }).adapter;
+    const models = mixture.models;
+    const point = summary(effective, numbers, joint);
+    if (!point.every(Number.isFinite)) return before;
+    const radii = joint.support.map(({ references, ceiling }) => localDistance(point, references) / ceiling);
+    const closeness = radii.map((value) => -Math.log1p(value));
+    const blocks = [models.map((m) => nucleus.adapterScores[m] ?? 0),
+      models.map((m) => historical.adapterScores[m] ?? 0), first, second, closeness];
+    function gap(values, target) {
+      return values[target] - Math.max(...values.filter((_, index) => index !== target));
+    }
+    function weighted(inputs, center, scale, weights) {
+      return inputs.reduce((sum, value, i) =>
+        sum + Math.max(-6, Math.min(6, (value - center[i]) / scale[i])) * weights[i], 0) + weights[inputs.length];
+    }
+    const [rankCenter, rankScale, rankWeights] = fusion.ranking;
+    const scores = models.map((_, index) => weighted(
+      [...blocks.map((block) => block[index]), ...blocks.map((block) => gap(block, index))],
+      rankCenter[index], rankScale[index], rankWeights[index],
+    ));
+    const target = scores.indexOf(Math.max(...scores));
+    const label = models[target];
+    if (!fusion.eligible.includes(label) || first[target] < fusion.minima[0][target] - 1e-12
+        || second[target] < fusion.minima[1][target] - 1e-12) return before;
+
+    const known = nucleus.outerGuard.candidates.filter(({ model }) => models.includes(model));
+    const outside = nucleus.outerGuard.candidates.filter(({ model }) => !models.includes(model));
+    const axes = ["fusedScore", "marginalScore", "profileSimilarity"];
+    const inner = axes.map((axis) => Math.max(...known.map((candidate) => candidate[axis])));
+    const outer = axes.map((axis) => Math.max(...outside.map((candidate) => candidate[axis])));
+    const inputs = [scores[target], gap(scores, target), first[target], second[target], closeness[target],
+      gap(closeness, target), ...models.map((_, index) => Number(index === target)),
+      ...inner, ...outer, ...inner.map((value, i) => value - outer[i])];
+    return weighted(inputs, ...fusion.guard) > fusion.thresholds[target] + fusion.reserve + 1e-12 ? label : before;
+  }
+  function oneJsonArray(text) {
+    const object = text.match(/^\s*\{\s*("(?:[^"\\]|\\[\s\S])*")\s*:\s*(\[[\s\S]*\])\s*\}\s*$/u);
+    if (!object) return null;
+    try {
+      if (JSON.parse(object[1]) !== "numbers" || !Array.isArray(JSON.parse(object[2]))) return null;
+    } catch { return null; }
+    return text.replace(
+      /"(?:[^"\\]|\\[\s\S])*"|(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/gu,
+      (token, number) => number !== undefined && /[.eE]/u.test(number) ? "null" : token,
+    );
+  }
+  function repairJson(raw) {
+    const input = raw.trimEnd();
+    if (!input.trimStart().startsWith("{")) return null;
+    if (input.endsWith("]")) {
+      const effective = oneJsonArray(input + "}");
+      if (effective && usableNumbers(effective).length) return [effective, "outer_brace"];
+    }
+    if (/\]\s*\}$/u.test(input)) {
+      const effective = oneJsonArray(input.slice(0, -1) + "]}");
+      if (effective && usableNumbers(effective).length) return [effective, "outer_array_end"];
+    }
+    try { JSON.parse(input); return null; } catch { /* inspect the remaining syntax case */ }
+    let matches = 0;
+    const value = input.replace(/(?<=[\[,])\s*[1-9][0-9]{0,2}\s*-\s*[1-9][0-9]{0,2}(?=\s*[,\]])/gu, () => {
+      matches += 1;
+      return "null";
+    });
+    if (matches !== 1) return null;
+    const effective = oneJsonArray(value);
+    if (!effective) return null;
+    const parsed = parseGridResponse(effective);
+    if (parsed.numbers.length !== 314 || parsed.errors.length !== 1
+        || !parsed.errors[0].endsWith("_not_integer")) return null;
+    return [effective, "malformed_expression"];
+  }
+  function repairLabel(effective, method, fusion) {
+    const label = identifyJoint(effective)[0];
+    const target = mixture.models.indexOf(label);
+    if (target < 0) return null;
+    const numbers = usableNumbers(effective);
+    const sources = frequencyEvidence(numbers, fusion);
+    if (sources.some((scores, index) => scores.indexOf(Math.max(...scores)) !== target
+        || scores[target] < fusion.repairFloors[index][target] - 1e-12)) return null;
+    const point = summary(effective, numbers, joint);
+    if (!point.every(Number.isFinite)) return null;
+    const radii = joint.support.map(({ references, ceiling }) => localDistance(point, references) / ceiling);
+    if (radii[target] > 1 || radii.indexOf(Math.min(...radii)) !== target) return null;
+    const kernel = identifyWithArtifacts(effective, { bank, adapter: head });
+    const scores = Object.entries(kernel.adapter.adapterScores);
+    if (scores.length === 0 || scores.reduce((best, pair) => pair[1] > best[1] ? pair : best)[0] !== label) {
+      return null;
+    }
+    if (method === "malformed_expression" && (kernel.label !== label
+        || identifyWithArtifacts(effective, { bank, adapter: baseline }).label !== label)) return null;
+    return label;
+  }
+  const before = identifyJoint(text)[0];
+  if (before !== null || !profile.originalFusion) return [before, null, null];
+  const repaired = profile.boundedRepairs ? repairJson(text) : null;
+  if (repaired) {
+    const [effective, method] = repaired;
+    const label = repairLabel(effective, method, profile.originalFusion);
+    return label === null ? [null, null, null] : [label, effective, method];
+  }
+  return [recoverFusion(before), null, null];
 }
 
 let currentPromise;
@@ -366,8 +485,8 @@ export function loadCurrentProfile() {
 }
 
 export function identifyCurrentProfile(text, { bank, adapter, current }) {
-  const label = decision(text, bank, adapter, current);
-  const [effective, repairs] = recover(text);
+  const [label, completed, method] = decision(text, bank, adapter, current);
+  const [effective, repairs] = completed ? [completed, [method]] : recover(text);
   const original = identifyWithArtifacts(text, { bank, adapter });
   const kernel = identifyWithArtifacts(effective, { bank, adapter: current.head });
   if (!repairs.length && label === original.label && !kernel.parsed.numbers.length) return original;

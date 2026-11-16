@@ -8,18 +8,30 @@
   </a>
 </p>
 
-TraceOne identifies behavioral fingerprints from one question requesting 315 integers.
-Version 0.4.0 adds GPT-6.1 Terra and covers all eight public routes in the current
-Codex picker: GPT-5.6 Luna, Terra, and Sol; GPT-6 Astra, Sol, and Luna; and
-GPT-6.1 Sol and Terra. GPT-5.5 remains available in the historical profile.
+TraceOne identifies eight Codex route fingerprints from one question requesting 315 integers.
+GPT-5.5 remains available in the historical profile.
 
-**Frozen confirmation matched 117/120 (97.5%), versus 76/120 (63.3%) for v0.3.0
-on the same responses.** GPT-6.1 Terra, GPT-6 Astra, and GPT-5.6 Sol each matched
-14/15. The other five matched 15/15. All routes met the preset floor, with
-no existing-route regression on this batch. The evaluation used Codex
-subscription, CLI 0.167.0-alpha.4.1, and Low reasoning. Unknown responses count
-in the denominator. Other API wrappers, reasoning settings, and outside models
-remain unvalidated under these conditions. [Confirmation and rejection evidence](docs/current.en.md)
+## v0.4.1 per-model blind confirmation
+
+**The fresh blind batch scored 116/120 (96.7%), compared with 115/120 (95.8%) for
+v0.4.0 on the same responses.** We collected 15 replies per model. The denominator includes
+misclassifications and `unknown` responses.
+
+| Model | v0.4.0 | v0.4.1 |
+| --- | ---: | ---: |
+| GPT-5.6 Luna | 13/15 | 14/15 |
+| GPT-5.6 Terra | 15/15 | 15/15 |
+| GPT-5.6 Sol | 15/15 | 15/15 |
+| GPT-6 Astra | 14/15 | 14/15 |
+| GPT-6 Sol | 14/15 | 14/15 |
+| GPT-6 Luna | 15/15 | 15/15 |
+| GPT-6.1 Sol | 15/15 | 15/15 |
+| GPT-6.1 Terra | 14/15 | 14/15 |
+
+The only change was a correctly identified GPT-5.6 Luna response missing its closing
+brace. Each route met the preset 14/15 floor. The exact one-sided paired p-value was 0.50.
+The evaluation used Codex subscription, CLI 0.169.0-alpha.11.1, and Low reasoning.
+[Confirmation and rejection evidence](docs/current.en.md)
 
 ## Use it online
 
