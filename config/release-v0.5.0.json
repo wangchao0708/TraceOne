@@ -1,0 +1,293 @@
+{
+  "schema": "traceone-release-manifest-v2",
+  "version": "0.5.0",
+  "release_date": "2026-11-21",
+  "current_routes": [
+    "gpt-5.6-luna",
+    "gpt-5.6-terra",
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra"
+  ],
+  "historical_method": "optimized",
+  "prompt": {
+    "path": "prompts/identity-replacement-v1.txt",
+    "sha256": "441797bb623cee418ae557bfb481232d0a2becef4dbcbdc366dd8d55e7c58992",
+    "normalized_text_sha256": "aa39bb9e7966064709402caef9922d3788ac5ac362768ac0b62739d5e10eecb1",
+    "requests": 1,
+    "requested_numbers": 315
+  },
+  "assets": [
+    {
+      "path": "src/traceone/current.py",
+      "sha256": "2384853052a558a0669c82772456966c4fd3379deefc0568fb2df53e268112b6"
+    },
+    {
+      "path": "src/traceone/optimized.py",
+      "sha256": "52ccf7f9610cc5068a1cce9118893da47a4d1eb5f163a068c993158f8192e5a5"
+    },
+    {
+      "path": "dist/current.js",
+      "sha256": "778d240bae30adfb585c74d26d7c9ec871975067889b8e8239c1a1eeccbd363e"
+    },
+    {
+      "path": "dist/traceone.js",
+      "sha256": "57a74805ee719c8b0c841929bdfc365a30c58f6081ee2a35629f01f96384170c"
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "3040f2a78b977882329d133f5b52f5cf38a9fb5bfbf4ffb44425bb731c8bee55"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "38bb40fc3140847af03baaa7a6f2c97bc3e88cfcf3b77589e257e6affd62a4fb"
+    },
+    {
+      "path": "src/traceone/data/identity-replacement-v1.txt",
+      "sha256": "441797bb623cee418ae557bfb481232d0a2becef4dbcbdc366dd8d55e7c58992"
+    },
+    {
+      "path": "src/traceone/data/unified_bank_v2_16.json",
+      "sha256": "1c2cb74d372f9f0f30d0dabbb7b7a838660d2f769a88d0c8489e4c662e088c21"
+    },
+    {
+      "path": "src/traceone/data/codex_low_v8_optimized.json",
+      "sha256": "9deaa49ce8ce46b43088b133afe36ee20a1f64a227e53df7cd96a1fb1514109b"
+    },
+    {
+      "path": "src/traceone/data/codex_low_current.json",
+      "sha256": "c6c484ecb75d408cfd79465b0556429869fe8f79070b2d5731903502cb806b1e"
+    },
+    {
+      "path": "src/traceone/data/codex_low_gpt62.json",
+      "sha256": "ca85ab000651d57ae46d24e45bfc278b4fc2216aa0da804a0a4ae0cbc7bc0774"
+    },
+    {
+      "path": "dist/data/unified_bank_v2_16.json",
+      "sha256": "1c2cb74d372f9f0f30d0dabbb7b7a838660d2f769a88d0c8489e4c662e088c21"
+    },
+    {
+      "path": "dist/data/codex_low_v8_optimized.json",
+      "sha256": "9deaa49ce8ce46b43088b133afe36ee20a1f64a227e53df7cd96a1fb1514109b"
+    },
+    {
+      "path": "dist/data/codex_low_current.json",
+      "sha256": "c6c484ecb75d408cfd79465b0556429869fe8f79070b2d5731903502cb806b1e"
+    },
+    {
+      "path": "dist/data/codex_low_gpt62.json",
+      "sha256": "ca85ab000651d57ae46d24e45bfc278b4fc2216aa0da804a0a4ae0cbc7bc0774"
+    }
+  ],
+  "confirmation": {
+    "complete": true,
+    "calls": 150,
+    "per_route": {
+      "gpt-5.6-luna": {
+        "calls": 15,
+        "incumbent": 13,
+        "candidate": 13,
+        "unknown": 2,
+        "losses": 0
+      },
+      "gpt-5.6-terra": {
+        "calls": 15,
+        "incumbent": 15,
+        "candidate": 15,
+        "unknown": 0,
+        "losses": 0
+      },
+      "gpt-5.6-sol": {
+        "calls": 15,
+        "incumbent": 15,
+        "candidate": 15,
+        "unknown": 0,
+        "losses": 0
+      },
+      "gpt-6-astra": {
+        "calls": 15,
+        "incumbent": 13,
+        "candidate": 13,
+        "unknown": 1,
+        "losses": 0
+      },
+      "gpt-6-sol": {
+        "calls": 15,
+        "incumbent": 13,
+        "candidate": 13,
+        "unknown": 1,
+        "losses": 0
+      },
+      "gpt-6-luna": {
+        "calls": 15,
+        "incumbent": 15,
+        "candidate": 15,
+        "unknown": 0,
+        "losses": 0
+      },
+      "gpt-6.1-sol": {
+        "calls": 15,
+        "incumbent": 1,
+        "candidate": 1,
+        "unknown": 1,
+        "losses": 0
+      },
+      "gpt-6.1-terra": {
+        "calls": 15,
+        "incumbent": 15,
+        "candidate": 15,
+        "unknown": 0,
+        "losses": 0
+      },
+      "gpt-6.2-sol": {
+        "calls": 15,
+        "incumbent": 0,
+        "candidate": 15,
+        "unknown": 0,
+        "losses": 0
+      },
+      "gpt-6.2-astra": {
+        "calls": 15,
+        "incumbent": 0,
+        "candidate": 14,
+        "unknown": 0,
+        "losses": 0
+      }
+    },
+    "matches": 129,
+    "baseline_matches": 100,
+    "new_routes_gate_passed": true,
+    "all_routes_gate_passed": false,
+    "source_sha256": "4dd2c032d45c9682c422e1caa0194c2a82f2760a0bccc01e296baf6bfdd32a68",
+    "protocol_sha256": "e68e78f6ea3ee6f2feff733e5b7456087a94db6691f38c25ffdb89c0b6a8b1d1",
+    "freeze_sha256": "fd16a774ca90ab0173fdd7fe3a156bccf6ef2a042660dc2048fe032c24a420eb",
+    "artifact_sha256": "3bf05eba8339f1080138e05b826fca5701ac48161eaff5df7b00777f16109c9d",
+    "request_failures": 0,
+    "tools": 0,
+    "runtime": "codex-cli 0.171.0-alpha.13",
+    "baseline": "v0.4.1",
+    "baseline_revision": "d8b5808bfa9d4ade9f1037d182de9b8c4c38b020",
+    "gate_passed": true,
+    "gate_scope": "new routes each >=14/15 and no losses on previously correct old-route responses",
+    "new_models_each_at_least_14": true,
+    "verified_frozen_files": 28,
+    "replay": {
+      "path": "data/public/confirmation-gpt62-v1.jsonl",
+      "sha256": "772980cee9ebd7313d3d66d5aa2980268dde645243ebe36fcbf7f1217fc0b22f"
+    },
+    "evaluation": {
+      "path": "data/gpt62-extension-v1-evaluation.json",
+      "sha256": "33b6847593bb5e68b8e008a5bc07960b791bb0ec248b41d6f101bd6c93c2035f"
+    },
+    "provenance": {
+      "run_id": "gpt62-315-confirmation-v3",
+      "stage": "confirmation",
+      "runtime": "codex-cli 0.171.0-alpha.13",
+      "reasoning_effort": "low",
+      "requests_per_response": 1,
+      "requested_numbers": 315,
+      "prompt_sha256": "aa39bb9e7966064709402caef9922d3788ac5ac362768ac0b62739d5e10eecb1",
+      "output_schema": null,
+      "paid_api": false,
+      "quota_reset": false,
+      "frozen_at": "2026-11-21T15:03:33.379861+00:00"
+    },
+    "candidate_frozen_at": "2026-11-21T15:03:27.502897+00:00",
+    "stress": {
+      "artifact_sha256": "3bf05eba8339f1080138e05b826fca5701ac48161eaff5df7b00777f16109c9d",
+      "groups": {
+        "reference": {
+          "calls": 191,
+          "incumbent": 43,
+          "candidate": 43,
+          "newly_named": 0,
+          "extension_labels": 1
+        },
+        "new_uniform": {
+          "calls": 768,
+          "incumbent": 9,
+          "candidate": 9,
+          "newly_named": 0,
+          "extension_labels": 8
+        }
+      },
+      "uniform_seed": 202611212,
+      "pass": true
+    },
+    "diagnostics": {
+      "strict_grid_responses": 103,
+      "completed_error_count": 0,
+      "usage": {
+        "input_tokens": {
+          "recorded": 150,
+          "total": 2581309,
+          "median": 17468.0
+        },
+        "cached_input_tokens": {
+          "recorded": 150,
+          "total": 2161152,
+          "median": 14208.0
+        },
+        "output_tokens": {
+          "recorded": 150,
+          "total": 104706,
+          "median": 672.0
+        },
+        "reasoning_output_tokens": {
+          "recorded": 150,
+          "total": 3777,
+          "median": 26.0
+        }
+      }
+    },
+    "development": {
+      "cohorts": [
+        "gpt62-315-development-v1",
+        "gpt62-315-development-v2",
+        "gpt62-315-family-development-v1",
+        "gpt62-315-calibration-v1",
+        "gpt62-315-confirmation-v1",
+        "gpt62-315-joint-calibration-v1",
+        "gpt62-315-confirmation-v2"
+      ],
+      "training_rows": 1114,
+      "training_label_counts": {
+        "gpt-6-luna": 125,
+        "gpt-5.6-terra": 126,
+        "gpt-6.1-terra": 126,
+        "gpt-5.6-luna": 125,
+        "gpt-6-sol": 126,
+        "gpt-5.6-sol": 126,
+        "gpt-6.2-sol": 118,
+        "gpt-6.2-astra": 118,
+        "gpt-6.1-sol": 62,
+        "gpt-6-astra": 62
+      },
+      "calibration_calls": 80,
+      "eligible_calibration_per_new_route": {
+        "gpt-6.2-sol": 38,
+        "gpt-6.2-astra": 40
+      },
+      "inspected_failed_confirmations": [
+        {
+          "run": "gpt62-315-confirmation-v1",
+          "sol": "12/15",
+          "astra": "14/15",
+          "passed": false
+        },
+        {
+          "run": "gpt62-315-confirmation-v2",
+          "sol": "12/15",
+          "astra": "13/15",
+          "old_correct_losses": 2,
+          "passed": false
+        }
+      ]
+    }
+  }
+}

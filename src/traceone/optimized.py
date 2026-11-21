@@ -173,7 +173,15 @@ def identify_text_optimized(text: str, *, bank: dict | None = None, artifact: di
         base = AdapterResult("unknown", None, None, {}, outer)
         return SupportResult("unknown", None, None, None, None, None, "invalid", base)
     numbers = list(parsed.numbers)
-    x = (feature_vector(numbers, bank, artifact["group_weights"])-np.asarray(artifact["feature_mean"]))
+    vector = feature_vector(numbers, bank, artifact["group_weights"])
+    prefix_length = artifact.get("prefix_length", 0)
+    if prefix_length:
+        vector = np.r_[vector, np.asarray(numbers[:prefix_length])/355]
+    prefix_digits = artifact.get("prefix_digits", 0)
+    if prefix_digits:
+        digits = (np.asarray(numbers[:prefix_digits])[:, None] // np.array([1, 10, 100])) % 10
+        vector = np.r_[vector, np.eye(10)[digits].ravel()]
+    x = vector-np.asarray(artifact["feature_mean"])
     x = x/np.asarray(artifact["feature_scale"])*np.asarray(artifact["feature_multiplier"])
     if artifact["classifier"] == "kernel":
         training = np.asarray(artifact["training_features"])

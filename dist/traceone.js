@@ -505,6 +505,15 @@ function identifyOptimized(text, bank, artifact) {
   const groups = optimizedGroups(parsed.numbers, bank);
   const feature = ["bank", "raw", "structure", "order"]
     .filter((name) => Number(artifact.group_weights[name] ?? 0) > 0).flatMap((name) => groups[name]);
+  if (artifact.prefix_length) {
+    feature.push(...parsed.numbers.slice(0, artifact.prefix_length).map((value) => value / 355));
+  }
+  for (const value of parsed.numbers.slice(0, artifact.prefix_digits ?? 0)) {
+    for (const factor of [1, 10, 100]) {
+      const digit = Math.floor(value / factor) % 10;
+      for (let choice = 0; choice < 10; choice += 1) feature.push(Number(choice === digit));
+    }
+  }
   const x = feature.map((v, i) => (v - artifact.feature_mean[i]) / artifact.feature_scale[i] * artifact.feature_multiplier[i]);
   let scores;
   if (artifact.classifier === "kernel") {

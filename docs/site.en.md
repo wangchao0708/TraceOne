@@ -1,10 +1,14 @@
 # TraceOne Web
 
-The default Current Codex profile is v0.4.1. Fresh blind confirmation matched
-116/120, with each route at 14/15 or higher. Both modes share the one-question,
-315-integer classifier and show a note when bounded recovery applies. Historical
-includes GPT-5.5 and corresponds to `traceone identify answer.json --method optimized`.
-[Current profile and evidence](current.en.md)
+The default Current Codex profile is v0.5.0, adding GPT-6.2 Sol/Astra to the candidate set.
+They scored 15/15 and 14/15; total 129/150. The all-ten-route gate failed.
+GPT-6.1 Sol cannot be reliably identified under current conditions; both languages and modes
+show this limitation. Both modes retain the same question and 315 requested integers.
+Bounded recovery keeps format warnings. Historical includes GPT-5.5 and corresponds to
+`--method optimized`. [Per-route evidence and limits](current.en.md)
+
+The eight-route workflow and implementation below are historical. The linked current
+evidence documents the extension, calibration, and confirmation.
 
 [简体中文](site.md) | [English](site.en.md)
 

@@ -120,6 +120,7 @@ def _gap(scores, index):
 @lru_cache(maxsize=1)
 def _assets():
     profile = json.loads(files("traceone").joinpath("data/codex_low_current.json").read_text(encoding="utf-8"))
+    profile["extension"] = json.loads(files("traceone").joinpath("data/codex_low_gpt62.json").read_text(encoding="utf-8"))
     return load_bank(), load_optimized(), profile
 
 
@@ -360,7 +361,7 @@ def _fusion_result(text, assets, fusion, original):
                    support_path="current_agreement")
 
 
-def identify_text_current(text, *, response_format="grid", guard=None):
+def _identify_v041(text, *, response_format="grid", guard=None):
     """Return a locally computed route decision using the frozen current profile."""
     if response_format != "grid":
         raise ValueError("current profile requires a 9x35 grid")
@@ -374,3 +375,61 @@ def identify_text_current(text, *, response_format="grid", guard=None):
     if repaired is not None:
         return _repair_result(*repaired, assets, fusion, original)
     return _fusion_result(text, assets, fusion, original)
+
+
+def _extension_response(text):
+    cleaned = re.sub(r"(?<=[\[\],\s])\u200b+(?=[0-9])", "", text)
+    if cleaned != text and analyzable_response(cleaned):
+        return cleaned, "invisible_separator"
+    effective = _recover(text)
+    if analyzable_response(effective):
+        return effective, "legacy_recovery" if effective != text else None
+    repaired = _bounded_repair(text)
+    return repaired if repaired else (effective, None)
+
+
+def identify_text_current(text, *, response_format="grid", guard=None):
+    """Identify current routes with calibrated 6.2 frequency and support checks."""
+    original = _identify_v041(text, response_format=response_format, guard=guard)
+    bank, _, profile = _assets()
+    extension = profile["extension"]
+    effective, repair = _extension_response(text)
+    result = identify_text_optimized(effective, bank=bank, artifact=extension["head"])
+    joint = extension.get("joint_support")
+    label = result.adapter.label if joint else result.label
+    if label not in extension["new_models"]:
+        return original
+    parent_result = _identify_v041(effective) if effective != text else original
+    if parent_result.label not in extension["parent_routes"][label]:
+        return original
+    target = extension["models"].index(label)
+    parsed = parse_grid_response(effective)
+    counts = np.bincount(parsed.numbers, minlength=356)[1:]
+    frequency_scores = [float(counts @ np.log(branch["probability"][target]) / len(parsed.numbers))
+                        for branch in extension["frequency"]]
+    if joint:
+        if result.adapter.adapter_margin <= 1e-12:
+            return original
+        entry = joint[label]
+        values = [result.support_distance, *(-value for value in frequency_scores),
+                  -result.adapter.adapter_margin]
+        if extension.get("parent_conflict"):
+            conflict = max(0., (parent_result.adapter.adapter_margin or 0.)-result.adapter.adapter_margin)
+            values.append(conflict if parent_result.label == ASTRA else 0.)
+        statistic = float(np.max((np.asarray(values)-entry["center"])/entry["scale"]))
+        if not np.isfinite(statistic) or statistic > entry["threshold"]+1e-12:
+            return original
+        statistic = max(0., statistic)
+        p = (1+sum(value >= statistic-1e-12 for value in entry["calibration"]))/(len(entry["calibration"])+1)
+        result = replace(result, label=label, status="identified", support_passed=True,
+                         support_distance=statistic, support_threshold=entry["threshold"], support_p_value=p)
+    else:
+        for score, branch in zip(frequency_scores, extension["frequency"]):
+            if score < branch["floors"][target] - 1e-12:
+                return original
+    if repair:
+        outer = result.adapter.outer_guard
+        raw = parse_grid_response(text)
+        outer = replace(outer, format_compliant=False, parse_errors=(*raw.errors, repair))
+        result = replace(result, adapter=replace(result.adapter, outer_guard=outer))
+    return replace(result, support_path="gpt62_joint" if joint else "gpt62_extension")

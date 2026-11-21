@@ -4,6 +4,6 @@ title: "TraceOne: One-response behavioral route attribution and degradation audi
 type: software
 authors:
   - name: "wangchao0708"
-version: 0.4.1
-date-released: 2026-11-15
+version: 0.5.0
+date-released: 2026-11-21
 license: MIT

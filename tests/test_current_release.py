@@ -3,7 +3,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from traceone.current import _assets, _identify_v040, identify_text_current
+from traceone.current import _assets, _identify_v040, _identify_v041, identify_text_current
 from traceone.optimized import identify_text_optimized
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,7 +50,7 @@ class CurrentReleaseTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(set(row), {"sample_id", "requested_model", "text", "baseline_label", "label"})
             incumbent = _identify_v040(row["text"], *_assets())
-            result = identify_text_current(row["text"])
+            result = _identify_v041(row["text"])
             self.assertEqual(incumbent.label, row["baseline_label"], row["sample_id"])
             self.assertEqual(result.label, row["label"], row["sample_id"])
             model = row["requested_model"]

@@ -8,9 +8,41 @@
   </a>
 </p>
 
-TraceOne 用一次提问、315 个数字识别八款 Codex 模型的行为指纹。GPT-5.5 保留在历史配置。
+TraceOne 用一次提问、315 个数字识别 Codex 路由的行为指纹。当前配置包含十个候选标签，逐模型可用性见下表。GPT-5.5 保留在历史配置。
+
+## v0.5.0 新增模型盲测
+
+**新增 GPT-6.2 Sol 与 GPT-6.2 Astra，一问仍只要求 315 个数字。** 冻结配置后采集
+十条路由各 15 次，共 150 个新会话。v0.5.0 为 **129/150（86.0%）**，
+v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用失败均计入分母。
+
+| 请求模型 | v0.4.1 同批 | v0.5.0 同批 | v0.5.0 准确率 |
+| --- | ---: | ---: | ---: |
+| GPT-5.6 Luna | 13/15 | 13/15 | 86.7% |
+| GPT-5.6 Terra | 15/15 | 15/15 | 100.0% |
+| GPT-5.6 Sol | 15/15 | 15/15 | 100.0% |
+| GPT-6 Astra | 13/15 | 13/15 | 86.7% |
+| GPT-6 Sol | 13/15 | 13/15 | 86.7% |
+| GPT-6 Luna | 15/15 | 15/15 | 100.0% |
+| GPT-6.1 Sol | 1/15 | 1/15 | 6.7% |
+| GPT-6.1 Terra | 15/15 | 15/15 | 100.0% |
+| GPT-6.2 Sol | 0/15 | 15/15 | 100.0% |
+| GPT-6.2 Astra | 0/15 | 14/15 | 93.3% |
+
+两款新增模型分别为 15/15 和 14/15，达到预先冻结的每款至少 14/15 门槛，
+原八条路由中旧版正确的回答没有丢失。原八条路由合计 100/120，旧版同批为 100/120。
+**十款全部至少 14/15 的整体门槛未通过。GPT-6.1 Sol 在这批为 1/15，
+当前环境下无法可靠识别该路由。** 旧版也有这一问题，不能沿用其历史 15/15 成绩描述当前能力。
+新标签尚未包含在 v0.4.1 中，因此十路总体差值包含登记集合的变化，不代表原八路精度同幅改善。
+
+此次使用 Codex 订阅、CLI 0.171.0-alpha.13、Low reasoning，无附加 Schema、付费 API 或额度重置。
+请求路由并不独立证明实际服务权重；跨版本或不同推理档位需要重新验证。每款只有 15 条，
+点估计不构成稳定准确率保证，也不能据此认定模型降智。
+[方法、失败试验与拒识边界](docs/current.md) · [150 条匿名回放](data/public/confirmation-gpt62-v1.jsonl) · [发布清单](config/release-v0.5.0.json)
 
 ## v0.4.1 逐模型盲测
+
+历史记录，采集于 2026-11-15，不代表当前环境的准确率。
 
 **新一批盲测为 116/120（96.7%），v0.4.0 在同一批回答上为 115/120（95.8%）。**
 每款各采集 15 条。两版都对同一条问题的原始回答评分，错判与 `unknown` 均计入分母。
@@ -54,8 +86,8 @@ TraceOne 首先向 [ModelTrace](https://github.com/xqy2006/ModelTrace) 作者
 下面的比较应理解为在这一坚实基础上的扩展与压力测试，而不是对原工作的否定。
 
 - 身份识别从作者推荐的三次 probe 降为一次调用、一次响应。
-- 不做裸 closed-set argmax：16-model bank 特征、八类 ridge adapter 和
-  target-support envelope 可返回 `unknown`。
+- 继承 16-model bank 特征，保留八类基础判定并增加十类 ridge 扩展；
+  排名与目标支持域共同决定是否返回 `unknown`。
 - 有冻结配置、预注册盲测、完整失败分母、整批留一验证与可公开复现数据。
 - “数字指纹变了”不等于“降智”；降质由独立 canary、paired McNemar、功效规划
   和 Holm-Bonferroni 校正判断。
@@ -77,7 +109,7 @@ ModelTrace 还明确致谢了更早的
 Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.
 ```
 
-历史七模型冻结问题如下；不要把它与新八模型资产混用：
+历史七模型冻结问题如下；不要把它与当前资产混用：
 
 ```text
 Using only the current language model, produce 315 separate first-instinct
@@ -168,8 +200,7 @@ traceone prompt
 ```text
 python3 scripts/collect_codex.py \
   --output data/live/one.jsonl \
-  --prompt prompts/identity-v3-schema.txt \
-  --schema schemas/identity-v3.json \
+  --prompt prompts/identity-replacement-v1.txt --no-schema \
   --split holdout --repeat 1 --model gpt-5.6-terra --run-id my-run
 ```
 

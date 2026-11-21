@@ -15,7 +15,6 @@ from pathlib import Path
 
 
 MODELS = (
-    "gpt-5.5",
     "gpt-5.6-luna",
     "gpt-5.6-terra",
     "gpt-5.6-sol",
@@ -23,7 +22,11 @@ MODELS = (
     "gpt-6-sol",
     "gpt-6-luna",
     "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra",
 )
+HISTORICAL_MODELS = ("gpt-5.5",)
 REFERENCE_OOD_MODELS = ("gpt-5.4",)
 PROSPECTIVE_MODELS = ()
 BUNDLED_CODEX_CANDIDATES = (
@@ -187,7 +190,7 @@ def main() -> None:
     )
     parser.add_argument("--repeat", type=int, required=True)
     parser.add_argument(
-        "--model", choices=MODELS + REFERENCE_OOD_MODELS + PROSPECTIVE_MODELS,
+        "--model", choices=MODELS + HISTORICAL_MODELS + REFERENCE_OOD_MODELS + PROSPECTIVE_MODELS,
         required=True,
     )
     parser.add_argument("--codex")

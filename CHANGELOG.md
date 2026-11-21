@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2026-11-21
+
+- Added GPT-6.2 Sol/Astra using the unchanged one-question, 315-integer prompt.
+- Froze a compact discrete-digit ridge extension and calibrated joint support before a fresh 150-call confirmation.
+- New routes scored 15/15 and 14/15, passing their gate with no loss of old-route correct decisions.
+- Overall 129/150. The all-ten-route gate FAILED; GPT-6.1 Sol is unreliable under current conditions.
+- Published per-route same-batch comparisons, all 150 anonymous responses, failed-trial history, and Python/browser replay checks.
+- Retained conservative degradation screening, unknown, historical evidence, and ModelTrace credit.
+
 ## 0.4.1 — 2026-11-15
 
 - Kept one question requesting 315 integers in the CLI and web.

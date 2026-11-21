@@ -133,6 +133,43 @@ function identifyLuna(text, bank, baseline, head, terra, luna) {
 }
 
 // The classifier components are frozen together with the confirmation run.
+function oneJsonArray(text) {
+  const object = text.match(/^\s*\{\s*("(?:[^"\\]|\\[\s\S])*")\s*:\s*(\[[\s\S]*\])\s*\}\s*$/u);
+  if (!object) return null;
+  try {
+    if (JSON.parse(object[1]) !== "numbers" || !Array.isArray(JSON.parse(object[2]))) return null;
+  } catch { return null; }
+  return text.replace(
+    /"(?:[^"\\]|\\[\s\S])*"|(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/gu,
+    (token, number) => number !== undefined && /[.eE]/u.test(number) ? "null" : token,
+  );
+}
+function repairJson(raw) {
+  const input = raw.trimEnd();
+  if (!input.trimStart().startsWith("{")) return null;
+  if (input.endsWith("]")) {
+    const effective = oneJsonArray(input + "}");
+    if (effective && usableNumbers(effective).length) return [effective, "outer_brace"];
+  }
+  if (/\]\s*\}$/u.test(input)) {
+    const effective = oneJsonArray(input.slice(0, -1) + "]}");
+    if (effective && usableNumbers(effective).length) return [effective, "outer_array_end"];
+  }
+  try { JSON.parse(input); return null; } catch { /* inspect the remaining syntax case */ }
+  let matches = 0;
+  const value = input.replace(/(?<=[\[,])\s*[1-9][0-9]{0,2}\s*-\s*[1-9][0-9]{0,2}(?=\s*[,\]])/gu, () => {
+    matches += 1;
+    return "null";
+  });
+  if (matches !== 1) return null;
+  const effective = oneJsonArray(value);
+  if (!effective) return null;
+  const parsed = parseGridResponse(effective);
+  if (parsed.numbers.length !== 314 || parsed.errors.length !== 1
+      || !parsed.errors[0].endsWith("_not_integer")) return null;
+  return [effective, "malformed_expression"];
+}
+
 function decision(text, bank, baseline, profile) {
   const { head, terra, luna, mixture, envelope, correction, abstention, joint } = profile;
   const related = ["gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra"];
@@ -400,42 +437,6 @@ function decision(text, bank, baseline, profile) {
       ...inner, ...outer, ...inner.map((value, i) => value - outer[i])];
     return weighted(inputs, ...fusion.guard) > fusion.thresholds[target] + fusion.reserve + 1e-12 ? label : before;
   }
-  function oneJsonArray(text) {
-    const object = text.match(/^\s*\{\s*("(?:[^"\\]|\\[\s\S])*")\s*:\s*(\[[\s\S]*\])\s*\}\s*$/u);
-    if (!object) return null;
-    try {
-      if (JSON.parse(object[1]) !== "numbers" || !Array.isArray(JSON.parse(object[2]))) return null;
-    } catch { return null; }
-    return text.replace(
-      /"(?:[^"\\]|\\[\s\S])*"|(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/gu,
-      (token, number) => number !== undefined && /[.eE]/u.test(number) ? "null" : token,
-    );
-  }
-  function repairJson(raw) {
-    const input = raw.trimEnd();
-    if (!input.trimStart().startsWith("{")) return null;
-    if (input.endsWith("]")) {
-      const effective = oneJsonArray(input + "}");
-      if (effective && usableNumbers(effective).length) return [effective, "outer_brace"];
-    }
-    if (/\]\s*\}$/u.test(input)) {
-      const effective = oneJsonArray(input.slice(0, -1) + "]}");
-      if (effective && usableNumbers(effective).length) return [effective, "outer_array_end"];
-    }
-    try { JSON.parse(input); return null; } catch { /* inspect the remaining syntax case */ }
-    let matches = 0;
-    const value = input.replace(/(?<=[\[,])\s*[1-9][0-9]{0,2}\s*-\s*[1-9][0-9]{0,2}(?=\s*[,\]])/gu, () => {
-      matches += 1;
-      return "null";
-    });
-    if (matches !== 1) return null;
-    const effective = oneJsonArray(value);
-    if (!effective) return null;
-    const parsed = parseGridResponse(effective);
-    if (parsed.numbers.length !== 314 || parsed.errors.length !== 1
-        || !parsed.errors[0].endsWith("_not_integer")) return null;
-    return [effective, "malformed_expression"];
-  }
   function repairLabel(effective, method, fusion) {
     const label = identifyJoint(effective)[0];
     const target = mixture.models.indexOf(label);
@@ -471,11 +472,12 @@ function decision(text, bank, baseline, profile) {
 let currentPromise;
 export function loadCurrentProfile() {
   if (!currentPromise) {
-    currentPromise = fetch(new URL("./data/codex_low_current.json", import.meta.url))
-      .then((response) => {
+    currentPromise = Promise.all(["codex_low_current.json", "codex_low_gpt62.json"].map((name) =>
+      fetch(new URL(`./data/${name}`, import.meta.url)).then((response) => {
         if (!response.ok) throw new Error("Unable to load current model profiles");
         return response.json();
-      })
+      })))
+      .then(([current, extension]) => ({ ...current, extension }))
       .catch((error) => {
         currentPromise = undefined;
         throw error;
@@ -484,7 +486,7 @@ export function loadCurrentProfile() {
   return currentPromise;
 }
 
-export function identifyCurrentProfile(text, { bank, adapter, current }) {
+function identifyPreviousProfile(text, { bank, adapter, current }) {
   const [label, completed, method] = decision(text, bank, adapter, current);
   const [effective, repairs] = completed ? [completed, [method]] : recover(text);
   const original = identifyWithArtifacts(text, { bank, adapter });
@@ -504,5 +506,66 @@ export function identifyCurrentProfile(text, { bank, adapter, current }) {
     supportPValue: sameCandidate ? source.supportPValue : null,
     parsed: repairs.length ? { ...kernel.parsed, valid: false, repairs } : source.parsed,
     adapter: { ...source.adapter, adapterScores: kernel.adapter.adapterScores },
+  };
+}
+
+function integerTokens(text) {
+  return text.replace(
+    /"(?:[^"\\]|\\[\s\S])*"|(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/gu,
+    (token, number) => number !== undefined && /[.eE]/u.test(number) ? "null" : token,
+  );
+}
+
+function extensionResponse(text) {
+  const normalized = integerTokens(text);
+  const cleaned = normalized.replace(/(?<=[\[\],\s])\u200b+(?=[0-9])/gu, "");
+  if (cleaned !== normalized && usableNumbers(cleaned).length) return [cleaned, "invisible_separator"];
+  const [effective] = recover(normalized);
+  if (usableNumbers(effective).length) {
+    return [effective, effective !== text ? "legacy_recovery" : null];
+  }
+  return repairJson(normalized) ?? [effective, null];
+}
+
+export function identifyCurrentProfile(text, assets) {
+  const { bank, adapter, current } = assets;
+  const extension = current.extension;
+  if (!extension) return identifyPreviousProfile(text, assets);
+  const original = identifyPreviousProfile(integerTokens(text), assets);
+  const [effective, repair] = extensionResponse(text);
+  const result = identifyWithArtifacts(effective, { bank, adapter: extension.head });
+  const joint = extension.joint_support;
+  const label = joint ? result.adapter.label : result.label;
+  if (!extension.new_models.includes(label)) return original;
+  const parent = effective !== text ? identifyPreviousProfile(effective, assets) : original;
+  if (!extension.parent_routes[label].includes(parent.label)) return original;
+  const target = extension.models.indexOf(label);
+  const counts = Array(355).fill(0);
+  for (const number of result.parsed.numbers) counts[number - 1] += 1;
+  const frequency = extension.frequency.map((branch) =>
+    branch.probability[target].reduce((sum, value, i) =>
+      sum + Math.log(value) * counts[i], 0) / result.parsed.numbers.length
+  );
+  if (joint) {
+    if (result.adapter.adapterMargin <= 1e-12) return original;
+    const entry = joint[label];
+    const vector = [result.supportDistance, ...frequency.map((score) => -score), -result.adapter.adapterMargin];
+    if (extension.parent_conflict) {
+      const conflict = Math.max(0, (parent.adapter.adapterMargin ?? 0) - result.adapter.adapterMargin);
+      vector.push(parent.label === ASTRA ? conflict : 0);
+    }
+    const statistic = Math.max(0, ...vector.map((value, i) => (value - entry.center[i]) / entry.scale[i]));
+    if (!Number.isFinite(statistic) || statistic > entry.threshold + 1e-12) return original;
+    Object.assign(result, { label, status: "identified", supportPassed: true,
+      supportDistance: statistic, supportThreshold: entry.threshold,
+      supportPValue: (1 + entry.calibration.filter((value) => value >= statistic - 1e-12).length)
+        / (entry.calibration.length + 1) });
+  } else if (frequency.some((score, i) => score < extension.frequency[i].floors[target] - 1e-12)) {
+    return original;
+  }
+  return {
+    ...result,
+    supportPath: joint ? "gpt62_joint" : "gpt62_extension",
+    parsed: repair ? { ...result.parsed, valid: false, repairs: [repair] } : result.parsed,
   };
 }

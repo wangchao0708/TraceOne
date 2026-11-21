@@ -12,6 +12,7 @@ const mirroredAssets = [
   "unified_bank_v2_16.json",
   "codex_low_v8_optimized.json",
   "codex_low_current.json",
+  "codex_low_gpt62.json",
 ];
 const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json"));
 if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(mirroredAssets.slice().sort())) {
@@ -52,7 +53,10 @@ if (!html.includes('id="routeNotice"') || !app.includes('setText("routeNotice", 
 if (!html.includes('value="gpt-6.1-sol"') || !app.includes("ambiguousPair")) {
   throw new Error("the eighth option and conservative pair-mismatch verdict are required");
 }
-for (const model of ["gpt-6-sol", "gpt-6-luna", "gpt-6.1-terra"]) {
+if (!app.includes("unreliableCurrentRoute")) {
+  throw new Error("current GPT-6.1 Sol comparisons must remain inconclusive");
+}
+for (const model of ["gpt-6-sol", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"]) {
   if (!html.includes(`value="${model}"`) || !app.includes(`"${model}"`)) {
     throw new Error(`${model} is missing from the page`);
   }

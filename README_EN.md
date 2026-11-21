@@ -8,10 +8,45 @@
   </a>
 </p>
 
-TraceOne identifies eight Codex route fingerprints from one question requesting 315 integers.
-GPT-5.5 remains available in the historical profile.
+TraceOne attributes Codex route fingerprints with one question requesting 315 integers. The current profile has ten candidate labels; per-route qualification is shown below. GPT-5.5 remains in the historical profile.
+
+## v0.5.0 blind confirmation for new routes
+
+**Adds GPT-6.2 Sol and GPT-6.2 Astra, retaining one question requesting 315 integers.**
+The candidate was frozen before collecting 150 fresh sessions, 15 per requested route.
+v0.5.0 matched **129/150 (86.0%)**, versus 100/150 (66.7%) for v0.4.1
+on the same responses. Errors, `unknown`, and failed calls remain in the denominator.
+
+| Requested route | v0.4.1 same batch | v0.5.0 same batch | v0.5.0 accuracy |
+| --- | ---: | ---: | ---: |
+| GPT-5.6 Luna | 13/15 | 13/15 | 86.7% |
+| GPT-5.6 Terra | 15/15 | 15/15 | 100.0% |
+| GPT-5.6 Sol | 15/15 | 15/15 | 100.0% |
+| GPT-6 Astra | 13/15 | 13/15 | 86.7% |
+| GPT-6 Sol | 13/15 | 13/15 | 86.7% |
+| GPT-6 Luna | 15/15 | 15/15 | 100.0% |
+| GPT-6.1 Sol | 1/15 | 1/15 | 6.7% |
+| GPT-6.1 Terra | 15/15 | 15/15 | 100.0% |
+| GPT-6.2 Sol | 0/15 | 15/15 | 100.0% |
+| GPT-6.2 Astra | 0/15 | 14/15 | 93.3% |
+
+The new routes scored 15/15 and 14/15, meeting the frozen minimum of 14/15 each,
+with no losses on old-route responses that v0.4.1 correctly identified. The original eight
+routes scored 100/120, versus 100/120 for v0.4.1 on this batch.
+**The all-ten-routes minimum of 14/15 FAILED. GPT-6.1 Sol scored 1/15
+and cannot be reliably identified under these current conditions.** The baseline also has this
+problem; its historical 15/15 must not be presented as current capability. v0.4.1 did not contain
+the new labels, so the overall gain includes expanding the label set.
+
+The batch used Codex subscription, CLI 0.171.0-alpha.13, Low reasoning, no separate Schema,
+no paid API, and no quota reset. Requested routes do not independently attest served weights.
+Other runtimes or reasoning levels need fresh validation. Fifteen samples per route are a
+small-batch point estimate, not a stable accuracy guarantee or evidence of capability loss.
+[Method, failed trials, and rejection limits](docs/current.en.md) · [150 anonymous responses](data/public/confirmation-gpt62-v1.jsonl) · [Release manifest](config/release-v0.5.0.json)
 
 ## v0.4.1 per-model blind confirmation
+
+Historical evidence collected on 2026-11-15, not current-environment accuracy.
 
 **The fresh blind batch scored 116/120 (96.7%), compared with 115/120 (95.8%) for
 v0.4.0 on the same responses.** We collected 15 replies per model. The denominator includes
@@ -65,8 +100,7 @@ of the original work.
 
 - Identity attribution uses one call and one response instead of the author's
   recommended three probes.
-- It is not a bare closed-set argmax. The 16-model bank features, eight-class ridge
-  adapter, and target-support envelope can return `unknown`.
+- It is not a bare closed-set argmax. The 16-model bank features, eight-class baseline plus a ten-class ridge extension, and target-support envelope can return `unknown`.
 - Frozen configurations, preregistered confirmations, complete failure
   denominators, whole-collection holdouts, and publishable data are included.
 - Fingerprint drift is not called degradation. Capability regression uses a
@@ -90,7 +124,7 @@ are instructions, not a guarantee of independent uniform randomness.
 Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.
 ```
 
-Historical seven-route Schema prompt; do not mix it with the new eight-route assets:
+Historical seven-route Schema prompt; do not mix it with current assets:
 
 ```text
 Using only the current language model, produce 315 separate first-instinct
@@ -188,8 +222,7 @@ Collect one Codex response:
 ```text
 python3 scripts/collect_codex.py \
   --output data/live/one.jsonl \
-  --prompt prompts/identity-v3-schema.txt \
-  --schema schemas/identity-v3.json \
+  --prompt prompts/identity-replacement-v1.txt --no-schema \
   --split holdout --repeat 1 --model gpt-5.6-terra --run-id my-run
 ```
 

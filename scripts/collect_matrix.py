@@ -11,7 +11,6 @@ from pathlib import Path
 
 
 MODELS = (
-    "gpt-5.5",
     "gpt-5.6-luna",
     "gpt-5.6-terra",
     "gpt-5.6-sol",
@@ -19,8 +18,11 @@ MODELS = (
     "gpt-6-sol",
     "gpt-6-luna",
     "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra",
 )
-COLLECTABLE_MODELS = MODELS + ("gpt-5.4",)
+COLLECTABLE_MODELS = MODELS + ("gpt-5.5", "gpt-5.4")
 PROJECT = Path(__file__).resolve().parents[1]
 COLLECTOR = PROJECT / "scripts" / "collect_codex.py"
 
@@ -29,7 +31,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--prompt", type=Path, required=True)
-    parser.add_argument("--schema", type=Path, required=True)
+    parser.add_argument("--schema", type=Path, default=PROJECT / "schemas/identity-v3.json")
     parser.add_argument("--no-schema", action="store_true")
     parser.add_argument("--allow-prospective", action="store_true",
                         help="legacy compatibility flag; GPT-6.1 Sol is now a registered target")

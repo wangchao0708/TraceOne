@@ -1,0 +1,1135 @@
+{
+  "complete": true,
+  "calls": 150,
+  "per_route": {
+    "gpt-5.6-luna": {
+      "calls": 15,
+      "incumbent": 13,
+      "candidate": 13,
+      "unknown": 2,
+      "losses": 0
+    },
+    "gpt-5.6-terra": {
+      "calls": 15,
+      "incumbent": 15,
+      "candidate": 15,
+      "unknown": 0,
+      "losses": 0
+    },
+    "gpt-5.6-sol": {
+      "calls": 15,
+      "incumbent": 15,
+      "candidate": 15,
+      "unknown": 0,
+      "losses": 0
+    },
+    "gpt-6-astra": {
+      "calls": 15,
+      "incumbent": 13,
+      "candidate": 13,
+      "unknown": 1,
+      "losses": 0
+    },
+    "gpt-6-sol": {
+      "calls": 15,
+      "incumbent": 13,
+      "candidate": 13,
+      "unknown": 1,
+      "losses": 0
+    },
+    "gpt-6-luna": {
+      "calls": 15,
+      "incumbent": 15,
+      "candidate": 15,
+      "unknown": 0,
+      "losses": 0
+    },
+    "gpt-6.1-sol": {
+      "calls": 15,
+      "incumbent": 1,
+      "candidate": 1,
+      "unknown": 1,
+      "losses": 0
+    },
+    "gpt-6.1-terra": {
+      "calls": 15,
+      "incumbent": 15,
+      "candidate": 15,
+      "unknown": 0,
+      "losses": 0
+    },
+    "gpt-6.2-sol": {
+      "calls": 15,
+      "incumbent": 0,
+      "candidate": 15,
+      "unknown": 0,
+      "losses": 0
+    },
+    "gpt-6.2-astra": {
+      "calls": 15,
+      "incumbent": 0,
+      "candidate": 14,
+      "unknown": 0,
+      "losses": 0
+    }
+  },
+  "matches": 129,
+  "baseline_matches": 100,
+  "new_routes_gate_passed": true,
+  "all_routes_gate_passed": false,
+  "source_sha256": "4dd2c032d45c9682c422e1caa0194c2a82f2760a0bccc01e296baf6bfdd32a68",
+  "protocol_sha256": "e68e78f6ea3ee6f2feff733e5b7456087a94db6691f38c25ffdb89c0b6a8b1d1",
+  "freeze_sha256": "fd16a774ca90ab0173fdd7fe3a156bccf6ef2a042660dc2048fe032c24a420eb",
+  "artifact_sha256": "3bf05eba8339f1080138e05b826fca5701ac48161eaff5df7b00777f16109c9d",
+  "request_failures": 0,
+  "tools": 0,
+  "runtime": "codex-cli 0.171.0-alpha.13",
+  "decisions": [
+    {
+      "sample_id": "gpt62-confirmation-001",
+      "requested_model": "gpt-6-sol",
+      "label": null,
+      "baseline_label": null
+    },
+    {
+      "sample_id": "gpt62-confirmation-002",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-003",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-004",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-005",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-006",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-007",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-008",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6-astra",
+      "joint": {
+        "support_distance": 2.4072657955969605,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.21951219512195122
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-009",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-010",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-011",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 1.002413500994889,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.358974358974359
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-012",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.6005824683210941,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.6153846153846154
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-013",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-014",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-015",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.16297438161933156,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.7435897435897436
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-016",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-017",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 1.4564674620099411,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.20512820512820512
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-018",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-019",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 1.2825298752552818,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.2564102564102564
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-020",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-021",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-022",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.0,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 1.0
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-023",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-024",
+      "requested_model": "gpt-5.6-luna",
+      "label": null,
+      "baseline_label": null
+    },
+    {
+      "sample_id": "gpt62-confirmation-025",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-026",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-027",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-028",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-029",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-030",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-031",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-032",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-033",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-034",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.40743570394390183,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.6666666666666666
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-035",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-036",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-037",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-038",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-039",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-040",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-041",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-042",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-043",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-044",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-045",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6-astra",
+      "joint": {
+        "support_distance": 0.0,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 1.0
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-046",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-047",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.6590532494873622,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.6829268292682927
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-048",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-049",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6.1-sol",
+      "baseline_label": "gpt-6.1-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-050",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-051",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-052",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-053",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-054",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.0,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 1.0
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-055",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-056",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-057",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.24267154182579825,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.7435897435897436
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-058",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-059",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-060",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-061",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.8962970017114507,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.38461538461538464
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-062",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 1.5623474629890837,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.36585365853658536
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-063",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-064",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-065",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-066",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-067",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-068",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6-astra",
+      "joint": {
+        "support_distance": 0.9675003915915188,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.5609756097560976
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-069",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.9096279661418092,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.5853658536585366
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-070",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-071",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-072",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-073",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-074",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-075",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-076",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-077",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.0,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 1.0
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-078",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-079",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-080",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-081",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.0,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 1.0
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-082",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.2909191492727648,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.6923076923076923
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-083",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-084",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-085",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-086",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-087",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-088",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-089",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-090",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-091",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-092",
+      "requested_model": "gpt-5.6-luna",
+      "label": null,
+      "baseline_label": null
+    },
+    {
+      "sample_id": "gpt62-confirmation-093",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.0,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 1.0
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-094",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-095",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-096",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-097",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-098",
+      "requested_model": "gpt-6.1-sol",
+      "label": null,
+      "baseline_label": null
+    },
+    {
+      "sample_id": "gpt62-confirmation-099",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-100",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-101",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.22200185764894706,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.7804878048780488
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-102",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-103",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-104",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-105",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-106",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-107",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-108",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-109",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-110",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-111",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-112",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-113",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-114",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-115",
+      "requested_model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra",
+      "baseline_label": "gpt-6.1-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-116",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-117",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-118",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 1.209592742341532,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.3902439024390244
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-119",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-120",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-121",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.7298954708237402,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.5128205128205128
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-122",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-123",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 1.5217236988689706,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.20512820512820512
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-124",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-125",
+      "requested_model": "gpt-6-astra",
+      "label": "gpt-6.1-sol",
+      "baseline_label": "gpt-6.1-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-126",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 4.690546542550581,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.04878048780487805
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-127",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-128",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-129",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-130",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-131",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-132",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-133",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.909031413506888,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 0.38461538461538464
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-134",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-135",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6-astra",
+      "joint": {
+        "support_distance": 2.1764720892167175,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.24390243902439024
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-136",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-137",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-138",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-139",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-140",
+      "requested_model": "gpt-6.2-astra",
+      "label": "gpt-6.2-astra",
+      "baseline_label": "gpt-6-astra",
+      "joint": {
+        "support_distance": 2.8141054875179132,
+        "support_threshold": 5.629398494232504,
+        "support_p_value": 0.14634146341463414
+      }
+    },
+    {
+      "sample_id": "gpt62-confirmation-141",
+      "requested_model": "gpt-5.6-luna",
+      "label": "gpt-5.6-luna",
+      "baseline_label": "gpt-5.6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-142",
+      "requested_model": "gpt-6.1-sol",
+      "label": "gpt-6-astra",
+      "baseline_label": "gpt-6-astra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-143",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-144",
+      "requested_model": "gpt-6-luna",
+      "label": "gpt-6-luna",
+      "baseline_label": "gpt-6-luna"
+    },
+    {
+      "sample_id": "gpt62-confirmation-145",
+      "requested_model": "gpt-6-astra",
+      "label": null,
+      "baseline_label": null
+    },
+    {
+      "sample_id": "gpt62-confirmation-146",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-147",
+      "requested_model": "gpt-5.6-terra",
+      "label": "gpt-5.6-terra",
+      "baseline_label": "gpt-5.6-terra"
+    },
+    {
+      "sample_id": "gpt62-confirmation-148",
+      "requested_model": "gpt-6-sol",
+      "label": "gpt-6-sol",
+      "baseline_label": "gpt-6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-149",
+      "requested_model": "gpt-5.6-sol",
+      "label": "gpt-5.6-sol",
+      "baseline_label": "gpt-5.6-sol"
+    },
+    {
+      "sample_id": "gpt62-confirmation-150",
+      "requested_model": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "baseline_label": "gpt-6.1-sol",
+      "joint": {
+        "support_distance": 0.0,
+        "support_threshold": 4.890774122860592,
+        "support_p_value": 1.0
+      }
+    }
+  ],
+  "private_logs_published": false
+}

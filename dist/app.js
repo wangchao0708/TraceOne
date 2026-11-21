@@ -6,7 +6,7 @@ import {
 } from "./traceone.js";
 import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
 
-const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra"];
+const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
 const copyButton = document.querySelector("#copyPrompt");
 const promptText = document.querySelector("#promptText");
@@ -32,6 +32,8 @@ const MODEL_DISPLAY_NAMES = {
   "gpt-6-luna": "GPT-6 Luna",
   "gpt-6.1-sol": "GPT-6.1 Sol",
   "gpt-6.1-terra": "GPT-6.1 Terra",
+  "gpt-6.2-sol": "GPT-6.2 Sol",
+  "gpt-6.2-astra": "GPT-6.2 Astra",
 };
 
 const copy = {
@@ -44,7 +46,7 @@ const copy = {
     aboutNav: "关于",
     pageTitle: "一次提问<br />看见模型的行为指纹",
     introCopy: "分析在你的浏览器中完成，不会上传回答。",
-    routeNotice: "v0.4.1：一问 315 个数字，Codex Low reasoning 盲测 116/120。GPT-5.5 请选历史版。",
+    routeNotice: "v0.5.0：一问 315 个数字，新增 GPT-6.2 Sol / Astra 盲测 15/15、14/15。GPT-6.1 Sol 当前无法可靠识别。仅验证 Codex Low reasoning；GPT-5.5 请选历史版。",
     modelSimilarityNote: "OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。",
     modelSimilaritySource: "官方说明",
     astraOverlapWarning: "GPT-6 Astra 与 GPT-6.1 Sol 的行为分布有重叠，这两类结果需要谨慎解释。",
@@ -130,7 +132,7 @@ const copy = {
     aboutNav: "About",
     pageTitle: "One question<br />See the model's behavioral trace",
     introCopy: "Analysis stays in your browser; the response is never uploaded.",
-    routeNotice: "v0.4.1 · 315 integers in one question · 116/120 in blind tests on Codex Low reasoning. Use the historical profile for GPT-5.5.",
+    routeNotice: "v0.5.0: one question, 315 integers. GPT-6.2 Sol / Astra scored 15/15 and 14/15. GPT-6.1 Sol is currently unreliable. Evaluated on Codex Low reasoning only; use Historical for GPT-5.5.",
     modelSimilarityNote: "OpenAI states that GPT-6.1 Sol and GPT-6 Astra share data and training types and the same safeguards stack; this is a possible background factor for similar fingerprints, not evidence that it caused the overlap.",
     modelSimilaritySource: "Official source",
     astraOverlapWarning: "GPT-6 Astra and GPT-6.1 Sol have overlapping behavioral distributions; interpret these results cautiously.",
@@ -381,7 +383,9 @@ function resultPresentation(result) {
   const closelyRelated = ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra"];
   const ambiguousPair = expected !== result.label
     && closelyRelated.includes(expected) && closelyRelated.includes(result.label);
-  if (!identified || ambiguousPair) {
+  const unreliableCurrentRoute = profileSelect.value === "current"
+    && [expected, result.label].includes("gpt-6.1-sol");
+  if (!identified || ambiguousPair || unreliableCurrentRoute) {
     return {
       pillClass: " unknown",
       pillText: t.degradationUnknown,
@@ -407,7 +411,7 @@ function renderResult(result) {
   const similarity = result.adapter.outerGuard.similarity ?? 0;
   const orbit = Math.max(0, Math.min(1, similarity));
   const boundedRepair = result.parsed.repairs?.some((repair) =>
-    ["outer_brace", "outer_array_end", "malformed_expression"].includes(repair));
+    ["outer_brace", "outer_array_end", "malformed_expression", "invisible_separator"].includes(repair));
   const formatNote = result.parsed.valid ? ""
     : `<div class="error-detail">${boundedRepair ? t.repairWarning : t.formatWarning}</div>`;
   const reason = identified ? "" : `<div class="error-detail">${unknownReason(result)}</div>`;
@@ -525,9 +529,12 @@ expectedModelSelect.addEventListener("change", () => {
 });
 profileSelect.addEventListener("change", () => {
   const historical = profileSelect.value === "historical";
-  const terra = [...expectedModelSelect.options].find((option) => option.value === "gpt-6.1-terra");
-  terra.disabled = historical;
-  if (historical && expectedModelSelect.value === terra.value) expectedModelSelect.value = "";
+  for (const option of expectedModelSelect.options) {
+    if (option.value && !TARGET_MODELS.includes(option.value)) option.disabled = historical;
+  }
+  if (historical && expectedModelSelect.value && !TARGET_MODELS.includes(expectedModelSelect.value)) {
+    expectedModelSelect.value = "";
+  }
   lastResult = null;
   setMode(mode);
 });

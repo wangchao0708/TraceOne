@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "traceone"
-version = "0.4.1"
+version = "0.5.0"
 description = "Single-call behavioral route attribution and degradation auditing for Codex models"
 license = {file = "LICENSE"}
 readme = "README.md"
@@ -28,5 +28,6 @@ traceone = [
   "data/identity-v3-schema.txt",
   "data/codex_low_v8_optimized.json",
   "data/codex_low_current.json",
+  "data/codex_low_gpt62.json",
   "data/identity-replacement-v1.txt",
 ]
