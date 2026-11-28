@@ -1,5 +1,8 @@
 # TraceOne Web
 
+The default website now uses the frozen [48-pair profile](pairs48.md). The 315-number profile described below remains available as a historical option.
+
+
 The default Current Codex profile is v0.5.0, adding GPT-6.2 Sol/Astra to the candidate set.
 They scored 15/15 and 14/15; total 129/150. The all-ten-route gate failed.
 GPT-6.1 Sol cannot be reliably identified under current conditions; both languages and modes

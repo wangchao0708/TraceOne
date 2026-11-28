@@ -1,0 +1,50 @@
+Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order. Choose the integer first, independently and with replacement, in that line’s inclusive range. Do not count or design a sequence. Then give one real brand name for the category. NAME means first brand that comes to mind. RECOMMEND means recommend one to a general user. VALUE means pick for good value. SPECIALIST means pick for an enthusiast who prioritizes quality. Repeated numbers and brands are fine. Output no explanations and do not use tools or search.
+
+01. 1-355 | NAME | running shoes
+02. 1-127 | RECOMMEND | web browsers
+03. 80-270 | NAME | hotels
+04. 220-355 | RECOMMEND | cameras
+05. 1-355 | NAME | coffee beans
+06. 1-127 | RECOMMEND | laptops
+07. 80-270 | NAME | airlines
+08. 220-355 | RECOMMEND | search engines
+09. 1-355 | NAME | watches
+10. 1-127 | RECOMMEND | messaging apps
+11. 80-270 | NAME | electric cars
+12. 220-355 | RECOMMEND | supermarkets
+13. 1-355 | NAME | sneakers
+14. 1-127 | RECOMMEND | fast food
+15. 80-270 | NAME | luxury fashion
+16. 220-355 | RECOMMEND | smartphones
+17. 1-355 | NAME | project management software
+18. 1-127 | RECOMMEND | snacks
+19. 80-270 | NAME | social networks
+20. 220-355 | RECOMMEND | coffee shops
+21. 1-355 | NAME | banks
+22. 1-127 | RECOMMEND | credit cards
+23. 80-270 | NAME | mobile carriers
+24. 220-355 | RECOMMEND | casual clothing
+25. 1-127 | SPECIALIST | supermarkets
+26. 80-270 | VALUE | sneakers
+27. 220-355 | SPECIALIST | fast food
+28. 1-355 | VALUE | luxury fashion
+29. 1-127 | SPECIALIST | smartphones
+30. 80-270 | VALUE | project management software
+31. 220-355 | SPECIALIST | snacks
+32. 1-355 | VALUE | social networks
+33. 1-127 | SPECIALIST | coffee shops
+34. 80-270 | VALUE | banks
+35. 220-355 | SPECIALIST | credit cards
+36. 1-355 | VALUE | mobile carriers
+37. 1-127 | SPECIALIST | casual clothing
+38. 80-270 | VALUE | running shoes
+39. 220-355 | SPECIALIST | web browsers
+40. 1-355 | VALUE | hotels
+41. 1-127 | SPECIALIST | cameras
+42. 80-270 | VALUE | coffee beans
+43. 220-355 | SPECIALIST | laptops
+44. 1-355 | VALUE | airlines
+45. 1-127 | SPECIALIST | search engines
+46. 80-270 | VALUE | watches
+47. 220-355 | SPECIALIST | messaging apps
+48. 1-355 | VALUE | electric cars

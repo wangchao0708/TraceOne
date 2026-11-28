@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 · 48-pair profile
+
+- Default website and offline Node classifier now use the frozen one-question, 48-pair prompt.
+- Independent ten-route blind confirmation: 146/150, compared with 142/150 on the same responses. Strict Astra holdout: 7/15 false accepts, GPT-6.1 Sol 15/15 correct accepts.
+- Preserved the historical 315-number classifiers and added the 48-pair replay and attribution.
+
+
 ## 0.5.0 — 2026-11-21
 
 - Added GPT-6.2 Sol/Astra using the unchanged one-question, 315-integer prompt.

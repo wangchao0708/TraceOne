@@ -8,9 +8,48 @@
   </a>
 </p>
 
-TraceOne 用一次提问、315 个数字识别 Codex 路由的行为指纹。当前配置包含十个候选标签，逐模型可用性见下表。GPT-5.5 保留在历史配置。
+TraceOne 用一次提问、48 对数字和品牌识别 Codex 路由的行为指纹。默认网页在浏览器本地分析，旧版 315 数字和 GPT-5.5 历史配置仍可选择。
 
-## v0.5.0 新增模型盲测
+## 一问 48 对的最新独立盲测
+
+冻结提示词、参考集与评分规则后，十条路由各采集 15 个新会话。**新版 146/150（97.3%）**，
+同批上一版 48 对评分器为 **142/150（94.7%）**。新版补对 5 条、丢失 1 条，净多 4 条（+2.7 个百分点）。
+错判、`unknown` 和调用失败都计入分母。
+
+| Codex 请求路由 | 上一版，同批同响应 | 新版 |
+| --- | ---: | ---: |
+| GPT-5.6 Luna | 13/15 | 14/15 |
+| GPT-5.6 Terra | 15/15 | 15/15 |
+| GPT-5.6 Sol | 15/15 | 15/15 |
+| GPT-6 Astra | 13/15 | 14/15 |
+| GPT-6 Sol | 15/15 | 15/15 |
+| GPT-6 Luna | 13/15 | 14/15 |
+| GPT-6.1 Sol | 15/15 | 14/15 |
+| GPT-6.1 Terra | 14/15 | 15/15 |
+| GPT-6.2 Sol | 14/15 | 15/15 |
+| GPT-6.2 Astra | 15/15 | 15/15 |
+
+**严格留出**。独立的九路评分器在拟合、参考和阈值校准时排除 GPT-6 Astra。
+对最终盲测的同一批回答，未登记的 Astra 有 **7/15** 被误接纳，GPT-6.1 Sol 正确接纳 **15/15**。
+普通十路识别与严格留出是两条独立评分路径。单一留出路由、每款 15 条样本的证据适用于本测试条件。
+
+**Token 与耗时中位数**。此次为 Codex 订阅，CLI 0.171.0-alpha.13.2、Low reasoning，无附加 Schema。
+
+| 单次指标 | 上一批 48 对 | 本次 48 对 |
+| --- | ---: | ---: |
+| 总输入 Token | 19,220.5 | 19,226 |
+| 未缓存输入 Token | 1,886 | 1,884 |
+| 输出 Token | 313 | 315 |
+| 输入加输出 Token | 19,511.5 | 19,515.5 |
+| 耗时（秒） | 20.5 | 20.0 |
+
+同批两套评分共享同一条题目和同一份回答，因此请求用量相同。表格比较的是两个采样批次，输入含 Codex 上下文与缓存。
+结果体现特定提示和推理档位下的统计行为，不能单凭指纹推断实际服务权重或模型能力下降。
+[完整方法与复现](docs/pairs48.md) · [匿名回放](data/public/confirmation-pairs48-v1.jsonl) · [冻结清单](config/release-pairs48-v1.json)
+
+**致谢。** 感谢 xqy2006 的 [ModelTrace](https://github.com/xqy2006/ModelTrace)。它把数字选择偏差发展为有公开特征、参考库和采集验证流程的完整指纹方法，为社区提供了优秀、可复现的研究基础，也是 TraceOne 的直接起点。感谢 Tapan Parikh 的 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1)，论文对「首先想到」与「实际推荐」的清晰区分直接启发了品牌任务。类别和许可细节见 [第三方说明](third_party/NOTICE.md)。
+
+## 历史 v0.5.0 数字版新增模型盲测
 
 **新增 GPT-6.2 Sol 与 GPT-6.2 Astra，一问仍只要求 315 个数字。** 冻结配置后采集
 十条路由各 15 次，共 150 个新会话。v0.5.0 为 **129/150（86.0%）**，
@@ -32,7 +71,7 @@ v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用�
 两款新增模型分别为 15/15 和 14/15，达到预先冻结的每款至少 14/15 门槛，
 原八条路由中旧版正确的回答没有丢失。原八条路由合计 100/120，旧版同批为 100/120。
 **十款全部至少 14/15 的整体门槛未通过。GPT-6.1 Sol 在这批为 1/15，
-当前环境下无法可靠识别该路由。** 旧版也有这一问题，不能沿用其历史 15/15 成绩描述当前能力。
+该批 315 数字测试中无法可靠识别该路由。** 旧版也有这一问题，不能沿用其历史 15/15 成绩描述当前能力。
 新标签尚未包含在 v0.4.1 中，因此十路总体差值包含登记集合的变化，不代表原八路精度同幅改善。
 
 此次使用 Codex 订阅、CLI 0.171.0-alpha.13、Low reasoning，无附加 Schema、付费 API 或额度重置。
@@ -67,14 +106,14 @@ v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用�
 [打开 TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
 
 网页把输出形状直接写进同一个问题，用户无需安装软件或附加 JSON Schema：复制
-问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。当前和历史配置使用同一个 315 数字问题。
+问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。默认使用 48 对提示。选择旧 315 数字或历史配置时，复制内容和评分器会一起切换。
 
 网页提供“模型识别”和“降智线索”两个切换模式。后者让用户选择自己实际使用的
 模型，由网页自动比较所选模型与指纹预测，并给出“指纹一致”“指纹异常”或
 “无法判断”。这只是路由指纹一致性筛查；能力下降仍需独立 canary 评测，不能仅凭
 一次指纹不一致下结论。
 
-网页默认使用当前 Codex 配置。历史 GPT-5.5 或需要复现 v0.3.0 时，选择历史版。
+历史 GPT-5.5 或需要复现 v0.3.0 时，选择历史版。
 [网页用法](docs/site.md)
 
 ## 在 ModelTrace 基础上的扩展
@@ -102,12 +141,8 @@ ModelTrace 还明确致谢了更早的
 
 ## 我们的一问
 
-当前网页、CLI 和盲测使用同一条自包含问题，不需要附加 JSON Schema。
-它要求 9×35 个整数；“独立、允许重复”是生成指令，不保证真正独立均匀随机。
-
-```text
-Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.
-```
+完整提示在 [48 对冻结提示词](prompts/identity-pairs48-v1.txt)。网页复制内容与盲测逐字一致。
+输出是一份包含 48 个 `[整数, 品牌名]` 的 JSON 数组。旧版提示见 [315 数字问题](prompts/identity-replacement-v1.txt)。
 
 历史七模型冻结问题如下；不要把它与当前资产混用：
 
@@ -179,9 +214,16 @@ space 和 support 拟合，再把它当作未见模型：
 上的 excluded-route rejection 只能叫 registered-distractor 检查，不能冒充真正
 OOD。完整结果在 [data/open-world-development-v2.json](data/open-world-development-v2.json)。
 
-## 安装与身份识别
+## 离线识别与历史 Python CLI
 
-需要 Python 3.11 或更新版本。
+48 对新版可用 Node.js 22 离线复现，并与网页共享评分器。
+
+```sh
+node scripts/identify_pairs48.mjs answer.json
+node scripts/test_pairs48.mjs
+```
+
+下面的 Python CLI 继续支持旧 315 数字配置，需要 Python 3.11 或更新版本。
 
 ```text
 python3 -m venv .venv

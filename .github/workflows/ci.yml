@@ -29,7 +29,7 @@ jobs:
       - run: python scripts/verify_frozen.py config/release-v0.3.0.json --revision d8b5808bfa9d4ade9f1037d182de9b8c4c38b020
       - run: python scripts/verify_release.py config/release-v0.4.0.json --revision 9cf64b8a4fbb3e22db19c9d2f13a890ed66565a3
       - run: python scripts/verify_release.py config/release-v0.4.1.json --revision d8b5808bfa9d4ade9f1037d182de9b8c4c38b020
-      - run: python scripts/verify_release.py config/release-v0.5.0.json
+      - run: python scripts/verify_release.py config/release-v0.5.0.json --revision 476088bdf8f8cb888e1b9f271bee31b9a04ca112
       - run: python scripts/evaluate_eight_optimized.py --verify-only
 
   web-classifier:
@@ -45,4 +45,5 @@ jobs:
       - run: node scripts/test_eight_classifier.mjs
       - run: node scripts/test_current_classifier.mjs
       - run: node scripts/test_gpt62_classifier.mjs
+      - run: node scripts/test_pairs48.mjs
       - run: node scripts/test_site_assets.mjs

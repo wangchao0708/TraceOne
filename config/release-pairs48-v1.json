@@ -1,0 +1,111 @@
+{
+  "schema": "traceone-pairs48-release-v1",
+  "id": "pairs48-v1",
+  "protocol": {
+    "requests": 1,
+    "pairs": 48,
+    "reasoning_effort": "low",
+    "provider": "Codex subscription",
+    "runtime": "0.171.0-alpha.13.2",
+    "schema": null,
+    "blind_calls": 150,
+    "calls_per_route": 15
+  },
+  "blind": {
+    "correct": 146,
+    "unknown": 1,
+    "previous_correct": 142,
+    "by_route": {
+      "gpt-5.6-luna": {
+        "calls": 15,
+        "current": 14,
+        "previous": 13
+      },
+      "gpt-5.6-terra": {
+        "calls": 15,
+        "current": 15,
+        "previous": 15
+      },
+      "gpt-5.6-sol": {
+        "calls": 15,
+        "current": 15,
+        "previous": 15
+      },
+      "gpt-6-astra": {
+        "calls": 15,
+        "current": 14,
+        "previous": 13
+      },
+      "gpt-6-sol": {
+        "calls": 15,
+        "current": 15,
+        "previous": 15
+      },
+      "gpt-6-luna": {
+        "calls": 15,
+        "current": 14,
+        "previous": 13
+      },
+      "gpt-6.1-sol": {
+        "calls": 15,
+        "current": 14,
+        "previous": 15
+      },
+      "gpt-6.1-terra": {
+        "calls": 15,
+        "current": 15,
+        "previous": 14
+      },
+      "gpt-6.2-sol": {
+        "calls": 15,
+        "current": 15,
+        "previous": 14
+      },
+      "gpt-6.2-astra": {
+        "calls": 15,
+        "current": 15,
+        "previous": 15
+      }
+    },
+    "strict": {
+      "excluded_route": "gpt-6-astra",
+      "astra_false_accepts": 7,
+      "astra_calls": 15,
+      "gpt61_sol_correct": 15,
+      "gpt61_sol_calls": 15
+    },
+    "paired_comparison": {
+      "delta_correct": 4,
+      "delta_accuracy": 0.02666666666666667,
+      "stratified_bootstrap95": [
+        0.0,
+        0.06
+      ],
+      "wins": 5,
+      "losses": 1
+    },
+    "usage_medians": {
+      "input_tokens": 19226.0,
+      "uncached_input_tokens": 1884.0,
+      "output_tokens": 315.0,
+      "seconds": 19.993591458536685
+    },
+    "total_token_median": 19515.5,
+    "previous_batch_total_token_median": 19511.5
+  },
+  "freeze": {
+    "reference_scoring_configuration_sha256": "69c1bd79599a64b2266a40f5f4d4a2c83baa52b1c036b36cf1830ab6c474ba88",
+    "original_blind_data_sha256": "c5f48fc93a194ef75f7a571cbedffb17cd001fb3341370030dc12c5fbae11e65"
+  },
+  "assets": {
+    "prompts/identity-pairs48-v1.txt": "81dbf47a9fe19db4e8d13457992c150b8c667322fa82d076f4d82ef2d2e09dab",
+    "dist/pairs48-prompt.js": "4a7a880a9207cac991ad01dd5b7c7a11b1fea5552a73802f5d3e70d44908ba45",
+    "dist/pairs48.js": "405161a4e29245f04899b7e1100c512727dd52f7a73904020f438fee50a284ad",
+    "dist/data/pairs48-v1.json": "d9bfe53e0b70fb0da7567c06d4f226144e066d980c3cfc0a3dd61f0f36543d84",
+    "data/public/confirmation-pairs48-v1.jsonl": "ce5109dda9e41564f6ede14cd0a172a5ade82eac5151ba170ba2c863adc636ba",
+    "scripts/identify_pairs48.mjs": "d83aa87e7b6be6a4559cc166edc62b00d676b9478993c940acddcf30a39bdf09",
+    "dist/app.js": "9bf3dad90bf6d326bc29abfd2287c3ad15eaccfa32998169b1de100fb5ea086f",
+    "dist/index.html": "3fcb0c0cf2230dfbdf60fd23470905b6a04c8d5c71a57e0600c90f6912bce3da",
+    "dist/styles.css": "6145f69804f9bd2820d4ecfae7d2500ea1d5f05f4a52f6a299b5152f9762cd5b"
+  }
+}

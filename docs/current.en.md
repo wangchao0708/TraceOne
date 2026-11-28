@@ -1,5 +1,8 @@
 # Current Codex profile
 
+The default website now uses the frozen [48-pair profile](pairs48.md). The 315-number profile described below remains available as a historical option.
+
+
 ## v0.5.0 current extension and independent confirmation
 
 The default profile adds GPT-6.2 Sol and Astra while retaining the original question and

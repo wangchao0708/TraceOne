@@ -1,5 +1,8 @@
 # TraceOne Web
 
+**当前网页默认使用一问 48 对。** 复制问题后粘贴完整 JSON；页面支持模型识别、指纹一致性检查和旧数字配置切换。新版盲测与复现见 [48 对说明](pairs48.md)。下方保留 315 数字配置的历史说明。
+
+
 [简体中文](site.md) | [English](site.en.md)
 
 在线地址：<https://traceone-model-check.nutmeg-basil-6747.chatgpt.site>

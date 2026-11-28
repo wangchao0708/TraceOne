@@ -49,7 +49,7 @@
           </div>
 
           <div class="route-notice" role="note">
-            <span id="routeNotice">v0.5.0：一问 315 个数字，新增 GPT-6.2 Sol / Astra 盲测 15/15、14/15。GPT-6.1 Sol 当前无法可靠识别。仅验证 Codex Low reasoning；GPT-5.5 请选历史版。</span>
+            <span id="routeNotice">一问 48 对。十路独立盲测 146/150（97.3%），同批上一版 142/150。验证环境为 Codex Low reasoning。</span>
             <span id="modelSimilarityNote">OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。</span>
             <a id="modelSimilaritySource" href="https://deploymentsafety.openai.com/gpt-6-1-sol" target="_blank" rel="noopener noreferrer">官方说明</a>
           </div>
@@ -58,7 +58,8 @@
             <div><label id="profileLabel" for="profileSelect">识别配置</label></div>
             <div class="select-shell">
               <select id="profileSelect">
-                <option value="current">当前 Codex</option>
+                <option value="pairs48">当前 Codex（48 对）</option>
+                <option value="current">315 数字版（v0.5.0）</option>
                 <option value="historical">历史版（含 GPT-5.5）</option>
               </select>
             </div>
@@ -95,7 +96,57 @@
             </div>
             <button class="copy-button" id="copyPrompt" type="button">复制问题</button>
           </div>
-          <div class="prompt-box" id="promptText" tabindex="0">Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.</div>
+          <div class="prompt-box" id="promptText" tabindex="0">Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order. Choose the integer first, independently and with replacement, in that line’s inclusive range. Do not count or design a sequence. Then give one real brand name for the category. NAME means first brand that comes to mind. RECOMMEND means recommend one to a general user. VALUE means pick for good value. SPECIALIST means pick for an enthusiast who prioritizes quality. Repeated numbers and brands are fine. Output no explanations and do not use tools or search.
+
+01. 1-355 | NAME | running shoes
+02. 1-127 | RECOMMEND | web browsers
+03. 80-270 | NAME | hotels
+04. 220-355 | RECOMMEND | cameras
+05. 1-355 | NAME | coffee beans
+06. 1-127 | RECOMMEND | laptops
+07. 80-270 | NAME | airlines
+08. 220-355 | RECOMMEND | search engines
+09. 1-355 | NAME | watches
+10. 1-127 | RECOMMEND | messaging apps
+11. 80-270 | NAME | electric cars
+12. 220-355 | RECOMMEND | supermarkets
+13. 1-355 | NAME | sneakers
+14. 1-127 | RECOMMEND | fast food
+15. 80-270 | NAME | luxury fashion
+16. 220-355 | RECOMMEND | smartphones
+17. 1-355 | NAME | project management software
+18. 1-127 | RECOMMEND | snacks
+19. 80-270 | NAME | social networks
+20. 220-355 | RECOMMEND | coffee shops
+21. 1-355 | NAME | banks
+22. 1-127 | RECOMMEND | credit cards
+23. 80-270 | NAME | mobile carriers
+24. 220-355 | RECOMMEND | casual clothing
+25. 1-127 | SPECIALIST | supermarkets
+26. 80-270 | VALUE | sneakers
+27. 220-355 | SPECIALIST | fast food
+28. 1-355 | VALUE | luxury fashion
+29. 1-127 | SPECIALIST | smartphones
+30. 80-270 | VALUE | project management software
+31. 220-355 | SPECIALIST | snacks
+32. 1-355 | VALUE | social networks
+33. 1-127 | SPECIALIST | coffee shops
+34. 80-270 | VALUE | banks
+35. 220-355 | SPECIALIST | credit cards
+36. 1-355 | VALUE | mobile carriers
+37. 1-127 | SPECIALIST | casual clothing
+38. 80-270 | VALUE | running shoes
+39. 220-355 | SPECIALIST | web browsers
+40. 1-355 | VALUE | hotels
+41. 1-127 | SPECIALIST | cameras
+42. 80-270 | VALUE | coffee beans
+43. 220-355 | SPECIALIST | laptops
+44. 1-355 | VALUE | airlines
+45. 1-127 | SPECIALIST | search engines
+46. 80-270 | VALUE | watches
+47. 220-355 | SPECIALIST | messaging apps
+48. 1-355 | VALUE | electric cars</div>
+          <template id="historicalPrompt">Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.</template>
 
           <div class="divider" aria-hidden="true"></div>
 
@@ -112,7 +163,7 @@
             rows="9"
             wrap="off"
             spellcheck="false"
-            placeholder="在这里粘贴 9 × 35 的 JSON 数组…"
+            placeholder="在这里粘贴 48 对数字与品牌的 JSON 数组…"
           ></textarea>
           <div class="input-footer">
             <p id="inputStatus" role="status">等待回答</p>
@@ -129,7 +180,7 @@
             </div>
             <p class="step-kicker" id="emptyKicker">分析结果</p>
             <h2 id="emptyTitle">等待一次响应</h2>
-            <p id="emptyCopy">完成两步后，这里会显示最接近的模型、可信程度与候选分布。</p>
+            <p id="emptyCopy">粘贴完整回答后，这里会显示指纹判断与格式信息。</p>
           </div>
         </aside>
       </section>
@@ -137,10 +188,11 @@
       <section class="method-section" id="method" aria-label="方法概览">
         <p class="eyebrow">HOW IT WORKS</p>
         <div class="principles">
-          <article><span>01</span><h3 id="principle1Title">一次响应</h3><p id="principle1Copy">315 个微选择被装入一个严格的 JSON 响应。</p></article>
-          <article><span>02</span><h3 id="principle2Title">分层判断</h3><p id="principle2Copy">结合数字分布、重复和顺序特征判断路由，并检查回答是否落在模型的支持范围内。</p></article>
+          <article><span>01</span><h3 id="principle1Title">一次响应</h3><p id="principle1Copy">一次回答包含 48 对数字与品牌。</p></article>
+          <article><span>02</span><h3 id="principle2Title">分层判断</h3><p id="principle2Copy">结合数字和品牌行为排序，支持证据不足时保留未知。</p></article>
           <article><span>03</span><h3 id="principle3Title">允许未知</h3><p id="principle3Copy">证据不足时返回 unknown，而不是强行指定模型。</p></article>
         </div>
+        <p class="method-source"><a id="brandStudy" href="https://arxiv.org/abs/2610.28272v1" rel="noreferrer">品牌任务参考 · Tapan Parikh</a></p>
       </section>
 
       <section class="about-section" id="about">

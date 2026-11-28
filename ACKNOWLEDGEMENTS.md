@@ -31,5 +31,7 @@ Leave Behavioral Fingerprints?、ICLR 2026 的 When LLMs get significantly worse
 以及 Amazon Science LLM Accuracy Stats 的启发。每项工作的具体作用与原始链接见
 [docs/research.md](docs/research.md)。
 
+感谢 Tapan Parikh 的 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1)。论文清晰地区分了品牌命名与推荐，48 对问题的品牌类别参考其表 2，并进一步加入价值与专业偏好的任务。
+
 如果使用 TraceOne，请同时引用或链接 ModelTrace，并按实际使用的方法引用上述
 相关工作。`CITATION.cff` 也明确保留了这一请求。

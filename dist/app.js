@@ -5,6 +5,8 @@ import {
   targetRelativeWeights,
 } from "./traceone.js";
 import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
+import { identifyPairs48, loadPairs48 } from "./pairs48.js";
+import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
 
 const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
@@ -21,7 +23,8 @@ const modeSwitch = document.querySelector("#modeSwitch");
 const expectedModelField = document.querySelector("#expectedModelField");
 const expectedModelSelect = document.querySelector("#expectedModel");
 const profileSelect = document.querySelector("#profileSelect");
-const identityPrompt = promptText.textContent.replace(/\s+/g, " ").trim();
+const historicalPrompt = document.querySelector("#historicalPrompt").content.textContent.trim();
+const activePrompt = () => profileSelect.value === "pairs48" ? PAIRS48_PROMPT : historicalPrompt;
 const MODEL_DISPLAY_NAMES = {
   "gpt-5.5": "GPT-5.5",
   "gpt-5.6-luna": "GPT-5.6 Luna",
@@ -43,10 +46,11 @@ const copy = {
     languageButton: "EN",
     languageLabel: "切换到英文",
     methodNav: "方法",
+    brandStudy: "品牌任务参考 · Tapan Parikh",
     aboutNav: "关于",
     pageTitle: "一次提问<br />看见模型的行为指纹",
     introCopy: "分析在你的浏览器中完成，不会上传回答。",
-    routeNotice: "v0.5.0：一问 315 个数字，新增 GPT-6.2 Sol / Astra 盲测 15/15、14/15。GPT-6.1 Sol 当前无法可靠识别。仅验证 Codex Low reasoning；GPT-5.5 请选历史版。",
+    routeNotice: "一问 48 对。十路独立盲测 146/150（97.3%），同批上一版 142/150。验证环境为 Codex Low reasoning。",
     modelSimilarityNote: "OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。",
     modelSimilaritySource: "官方说明",
     astraOverlapWarning: "GPT-6 Astra 与 GPT-6.1 Sol 的行为分布有重叠，这两类结果需要谨慎解释。",
@@ -103,8 +107,18 @@ const copy = {
     support: "支持距离",
     candidates: "候选模型",
     profile: "识别配置",
-    currentProfile: "当前 Codex",
+    pairsProfile: "当前 Codex（48 对）",
+    currentProfile: "315 数字版（v0.5.0）",
     historicalProfile: "历史版（含 GPT-5.5）",
+    pairsPlaceholder: "在这里粘贴 48 对数字与品牌的 JSON 数组…",
+    pairsPrinciple: "一次回答包含 48 对数字与品牌。",
+    pairsRanking: "结合数字和品牌行为排序，支持证据不足时保留未知。",
+    pairsFormat: "有效数字与品牌对",
+    pairsSupport: "支持分数 / 阈值",
+    pairsInvalid: "未能读取可分析的 48 对 JSON。请粘贴原始完整回答。",
+    pairsUnsupported: "本回答的指纹证据不足，无法可靠识别。",
+    pairsPartial: "回答有格式偏差。判定只使用可读取的数字和品牌。",
+    pairsEmpty: "粘贴完整回答后，这里会显示指纹判断与格式信息。",
     relativeOnly: "相对权重，仅用于可视化",
     warning: "行为指纹会随系统提示、推理强度、运行时和服务端更新漂移。结论表示统计相似性，不证明实际服务权重。",
     degradationWarning: "这里检测的是行为指纹是否与所选模型一致。不一致可提示路由变化或指纹漂移，但不能单独证明能力下降。",
@@ -129,10 +143,11 @@ const copy = {
     languageButton: "中文",
     languageLabel: "Switch to Chinese",
     methodNav: "Method",
+    brandStudy: "Brand task reference · Tapan Parikh",
     aboutNav: "About",
     pageTitle: "One question<br />See the model's behavioral trace",
     introCopy: "Analysis stays in your browser; the response is never uploaded.",
-    routeNotice: "v0.5.0: one question, 315 integers. GPT-6.2 Sol / Astra scored 15/15 and 14/15. GPT-6.1 Sol is currently unreliable. Evaluated on Codex Low reasoning only; use Historical for GPT-5.5.",
+    routeNotice: "One question, 48 pairs. Ten-route blind test: 146/150 (97.3%) versus 142/150 on the same responses. Evaluated on Codex Low reasoning.",
     modelSimilarityNote: "OpenAI states that GPT-6.1 Sol and GPT-6 Astra share data and training types and the same safeguards stack; this is a possible background factor for similar fingerprints, not evidence that it caused the overlap.",
     modelSimilaritySource: "Official source",
     astraOverlapWarning: "GPT-6 Astra and GPT-6.1 Sol have overlapping behavioral distributions; interpret these results cautiously.",
@@ -189,8 +204,18 @@ const copy = {
     support: "Support distance",
     candidates: "Candidate models",
     profile: "Identification profile",
-    currentProfile: "Current Codex",
+    pairsProfile: "Current Codex (48 pairs)",
+    currentProfile: "315-number profile (v0.5.0)",
     historicalProfile: "Historical (includes GPT-5.5)",
+    pairsPlaceholder: "Paste the JSON array of 48 number and brand pairs…",
+    pairsPrinciple: "One response contains 48 number and brand pairs.",
+    pairsRanking: "Rank routes from number and brand behavior and report unknown if support is insufficient.",
+    pairsFormat: "Usable number and brand pairs",
+    pairsSupport: "Support score / threshold",
+    pairsInvalid: "A usable 48-pair JSON response could not be read. Paste the complete original answer.",
+    pairsUnsupported: "This response does not offer enough evidence to identify a model.",
+    pairsPartial: "This answer has a format deviation. The result only uses readable numbers and brands.",
+    pairsEmpty: "Paste the complete answer to see the fingerprint verdict and format details.",
     relativeOnly: "Relative weight, visualization only",
     warning: "Behavioral fingerprints can drift with system prompts, reasoning effort, runtime, and server updates. This is statistical similarity, not proof of served weights.",
     degradationWarning: "This checks whether the behavioral fingerprint matches the selected model. A mismatch can flag rerouting or drift, but cannot by itself prove a capability loss.",
@@ -228,7 +253,7 @@ function renderEmptyState() {
     <div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
     <p class="step-kicker" id="emptyKicker">${t.emptyKicker}</p>
     <h2 id="emptyTitle">${degradation ? t.degradationEmptyTitle : t.emptyTitle}</h2>
-    <p id="emptyCopy">${degradation ? t.degradationEmptyCopy : t.emptyCopy}</p>
+    <p id="emptyCopy">${degradation ? t.degradationEmptyCopy : profileSelect.value === "pairs48" ? t.pairsEmpty : t.emptyCopy}</p>
   </div>`;
 }
 
@@ -256,6 +281,7 @@ function setLanguage(nextLanguage) {
   languageButton.textContent = t.languageButton;
   languageButton.setAttribute("aria-label", t.languageLabel);
   setText("methodNav", t.methodNav);
+  setText("brandStudy", t.brandStudy);
   setText("aboutNav", t.aboutNav);
   modeSwitch.setAttribute("aria-label", t.modeLabel);
   identifyModeButton.textContent = t.identifyMode;
@@ -267,25 +293,39 @@ function setLanguage(nextLanguage) {
   setText("introCopy", t.introCopy);
   setText("routeNotice", t.routeNotice);
   setText("profileLabel", t.profile);
-  profileSelect.options[0].textContent = t.currentProfile;
-  profileSelect.options[1].textContent = t.historicalProfile;
+  profileSelect.options[0].textContent = t.pairsProfile;
+  profileSelect.options[1].textContent = t.currentProfile;
+  profileSelect.options[2].textContent = t.historicalProfile;
   setText("modelSimilarityNote", t.modelSimilarityNote);
   setText("modelSimilaritySource", t.modelSimilaritySource);
   setText("copyKicker", t.copyKicker);
   copyButton.textContent = t.copyButton;
   setText("pasteKicker", t.pasteKicker);
   setText("pasteTitle", t.pasteTitle);
-  responseInput.placeholder = t.placeholder;
+  updateProfileCopy();
   setText("principle1Title", t.principle1Title);
-  setText("principle1Copy", t.principle1Copy);
   setText("principle2Title", t.principle2Title);
-  setText("principle2Copy", t.principle2Copy);
   setText("principle3Title", t.principle3Title);
   setText("principle3Copy", t.principle3Copy);
   setText("aboutPrefix", t.aboutPrefix);
   setText("aboutSuffix", t.aboutSuffix);
   setText("footerCopy", t.footerCopy);
   setMode(mode);
+}
+
+function updateProfileCopy() {
+  const t = copy[language];
+  const pairs = profileSelect.value === "pairs48";
+  promptText.textContent = activePrompt();
+  responseInput.placeholder = pairs ? t.pairsPlaceholder : t.placeholder;
+  setText("principle1Copy", pairs ? t.pairsPrinciple : t.principle1Copy);
+  setText("principle2Copy", pairs ? t.pairsRanking : t.principle2Copy);
+  for (const option of expectedModelSelect.options) {
+    if (!option.value) continue;
+    option.disabled = pairs ? option.value === "gpt-5.5"
+      : profileSelect.value === "historical" && !TARGET_MODELS.includes(option.value);
+  }
+  if (expectedModelSelect.selectedOptions[0]?.disabled) expectedModelSelect.value = "";
 }
 
 function updateInputStatus() {
@@ -404,7 +444,34 @@ function resultPresentation(result) {
   };
 }
 
+function renderPairsResult(result) {
+  const t = copy[language];
+  const view = resultPresentation(result);
+  const payload = result.pairs;
+  const score = Number.isFinite(payload.support)
+    ? `${formatNumber(payload.support, 3)} / ${formatNumber(payload.threshold, 3)}` : "—";
+  const detail = result.status === "identified" ? (payload.valid ? "" : t.pairsPartial)
+    : payload.path === "invalid" ? t.pairsInvalid : t.pairsUnsupported;
+  resultPanel.dataset.state = "result";
+  resultPanel.innerHTML = `<div class="result-content">
+    <div class="verdict-topline"><span class="status-pill${view.pillClass}">${view.pillText}</span>
+      <span class="privacy-label">${t.local}</span></div>
+    <p class="step-kicker result-kicker">${t.resultKicker}</p>
+    <h2 class="model-name">${view.title}</h2>
+    ${view.comparison}
+    <div class="metrics-grid">
+      <div class="metric"><span>${t.pairsFormat}</span><strong>${payload.used} / 48</strong></div>
+      <div class="metric"><span>${t.pairsSupport}</span><strong>${score}</strong></div>
+    </div>
+    ${detail ? `<div class="error-detail">${detail}</div>` : ""}
+    <p class="result-warning">${view.warning}</p>
+    <div class="result-actions"><button class="reset-button" id="resetButton" type="button">${t.reset}</button></div>
+  </div>`;
+  document.querySelector("#resetButton").addEventListener("click", resetExperience);
+}
+
 function renderResult(result) {
+  if (result.pairs) { renderPairsResult(result); return; }
   const t = copy[language];
   const identified = result.status === "identified";
   const presentation = resultPresentation(result);
@@ -462,17 +529,25 @@ async function runAnalysis(responseText) {
   resultPanel.dataset.state = "result";
   resultPanel.innerHTML = `<div class="result-loading"><div><div class="loading-ring"></div><h2>${t.loadingTitle}</h2><p>${t.loadingCopy}</p></div></div>`;
   try {
-    const artifacts = await loadArtifacts();
-    const historical = profileSelect.value === "historical";
-    const result = historical
-      ? { ...identifyWithArtifacts(responseText, artifacts), historical: true }
-      : identifyCurrentProfile(responseText, { ...artifacts, current: await loadCurrentProfile() });
+    const profile = profileSelect.value;
+    let result;
+    if (profile === "pairs48") {
+      const pairs = identifyPairs48(responseText, await loadPairs48());
+      result = {pairs, status: pairs.label ? "identified" : "unknown", label: pairs.label};
+    } else {
+      const artifacts = await loadArtifacts();
+      result = profile === "historical"
+        ? { ...identifyWithArtifacts(responseText, artifacts), historical: true }
+        : identifyCurrentProfile(responseText, { ...artifacts, current: await loadCurrentProfile() });
+    }
+    if (profile !== profileSelect.value) return result;
     lastResult = result;
     if (mode === "identity" || expectedModelSelect.value) renderResult(result);
     else renderEmptyState();
-    inputStatus.textContent = result.parsed.valid
-      ? `${result.parsed.numbers.length} / 315 JSON`
-      : `${result.parsed.numbers.length} / 315`;
+    const used = result.pairs?.used ?? result.parsed.numbers.length;
+    const size = result.pairs ? 48 : 315;
+    const valid = result.pairs?.valid ?? result.parsed.valid;
+    inputStatus.textContent = `${used} / ${size}${valid ? " JSON" : ""}`;
     if (window.innerWidth <= 820) resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     return result;
   } catch (error) {
@@ -499,7 +574,7 @@ function resetExperience() {
 copyButton.addEventListener("click", async () => {
   const t = copy[language];
   try {
-    await navigator.clipboard.writeText(identityPrompt);
+    await navigator.clipboard.writeText(activePrompt());
     copyButton.textContent = t.copied;
     setTimeout(() => { copyButton.textContent = copy[language].copyButton; }, 1600);
   } catch {
@@ -528,14 +603,8 @@ expectedModelSelect.addEventListener("change", () => {
   else if (!expectedModelSelect.value) renderEmptyState();
 });
 profileSelect.addEventListener("change", () => {
-  const historical = profileSelect.value === "historical";
-  for (const option of expectedModelSelect.options) {
-    if (option.value && !TARGET_MODELS.includes(option.value)) option.disabled = historical;
-  }
-  if (historical && expectedModelSelect.value && !TARGET_MODELS.includes(expectedModelSelect.value)) {
-    expectedModelSelect.value = "";
-  }
   lastResult = null;
+  updateProfileCopy();
   setMode(mode);
 });
 languageButton.addEventListener("click", () => setLanguage(language === "zh" ? "en" : "zh"));
@@ -551,7 +620,10 @@ function registerWebMCP() {
     description: "Return the exact one-response question used by the visible TraceOne workflow.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, untrustedContentHint: false },
-    execute() { return { prompt: identityPrompt, expectedShape: "9 arrays × 35 integers" }; },
+    execute() {
+      return {prompt: activePrompt(), expectedShape: profileSelect.value === "pairs48"
+        ? "48 [integer, brand name] pairs" : "9 arrays × 35 integers"};
+    },
   });
   void register({
     name: "analyze_traceone_model_response",
@@ -574,9 +646,9 @@ function registerWebMCP() {
       return {
         status: result.status,
         label: result.label,
-        usableNumbers: result.parsed.numbers.length,
-        formatCompliant: result.parsed.valid,
-        supportPath: result.supportPath,
+        ...(result.pairs
+          ? {usablePairs: result.pairs.used, formatCompliant: result.pairs.valid, supportPath: result.pairs.path}
+          : {usableNumbers: result.parsed.numbers.length, formatCompliant: result.parsed.valid, supportPath: result.supportPath}),
       };
     },
   });

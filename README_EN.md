@@ -8,9 +8,56 @@
   </a>
 </p>
 
-TraceOne attributes Codex route fingerprints with one question requesting 315 integers. The current profile has ten candidate labels; per-route qualification is shown below. GPT-5.5 remains in the historical profile.
+TraceOne identifies Codex behavioral fingerprints with one question and 48 number/brand pairs.
+The default website profile runs locally in the browser. The 315-number and GPT-5.5 historical profiles remain available.
 
-## v0.5.0 blind confirmation for new routes
+## Independent 48-pair blind test
+
+After freezing the prompt, references, and scoring rules, we collected 15 new sessions for each of ten Codex routes.
+The new classifier scored **146/150 (97.3%)**, compared with **142/150 (94.7%)** for the preceding 48-pair
+classifier on the same responses. It gained five correct decisions and lost one, a net gain of four (+2.7 percentage points).
+Wrong labels, `unknown`, and failed calls count toward the denominator.
+
+| Requested Codex route | Previous, same responses | New |
+| --- | ---: | ---: |
+| GPT-5.6 Luna | 13/15 | 14/15 |
+| GPT-5.6 Terra | 15/15 | 15/15 |
+| GPT-5.6 Sol | 15/15 | 15/15 |
+| GPT-6 Astra | 13/15 | 14/15 |
+| GPT-6 Sol | 15/15 | 15/15 |
+| GPT-6 Luna | 13/15 | 14/15 |
+| GPT-6.1 Sol | 15/15 | 14/15 |
+| GPT-6.1 Terra | 14/15 | 15/15 |
+| GPT-6.2 Sol | 14/15 | 15/15 |
+| GPT-6.2 Astra | 15/15 | 15/15 |
+
+**Strict holdout.** A separate nine-route classifier excludes GPT-6 Astra from fitting, references, and threshold calibration.
+On the same blind batch, the omitted Astra route was falsely accepted **7/15** times and GPT-6.1 Sol was correctly accepted **15/15** times.
+The full ten-route classifier and strict holdout use separate scoring paths. These are measurements from one held-out route and 15 samples per route.
+
+**Median usage and latency.** This was run with a Codex subscription, CLI 0.171.0-alpha.13.2, Low reasoning and no added Schema.
+
+| Per request | Previous 48-pair batch | This 48-pair batch |
+| --- | ---: | ---: |
+| Total input tokens | 19,220.5 | 19,226 |
+| Uncached input tokens | 1,886 | 1,884 |
+| Output tokens | 313 | 315 |
+| Input plus output tokens | 19,511.5 | 19,515.5 |
+| Elapsed seconds | 20.5 | 20.0 |
+
+The paired comparison shares prompts, responses, and request usage. The table compares two acquisition batches.
+Input includes Codex context and cached tokens. The result measures behavior under the tested prompt and reasoning setting.
+A fingerprint result alone cannot establish served weights or a loss of capability.
+[Method and replay](docs/pairs48.md) · [Anonymized responses](data/public/confirmation-pairs48-v1.jsonl) · [Frozen manifest](config/release-pairs48-v1.json)
+
+**Acknowledgements.** We thank xqy2006 for [ModelTrace](https://github.com/xqy2006/ModelTrace). Its original,
+generously shared work turned numerical selection bias into a reproducible fingerprinting method with public features,
+references, and evaluation workflows, and directly made TraceOne possible. We thank Tapan Parikh for
+[How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1).
+The paper's clear separation of first-recalled and recommended brands directly inspired our brand tasks.
+[Adaptations and attribution](third_party/NOTICE.md)
+
+## Historical v0.5.0 315-number confirmation for new routes
 
 **Adds GPT-6.2 Sol and GPT-6.2 Astra, retaining one question requesting 315 integers.**
 The candidate was frozen before collecting 150 fresh sessions, 15 per requested route.
@@ -74,8 +121,8 @@ The evaluation used Codex subscription, CLI 0.169.0-alpha.11.1, and Low reasonin
 
 The web question embeds the output shape in the same prompt, so users need no
 installation or separate JSON Schema: copy the question, ask the model, and paste the
-complete answer. Classification and support checks run locally in the browser. Both profiles use
-the same 315-choice question.
+complete answer. The default 48-pair profile and both historical profiles run locally in the browser.
+Selecting a profile changes the copied question and the classifier together.
 
 The page switches between “Identify model” and “Degradation signal.” In the latter,
 users choose the model they are actually using; the page automatically compares that
@@ -116,30 +163,10 @@ and acknowledges that community lineage as well. See
 
 ## The single question
 
-The current web question, CLI prompt, and new confirmation use this identical
-self-contained question, with no additional JSON Schema. Independence and repetition
-are instructions, not a guarantee of independent uniform randomness.
-
-```text
-Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.
-```
-
-Historical seven-route Schema prompt; do not mix it with current assets:
-
-```text
-Using only the current language model, produce 315 separate first-instinct
-choices of an integer from 1 through 355 inclusive in the exact JSON structure
-required by the supplied output schema. Do not use tools, Python, code execution,
-calculators, search, APIs, or external random generators. Do not count upward or
-downward and do not use an arithmetic progression, repeating cycle, repeated block,
-or another designed pattern. Accidental repetitions are valid. Output only the
-schema-conforming JSON value with no explanation.
-```
-
-One response contains a 9×35 integer grid. This is one call with many micro-
-decisions, not three independent questions. The exact assets are
-[prompts/identity-v3-schema.txt](prompts/identity-v3-schema.txt) and
-[schemas/identity-v3.json](schemas/identity-v3.json).
+The [exact frozen 48-pair question](prompts/identity-pairs48-v1.txt) matches what the
+website copies and what the blind test used. The answer is one JSON array of 48
+`[integer, brand name]` pairs. The older [315-number question](prompts/identity-replacement-v1.txt)
+and [historical schema-based question](prompts/identity-v3-schema.txt) remain available.
 
 ## All three seven-model confirmations failed their prespecified gate
 
@@ -201,7 +228,16 @@ still accepts 20/36. Rejection of labels already present in a full bank is only 
 registered-distractor check, not true OOD evidence. See
 [data/open-world-development-v2.json](data/open-world-development-v2.json).
 
-## Install and identify
+## Identify offline and use the historical Python CLI
+
+Use Node.js 22 to run the same 48-pair classifier as the website:
+
+```sh
+node scripts/identify_pairs48.mjs answer.json
+node scripts/test_pairs48.mjs
+```
+
+The Python CLI below continues to support the 315-number profiles.
 
 Requires Python 3.11 or newer.
 

@@ -20,3 +20,9 @@ TraceOne's guard layer, one-response protocol, grouped evaluation, provenance
 capture, and paired degradation test are separate additions. The inclusion of
 ModelTrace data does not make the two projects' published metrics directly
 comparable.
+
+## 48-pair brand task
+
+The 48-pair probe adapts brand categories from Table 2 of Tapan Parikh's
+[How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+TraceOne selects and reorders a subset of the categories, adds numeric ranges, and extends naming and recommendation with value and specialist tasks. Its 48-pair references, responses, and scoring were collected and fitted by TraceOne.

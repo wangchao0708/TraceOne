@@ -35,5 +35,7 @@ Leave Behavioral Fingerprints?*, the ICLR 2026 paper *When LLMs get significantl
 worse*, and Amazon Science's LLM Accuracy Stats. Their specific influence and primary
 links are documented in [docs/research.en.md](docs/research.en.md).
 
+We thank Tapan Parikh for [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1). Its clear separation of naming and recommending brands shaped the 48-pair probe. We adapted categories from Table 2 and added value and specialist tasks.
+
 If you use TraceOne, please also cite or link ModelTrace and cite the relevant prior
 works for the methods you use. `CITATION.cff` preserves this request.
