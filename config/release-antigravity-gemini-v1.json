@@ -1,0 +1,242 @@
+{
+  "schema": "traceone-antigravity-release-v1",
+  "source": {
+    "project": "TraceAGY",
+    "repository": "https://github.com/wangchao0708/Trace_AGY",
+    "commit": "d5de777dc017bb74a41ca6baf47b4da3095617c9",
+    "manifest_sha256": "095f8c2c0b8bfcde4506bbc2188d8555bf38c891bd5bd8820a558d2d5c5163eb"
+  },
+  "protocol": {
+    "requests": 1,
+    "pairs": 48,
+    "thinking_level_adjustable_gemini4": "low",
+    "provider": "Google Antigravity (official ConversationService)",
+    "schema": null,
+    "routes": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.8-flash-tiered",
+      "gemini-4-hydrogen-low",
+      "gemini-4-carbon-low",
+      "gemini-4-neon-low",
+      "gemini-pro-orchestrator-argon"
+    ],
+    "blind_calls": 120,
+    "calls_per_route": 20
+  },
+  "blind": {
+    "calls": 120,
+    "correct": 115,
+    "accuracy": 0.9583,
+    "wilson95": [
+      0.9062,
+      0.9821
+    ],
+    "legacy_correct": 115,
+    "legacy_accuracy": 0.9583,
+    "unknown": 2,
+    "parse_invalid": 0,
+    "by_route": {
+      "gemini-3.5-flash-lite": {
+        "calls": 20,
+        "current": 19,
+        "legacy": 19,
+        "unknown": 1,
+        "parse_invalid": 0,
+        "accuracy": 0.95,
+        "wilson95": [
+          0.7639,
+          0.9911
+        ]
+      },
+      "gemini-3.8-flash-tiered": {
+        "calls": 20,
+        "current": 20,
+        "legacy": 20,
+        "unknown": 0,
+        "parse_invalid": 0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "gemini-4-hydrogen-low": {
+        "calls": 20,
+        "current": 19,
+        "legacy": 19,
+        "unknown": 0,
+        "parse_invalid": 0,
+        "accuracy": 0.95,
+        "wilson95": [
+          0.7639,
+          0.9911
+        ]
+      },
+      "gemini-4-carbon-low": {
+        "calls": 20,
+        "current": 19,
+        "legacy": 19,
+        "unknown": 1,
+        "parse_invalid": 0,
+        "accuracy": 0.95,
+        "wilson95": [
+          0.7639,
+          0.9911
+        ]
+      },
+      "gemini-4-neon-low": {
+        "calls": 20,
+        "current": 20,
+        "legacy": 20,
+        "unknown": 0,
+        "parse_invalid": 0,
+        "accuracy": 1.0,
+        "wilson95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "gemini-pro-orchestrator-argon": {
+        "calls": 20,
+        "current": 18,
+        "legacy": 18,
+        "unknown": 0,
+        "parse_invalid": 0,
+        "accuracy": 0.9,
+        "wilson95": [
+          0.699,
+          0.9721
+        ]
+      }
+    },
+    "confusion": {
+      "gemini-3.5-flash-lite": {
+        "gemini-3.5-flash-lite": 19,
+        "unknown": 1
+      },
+      "gemini-3.8-flash-tiered": {
+        "gemini-3.8-flash-tiered": 20
+      },
+      "gemini-4-hydrogen-low": {
+        "gemini-4-hydrogen-low": 19,
+        "gemini-4-neon-low": 1
+      },
+      "gemini-4-carbon-low": {
+        "gemini-4-carbon-low": 19,
+        "unknown": 1
+      },
+      "gemini-4-neon-low": {
+        "gemini-4-neon-low": 20
+      },
+      "gemini-pro-orchestrator-argon": {
+        "gemini-pro-orchestrator-argon": 18,
+        "gemini-4-carbon-low": 2
+      }
+    },
+    "strict_holdout": {
+      "excluded_route": "gemini-4-carbon-low",
+      "excluded_calls": 20,
+      "excluded_false_accepts": 17,
+      "enrolled_calls": 100,
+      "enrolled_correct": 99,
+      "enrolled_unknown": 0
+    },
+    "usage_medians": {
+      "input_tokens": 11316.0,
+      "cache_read_tokens": 0.0,
+      "output_tokens": 1854.5,
+      "seconds": 16.85
+    }
+  },
+  "live_ood": {
+    "total_calls": 30,
+    "rejected_unknown": 30,
+    "false_accepts": 0,
+    "rejection_rate": 1.0,
+    "rejection_wilson95": [
+      0.8865,
+      1.0
+    ],
+    "by_route": {
+      "claude-sonnet-5-5-low": {
+        "calls": 15,
+        "rejected_unknown": 15,
+        "false_accepts": 0
+      },
+      "claude-opus-5-5-low": {
+        "calls": 15,
+        "rejected_unknown": 15,
+        "false_accepts": 0
+      }
+    }
+  },
+  "cross_effort_drift": {
+    "gemini-4-hydrogen-medium": {
+      "calls": 2,
+      "matched_low_family": 2,
+      "unknown": 0,
+      "other_route": 0,
+      "predictions": {
+        "gemini-4-hydrogen-low": 2
+      }
+    },
+    "gemini-4-neon-medium": {
+      "calls": 2,
+      "matched_low_family": 2,
+      "unknown": 0,
+      "other_route": 0,
+      "predictions": {
+        "gemini-4-neon-low": 2
+      }
+    },
+    "gemini-4-hydrogen-high": {
+      "calls": 2,
+      "matched_low_family": 1,
+      "unknown": 1,
+      "other_route": 0,
+      "predictions": {
+        "unknown": 1,
+        "gemini-4-hydrogen-low": 1
+      }
+    },
+    "gemini-4-carbon-medium": {
+      "calls": 2,
+      "matched_low_family": 1,
+      "unknown": 0,
+      "other_route": 1,
+      "predictions": {
+        "gemini-pro-orchestrator-argon": 1,
+        "gemini-4-carbon-low": 1
+      }
+    },
+    "gemini-4-neon-high": {
+      "calls": 2,
+      "matched_low_family": 2,
+      "unknown": 0,
+      "other_route": 0,
+      "predictions": {
+        "gemini-4-neon-low": 2
+      }
+    },
+    "gemini-4-carbon-high": {
+      "calls": 2,
+      "matched_low_family": 1,
+      "unknown": 0,
+      "other_route": 1,
+      "predictions": {
+        "gemini-pro-orchestrator-argon": 1,
+        "gemini-4-carbon-low": 1
+      }
+    }
+  },
+  "assets": {
+    "prompts/identity-pairs48-v1.txt": "81dbf47a9fe19db4e8d13457992c150b8c667322fa82d076f4d82ef2d2e09dab",
+    "dist/pairs48-prompt.js": "4a7a880a9207cac991ad01dd5b7c7a11b1fea5552a73802f5d3e70d44908ba45",
+    "dist/antigravity-pairs48.js": "4cd06486d4bfcf483967d597e86aacd0bb33608d799f7dff0a083bef8e18cbe6",
+    "dist/antigravity.js": "308815d13b11dcb2bf198a9e6ec440c5d92d6c3f91b84e1aeaf465b794d59419",
+    "dist/data/pairs48-gemini-v1.json": "1efe5506d4b3c33e36c245d39f56a7dff975f35b81ab0b846b49bc35e722d064",
+    "data/public/confirmation-pairs48-gemini-v1.jsonl": "237dc406b169b96fbef22ab4e377c3db71c1acdf259820254ffdd03e07bc435a",
+    "data/public/ood-antigravity-pairs48-gemini-v1.jsonl": "0536a1ac8e1403448fb76766d1e989e6285a97635b03f957fa33bbff3ca64d6d",
+    "scripts/identify_antigravity.mjs": "57e4ced46f8c4b4839595552b3db6024acc38ded2d9dab93e63d0d7533c6a008"
+  }
+}

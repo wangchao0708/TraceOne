@@ -23,6 +23,15 @@
         <span class="mark" aria-hidden="true"></span>
         TraceOne
       </a>
+      <label class="platform-control">
+        <span class="sr-only" id="platformLabel">检测平台</span>
+        <span class="select-shell">
+          <select id="platformSelect">
+            <option value="codex" selected>Codex · GPT</option>
+            <option value="antigravity">Antigravity · Gemini</option>
+          </select>
+        </span>
+      </label>
       <nav class="nav-links" aria-label="页面导航">
         <a id="methodNav" href="#method">方法</a>
         <a id="aboutNav" href="#about">关于</a>
@@ -68,7 +77,7 @@
               </button>
             </div>
 
-            <div class="expected-model-field">
+            <div class="expected-model-field" id="profileField">
               <div><label id="profileLabel" for="profileSelect">识别配置</label></div>
               <div class="select-shell">
                 <select id="profileSelect">

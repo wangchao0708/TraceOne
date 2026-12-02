@@ -8,6 +8,7 @@ import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
 import { identifyPairs48Online } from "./pairs48.js";
 import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
 import { PUBLIC_SAMPLES } from "./public-samples.js";
+import { ANTIGRAVITY_MODEL_NAMES, ANTIGRAVITY_SAMPLES, identifyAntigravity } from "./antigravity.js";
 
 const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
@@ -30,10 +31,14 @@ const degradationModeButton = document.querySelector("#degradationMode");
 const modeSwitch = document.querySelector("#modeSwitch");
 const expectedModelField = document.querySelector("#expectedModelField");
 const expectedModelSelect = document.querySelector("#expectedModel");
+const platformSelect = document.querySelector("#platformSelect");
+const profileField = document.querySelector("#profileField");
+const similaritySource = document.querySelector("#modelSimilaritySource");
+const codexSimilarityUrl = similaritySource.href;
 const profileSelect = document.querySelector("#profileSelect");
 const historicalPrompt = document.querySelector("#historicalPrompt").content.textContent.trim();
 const activePrompt = () => profileSelect.value === "pairs48" ? PAIRS48_PROMPT : historicalPrompt;
-const MODEL_DISPLAY_NAMES = {
+const CODEX_MODEL_NAMES = {
   "gpt-5.5": "GPT-5.5",
   "gpt-5.6-luna": "GPT-5.6 Luna",
   "gpt-5.6-terra": "GPT-5.6 Terra",
@@ -47,8 +52,11 @@ const MODEL_DISPLAY_NAMES = {
   "gpt-6.2-astra": "GPT-6.2 Astra",
 };
 
+const MODEL_DISPLAY_NAMES = { ...CODEX_MODEL_NAMES, ...ANTIGRAVITY_MODEL_NAMES };
+
 const copy = {
   zh: {
+    platformLabel: "检测平台",
     sampleCaption: "公开样本",
     previousSample: "上一个公开样本",
     nextSample: "下一个公开样本",
@@ -158,6 +166,7 @@ const copy = {
     errorCopy: "本地模型资产没有成功载入。请刷新页面后重试。",
   },
   en: {
+    platformLabel: "Detection platform",
     sampleCaption: "Public sample",
     previousSample: "Previous public sample",
     nextSample: "Next public sample",
@@ -268,6 +277,37 @@ const copy = {
   },
 };
 
+const antigravityCopy = {
+  zh: {
+    ...copy.zh,
+    copyTitle: "发送给 Antigravity 中的 Gemini 模型",
+    degradationCopyTitle: "发送给你在 Antigravity 使用的模型",
+    routeNotice: "TraceAGY 发布数据覆盖六条 Gemini 路由。在 120 条公开回答中识别正确 115 条（95.8%），两条返回未知。",
+    modelSimilarityNote: "30 条 Claude 域外样本全部返回未知。原项目报告的 Carbon 留出试验中，20 条未登记的 Carbon 回答有 17 条被误接纳。同族近邻和思考档位变化仍会影响判断。",
+    modelSimilaritySource: "Gemini 数据与验证说明",
+    pairsRanking: "结合数字与品牌偏好，在六条已登记的 Gemini 路由中排序，并检查支持分数。",
+    pairsEmpty: "粘贴 Antigravity 中的完整回答，查看 Gemini 指纹与格式检查结果。",
+    expectedModelLabel: "你在 Antigravity 使用的模型",
+    candidates: "Gemini 候选路由",
+    unsupportedPairsHint: "请记录当前 Gemini 路由、思考档位和支持分数，以便复核。",
+  },
+  en: {
+    ...copy.en,
+    copyTitle: "Send it to the Gemini model in Antigravity",
+    degradationCopyTitle: "Send it to the model you use in Antigravity",
+    routeNotice: "TraceAGY covers six Gemini routes. The released scorer identified 115 of 120 public responses (95.8%) and returned unknown for two.",
+    modelSimilarityNote: "All 30 out-of-domain Claude samples returned unknown. TraceAGY reports 17 false accepts among 20 Carbon responses when Carbon was held out. Closely related routes and changes in thinking level can affect the result.",
+    modelSimilaritySource: "Gemini data and validation",
+    pairsRanking: "Rank the six enrolled Gemini routes by their number and brand choices, then check the support score.",
+    pairsEmpty: "Paste the complete Antigravity response to see its Gemini fingerprint and format checks.",
+    expectedModelLabel: "Model you use in Antigravity",
+    candidates: "Gemini candidates",
+    unsupportedPairsHint: "Keep the Gemini route, thinking level and support score for review.",
+  },
+};
+
+let platform = "codex";
+const platformDrafts = new Map();
 let sampleIndex = 0;
 let loadedSample = null;
 let language = "zh";
@@ -275,13 +315,49 @@ let lastResult = null;
 let activeAnalysis = null;
 let mode = "identity";
 
+function currentCopy() {
+  return (platform === "antigravity" ? antigravityCopy : copy)[language];
+}
+
+function currentSamples() {
+  return platform === "antigravity" ? ANTIGRAVITY_SAMPLES : PUBLIC_SAMPLES;
+}
+
+function switchPlatform(nextPlatform) {
+  if (platform === nextPlatform) return;
+  platformDrafts.set(platform, {
+    response: responseInput.value,
+    profile: profileSelect.value,
+    expected: expectedModelSelect.value,
+    sampleIndex, loadedSample, lastResult,
+  });
+  // A response still loading for the previous platform must never replace this panel.
+  activeAnalysis = null;
+  platform = nextPlatform;
+  document.documentElement.dataset.platform = platform;
+  const draft = platformDrafts.get(platform);
+  const isAntigravity = platform === "antigravity";
+  profileSelect.value = isAntigravity ? "pairs48" : draft?.profile ?? "pairs48";
+  profileField.hidden = isAntigravity;
+  expectedModelSelect.replaceChildren(new Option(currentCopy().expectedModelPlaceholder, ""));
+  for (const [id, name] of Object.entries(isAntigravity ? ANTIGRAVITY_MODEL_NAMES : CODEX_MODEL_NAMES)) {
+    expectedModelSelect.add(new Option(name, id));
+  }
+  expectedModelSelect.value = draft?.expected ?? "";
+  responseInput.value = draft?.response ?? "";
+  loadedSample = draft?.loadedSample ?? null;
+  lastResult = draft?.lastResult ?? null;
+  sampleIndex = draft?.sampleIndex ?? 0;
+  setLanguage(language);
+}
+
 function setText(id, value) {
   const element = document.querySelector(`#${id}`);
   if (element) element.textContent = value;
 }
 
 function renderEmptyState() {
-  const t = copy[language];
+  const t = currentCopy();
   const degradation = mode === "degradation";
   resultPanel.removeAttribute("data-state");
   resultPanel.innerHTML = `<div class="result-empty">
@@ -295,7 +371,7 @@ function renderEmptyState() {
 function setMode(nextMode) {
   mode = nextMode;
   const degradation = mode === "degradation";
-  const t = copy[language];
+  const t = currentCopy();
   identifyModeButton.classList.toggle("is-active", !degradation);
   degradationModeButton.classList.toggle("is-active", degradation);
   identifyModeButton.setAttribute("aria-pressed", String(!degradation));
@@ -310,11 +386,12 @@ function setMode(nextMode) {
 
 function setLanguage(nextLanguage) {
   language = nextLanguage;
-  const t = copy[language];
+  const t = currentCopy();
   document.documentElement.lang = t.htmlLang;
   document.title = t.documentTitle;
   languageButton.textContent = t.languageButton;
   languageButton.setAttribute("aria-label", t.languageLabel);
+  setText("platformLabel", t.platformLabel);
   setText("methodNav", t.methodNav);
   setText("brandStudy", t.brandStudy);
   setText("aboutNav", t.aboutNav);
@@ -338,6 +415,9 @@ function setLanguage(nextLanguage) {
   profileSelect.options[2].textContent = t.historicalProfile;
   setText("modelSimilarityNote", t.modelSimilarityNote);
   setText("modelSimilaritySource", t.modelSimilaritySource);
+  similaritySource.href = platform === "antigravity"
+    ? `https://github.com/wangchao0708/TraceOne/blob/main/docs/antigravity${language === "en" ? ".en" : ""}.md`
+    : codexSimilarityUrl;
   setText("copyKicker", t.copyKicker);
   copyButton.textContent = t.copyButton;
   setText("expandPrompt", t.expandPrompt);
@@ -356,7 +436,7 @@ function setLanguage(nextLanguage) {
 }
 
 function updateProfileCopy() {
-  const t = copy[language];
+  const t = currentCopy();
   const pairs = profileSelect.value === "pairs48";
   sampleFigure.hidden = !pairs;
   const prompt = activePrompt();
@@ -374,7 +454,7 @@ function updateProfileCopy() {
 }
 
 function updateAnalyzeButton() {
-  const t = copy[language];
+  const t = currentCopy();
   const degradation = mode === "degradation";
   analyzeButton.disabled = Boolean(activeAnalysis) || !responseInput.value.trim()
     || (degradation && !expectedModelSelect.value);
@@ -383,7 +463,7 @@ function updateAnalyzeButton() {
 
 function updateInputStatus() {
   const length = responseInput.value.trim().length;
-  const t = copy[language];
+  const t = currentCopy();
   const missingModel = mode === "degradation" && !expectedModelSelect.value;
   updateSampleButton();
   updateAnalyzeButton();
@@ -408,7 +488,7 @@ function candidateWeights(result, models) {
 }
 
 function unknownReason(result) {
-  const t = copy[language].unknownReasons;
+  const t = currentCopy().unknownReasons;
   const errors = result.parsed.errors;
   if (errors.some((error) => error.startsWith("invalid_json") || error === "missing_grid_array")) return t.invalid;
   if (result.parsed.numbers.length < 280 || result.parsed.numbers.length > 350) return t.short(result.parsed.numbers.length);
@@ -427,8 +507,30 @@ function formatNumber(value, digits = 2) {
   return Number.isFinite(value) ? value.toFixed(digits) : "—";
 }
 
+function candidateRow(model, width, percent, primary) {
+  const name = MODEL_DISPLAY_NAMES[model];
+  return `<div class="candidate-row${primary}">
+    <span title="${name}">${name}</span>
+    <div class="bar-track"><div class="bar-fill" style="--width:${width.toFixed(2)}%"></div></div>
+    <span class="candidate-value">${percent}%</span>
+  </div>`;
+}
+
+function geminiRanking(payload, t) {
+  if (!payload.scores?.length) return "";
+  const peak = Math.max(...payload.scores);
+  const weights = payload.scores.map(score => Math.exp((score - peak) * 1.35));
+  const total = weights.reduce((sum, value) => sum + value, 0);
+  const ranked = payload.routes.map((model, i) => ({model, percent: 100 * weights[i] / total}))
+    .sort((a, b) => b.percent - a.percent);
+  return `<details class="route-ranking"><summary>${t.candidates}</summary>
+    <p>${t.relativeOnly}</p><div class="candidate-list">
+      ${ranked.map(({model, percent}) => candidateRow(model, percent, Math.round(percent), model === payload.label ? " primary" : "")).join("")}
+    </div></details>`;
+}
+
 function candidateMarkup(result) {
-  const t = copy[language];
+  const t = currentCopy();
   const models = result.historical || result.label === "gpt-5.5" ? TARGET_MODELS : DISPLAY_MODELS.filter((m) => m !== "gpt-5.5");
   const weights = candidateWeights(result, models);
   const maximum = Math.max(...weights, 1e-12);
@@ -442,18 +544,14 @@ function candidateMarkup(result) {
         ${models.map((model, index) => {
           const primary = model === (result.label ?? result.adapter.label) ? " primary" : "";
           const width = Math.max(3, (weights[index] / maximum) * 100);
-          return `<div class="candidate-row${primary}">
-            <span title="${MODEL_DISPLAY_NAMES[model]}">${MODEL_DISPLAY_NAMES[model]}</span>
-            <div class="bar-track"><div class="bar-fill" style="--width:${width.toFixed(2)}%"></div></div>
-            <span class="candidate-value">${Math.round(weights[index] * 100)}%</span>
-          </div>`;
+          return candidateRow(model, width, Math.round(weights[index] * 100), primary);
         }).join("")}
       </div>
     </div>`;
 }
 
 function resultPresentation(result) {
-  const t = copy[language];
+  const t = currentCopy();
   const identified = result.status === "identified";
   const overlapWarning = ["gpt-6-astra", "gpt-6.1-sol"].includes(result.label) ? ` ${t.astraOverlapWarning}` : "";
   if (mode === "identity") {
@@ -499,7 +597,7 @@ function resultPresentation(result) {
 }
 
 function renderPairsResult(result) {
-  const t = copy[language];
+  const t = currentCopy();
   const view = resultPresentation(result);
   const payload = result.pairs;
   const score = Number.isFinite(payload.support)
@@ -519,6 +617,7 @@ function renderPairsResult(result) {
       <div class="metric"><span>${t.pairsFormat}</span><strong>${payload.used} / 48</strong></div>
       <div class="metric"><span>${t.pairsSupport}</span><strong>${score}</strong></div>
     </div>
+    ${platform === "antigravity" ? geminiRanking(payload, t) : ""}
     ${detail ? `<div class="error-detail">${detail}${hint ? `<p>${hint}</p>` : ""}</div>` : ""}
     <p class="result-warning">${view.warning}</p>
     <div class="result-actions"><button class="reset-button" id="resetButton" type="button">${t.reset}</button></div>
@@ -528,7 +627,7 @@ function renderPairsResult(result) {
 
 function renderResult(result) {
   if (result.pairs) { renderPairsResult(result); return; }
-  const t = copy[language];
+  const t = currentCopy();
   const identified = result.status === "identified";
   const presentation = resultPresentation(result);
   const similarity = result.adapter.outerGuard.similarity ?? 0;
@@ -569,7 +668,7 @@ function renderResult(result) {
 }
 
 function renderError() {
-  const t = copy[language];
+  const t = currentCopy();
   resultPanel.dataset.state = "result";
   resultPanel.innerHTML = `<div class="result-content">
     <span class="status-pill unknown">${t.unknown}</span>
@@ -579,7 +678,7 @@ function renderError() {
 }
 
 function renderLoading() {
-  const t = copy[language];
+  const t = currentCopy();
   resultPanel.dataset.state = "result";
   resultPanel.innerHTML = `<div class="result-loading"><div><div class="loading-ring"></div><h2>${t.loadingTitle}</h2><p>${t.loadingCopy}</p></div></div>`;
 }
@@ -594,7 +693,9 @@ async function runAnalysis(responseText) {
     const profile = profileSelect.value;
     let result;
     if (profile === "pairs48") {
-      const pairs = await identifyPairs48Online(responseText);
+      const pairs = platform === "antigravity"
+        ? await identifyAntigravity(responseText)
+        : await identifyPairs48Online(responseText);
       result = {pairs, status: pairs.label ? "identified" : "unknown", label: pairs.label};
     } else {
       const artifacts = await loadArtifacts();
@@ -639,19 +740,22 @@ function resetExperience() {
 }
 
 function updateSampleButton() {
-  const t = copy[language];
+  const t = currentCopy();
   const hasOwnResponse = Boolean(responseInput.value.trim()) && loadedSample !== responseInput.value;
-  const isLoaded = loadedSample === PUBLIC_SAMPLES[sampleIndex].response && loadedSample === responseInput.value;
+  const isLoaded = loadedSample === currentSamples()[sampleIndex].response && loadedSample === responseInput.value;
   sampleButton.disabled = hasOwnResponse || isLoaded;
   sampleButton.textContent = isLoaded ? t.loadedSample : t.loadSample;
   sampleButton.title = hasOwnResponse ? t.protectResponse : "";
 }
 
 function renderSample() {
-  const sample = PUBLIC_SAMPLES[sampleIndex];
-  setText("sampleMeta", `${copy[language].sampleCaption} · ${sampleIndex + 1} / ${PUBLIC_SAMPLES.length}`);
+  const samples = currentSamples();
+  const sample = samples[sampleIndex];
+  setText("sampleMeta", `${currentCopy().sampleCaption} · ${sampleIndex + 1} / ${samples.length}`);
   setText("sampleModel", MODEL_DISPLAY_NAMES[sample.model]);
-  samplePlot.replaceChildren(...JSON.parse(sample.response).map(([number]) => {
+  // Some public Gemini replies contain a Markdown fence. Only the chart unwraps it.
+  const chartData = sample.response.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, "$1");
+  samplePlot.replaceChildren(...JSON.parse(chartData).map(([number]) => {
     const bar = document.createElement("i");
     bar.style.height = `${number / 355 * 100}%`;
     return bar;
@@ -660,7 +764,8 @@ function renderSample() {
 }
 
 function stepSample(direction) {
-  sampleIndex = (sampleIndex + direction + PUBLIC_SAMPLES.length) % PUBLIC_SAMPLES.length;
+  const count = currentSamples().length;
+  sampleIndex = (sampleIndex + direction + count) % count;
   renderSample();
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     samplePlot.animate([{ opacity: .35, transform: `translateX(${direction * 7}px)` },
@@ -694,7 +799,7 @@ sampleFigure.addEventListener("pointerup", (event) => {
 
 sampleButton.addEventListener("click", () => {
   if (sampleButton.disabled || profileSelect.value !== "pairs48") return;
-  loadedSample = PUBLIC_SAMPLES[sampleIndex].response;
+  loadedSample = currentSamples()[sampleIndex].response;
   responseInput.value = loadedSample;
   invalidateResult();
   responseInput.focus();
@@ -702,11 +807,11 @@ sampleButton.addEventListener("click", () => {
 });
 
 copyButton.addEventListener("click", async () => {
-  const t = copy[language];
+  const t = currentCopy();
   try {
     await navigator.clipboard.writeText(activePrompt());
     copyButton.textContent = t.copied;
-    setTimeout(() => { copyButton.textContent = copy[language].copyButton; }, 1600);
+    setTimeout(() => { copyButton.textContent = currentCopy().copyButton; }, 1600);
   } catch {
     promptDisclosure.open = true;
     promptText.focus();
@@ -737,6 +842,7 @@ expectedModelSelect.addEventListener("change", () => {
   if (lastResult && expectedModelSelect.value) renderResult(lastResult);
   else if (!expectedModelSelect.value) renderEmptyState();
 });
+platformSelect.addEventListener("change", () => switchPlatform(platformSelect.value));
 profileSelect.addEventListener("change", () => {
   invalidateResult();
   updateProfileCopy();
@@ -752,18 +858,18 @@ function registerWebMCP() {
   void register({
     name: "get_traceone_identity_prompt",
     title: "Get TraceOne identity prompt",
-    description: "Return the exact one-response question used by the visible TraceOne workflow.",
+    description: "Return the exact question and the platform and profile selected in TraceOne.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, untrustedContentHint: false },
     execute() {
-      return {prompt: activePrompt(), expectedShape: profileSelect.value === "pairs48"
+      return {platform, profile: profileSelect.value, prompt: activePrompt(), expectedShape: profileSelect.value === "pairs48"
         ? "48 [integer, brand name] pairs" : "9 arrays × 35 integers"};
     },
   });
   void register({
     name: "analyze_traceone_model_response",
     title: "Analyze model response",
-    description: "Paste and analyze one model-generated TraceOne JSON response, updating the visible result panel.",
+    description: "Analyze a TraceOne response using the platform and profile selected on the page, and update the result panel.",
     inputSchema: {
       type: "object",
       properties: { response: { type: "string", minLength: 2, description: "The complete JSON response from the tested model." } },
@@ -778,8 +884,10 @@ function registerWebMCP() {
       loadedSample = null;
       responseInput.value = input.response;
       updateInputStatus();
+      const selected = {platform, profile: profileSelect.value};
       const result = await runAnalysis(input.response);
       return {
+        ...selected,
         status: result.status,
         label: result.label,
         ...(result.pairs

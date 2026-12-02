@@ -37,5 +37,7 @@ links are documented in [docs/research.en.md](docs/research.en.md).
 
 We thank Tapan Parikh for [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1). Its clear separation of naming and recommending brands shaped the 48-pair probe. We adapted categories from Table 2 and added value and specialist tasks.
 
+We thank TraceAGY for building the Gemini reference bank on Antigravity and releasing the fitted model, six-route confirmation responses and Carbon holdout results together. This lets the community replay both correct decisions and false acceptances. These assets power TraceOne’s Antigravity profile. [TraceAGY](https://github.com/wangchao0708/Trace_AGY) · [Integration scope](third_party/NOTICE.md)
+
 If you use TraceOne, please also cite or link ModelTrace and cite the relevant prior
 works for the methods you use. `CITATION.cff` preserves this request.

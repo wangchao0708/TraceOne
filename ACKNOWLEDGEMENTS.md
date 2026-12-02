@@ -33,5 +33,7 @@ Leave Behavioral Fingerprints?、ICLR 2026 的 When LLMs get significantly worse
 
 感谢 Tapan Parikh 的 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1)。论文清晰地区分了品牌命名与推荐，48 对问题的品牌类别参考其表 2，并进一步加入价值与专业偏好的任务。
 
+感谢 TraceAGY 在 Antigravity 上建立了 Gemini 专用参考库，并一并公开模型参数、六路确认回答和 Carbon 严格留出结果，便于社区逐条检查正确判定与误接纳。TraceOne 的 Antigravity 模式沿用这些资产。[TraceAGY](https://github.com/wangchao0708/Trace_AGY) · [移植范围](third_party/NOTICE.md)
+
 如果使用 TraceOne，请同时引用或链接 ModelTrace，并按实际使用的方法引用上述
 相关工作。`CITATION.cff` 也明确保留了这一请求。

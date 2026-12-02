@@ -8,7 +8,14 @@
   </a>
 </p>
 
-TraceOne 用一次提问、48 对数字和品牌识别 Codex 路由的行为指纹。默认网页在浏览器本地分析，旧版 315 数字和 GPT-5.5 历史配置仍可选择。问题框默认显示简短预览，可展开全文，复制按钮直接复制完整题面。
+TraceOne 支持 **OpenAI Codex** 和 **Google Antigravity（Gemini）** 两个平台。左上角选择生成回答的平台，复制「一问 48 对」，再粘贴完整回答。网页使用所选平台的参考库在浏览器内识别模型，也可核对回答的指纹是否与所选模型一致。
+
+| 平台 | 当前参考库 | 发布批记录回放 |
+| --- | --- | ---: |
+| Codex | 10 条 GPT 路由，Low reasoning | 146/150（97.3%） |
+| Antigravity | 6 条 Gemini 路由，可调的 Gemini 4 型号使用 Low | 115/120（95.8%） |
+
+两行来自各平台自己的样本集。Gemini 的 120 份回答中有 3 条错判、2 条未知。外部 Claude 回放 30/30 返回未知，其中 1 条因格式无效拒绝。严格移除同族 Carbon · Low 时，仍有 17/20 份 Carbon 回答被误接纳。感谢 TraceAGY 公开评分器、参考库和逐条回放，使这些边界可以复核。[Gemini 逐模型结果与复现](docs/antigravity.md) · [Codex 方法与复现](docs/pairs48.md)
 
 <a id="一问-48-对的最新独立盲测"></a>
 
@@ -49,7 +56,7 @@ TraceOne 用一次提问、48 对数字和品牌识别 Codex 路由的行为指�
 结果体现特定提示和推理档位下的统计行为，不能单凭指纹推断实际服务权重或模型能力下降。
 [完整方法与复现](docs/pairs48.md) · [匿名回放](data/public/confirmation-pairs48-v1.jsonl) · [冻结清单](config/release-pairs48-v1.json)
 
-**后续复测。** 十路各 30 个新会话，同一份原题回答由发布评分与候选评分分别判读，正确数为 287/300 和 288/300（配对 p 值 1.00，额外 Token 为 0）。另一次六行编码的两路独立对照，两版普通识别均为 26/30，Astra 严格误接纳从 6/15 到 5/15，Sol 正确接纳从 14/15 到 12/15。网页默认使用上面的 146/150 配置。
+**后续复测。** 十路各 30 个新会话，同一份原题回答由发布评分与候选评分分别判读，正确数为 287/300 和 288/300（配对 p 值 1.00，额外 Token 为 0）。另一次六行编码的两路独立对照，两版普通识别均为 26/30，Astra 严格误接纳从 6/15 到 5/15，Sol 正确接纳从 14/15 到 12/15。Codex 平台默认使用上面的 146/150 配置。
 
 **致谢。** 感谢 xqy2006 的 [ModelTrace](https://github.com/xqy2006/ModelTrace)。它把数字选择偏差发展为有公开特征、参考库和采集验证流程的完整指纹方法，为社区提供了优秀、可复现的研究基础，也是 TraceOne 的直接起点。感谢 Tapan Parikh 的 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1)，论文对「首先想到」与「实际推荐」的清晰区分直接启发了品牌任务。类别和许可细节见 [第三方说明](third_party/NOTICE.md)。
 
@@ -110,9 +117,9 @@ v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用�
 [打开 TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
 
 网页把输出形状直接写进同一个问题，用户无需安装软件或附加 JSON Schema：复制
-问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。默认使用 48 对提示。选择旧 315 数字或历史配置时，复制内容和评分器会一起切换。
+问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。默认使用 48 对提示。在 Codex 平台选择旧 315 数字或历史配置时，复制内容和评分器会一起切换。
 
-公开样本卡收录了十款模型各一份盲测回答。用左右箭头浏览，点击「载入样本」即可试用当前模型的回答。
+公开样本卡随平台切换，收录了十款 Codex 模型和六款 Antigravity Gemini 模型各一份确认回答。用左右箭头浏览，点击「载入样本」即可试用当前模型的回答。
 
 网页提供“模型识别”和“降智线索”两个切换模式。后者让用户选择自己实际使用的
 模型，由网页自动比较所选模型与指纹预测，并给出“指纹一致”“指纹异常”或
@@ -227,6 +234,8 @@ OOD。完整结果在 [data/open-world-development-v2.json](data/open-world-deve
 ```sh
 node scripts/identify_pairs48.mjs answer.json
 node scripts/test_pairs48.mjs
+node scripts/identify_antigravity.mjs answer.json
+node scripts/test_antigravity.mjs
 ```
 
 下面的 Python CLI 继续支持旧 315 数字配置，需要 Python 3.11 或更新版本。

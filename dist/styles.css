@@ -43,16 +43,18 @@ button { -webkit-tap-highlight-color: transparent; }
   z-index: 20;
   min-height: 64px;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 14px;
   padding: 10px max(20px, calc((100vw - 1184px) / 2));
   background: var(--page);
   border-bottom: 1px solid var(--line);
 }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font: 750 1.15rem "Barlow", Inter, system-ui, sans-serif; letter-spacing: -.03em; text-decoration: none; }
 .mark { width: 19px; height: 19px; border-radius: 5px; background: repeating-linear-gradient(112deg, var(--accent) 0 2.5px, transparent 3px 5px); }
-.nav-links { display: flex; align-items: center; gap: 19px; font-size: .875rem; }
+.platform-control { display: inline-flex; }
+.platform-control select { font-weight: 650; }
+.nav-links { margin-inline-start: auto; display: flex; align-items: center; gap: 19px; font-size: .875rem; }
 .nav-links a, .language-button { color: var(--muted); text-decoration: none; }
 .nav-links a:hover, .language-button:hover { color: var(--accent-hover); }
 .language-button { border: 0; background: transparent; padding: 8px 0 8px 8px; font-size: .875rem; }
@@ -63,9 +65,10 @@ button { -webkit-tap-highlight-color: transparent; }
 .intro-copy { margin: 15px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
 .sample-figure { min-width: 0; margin: 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--inset); touch-action: pan-y pinch-zoom; }
 .sample-navigation { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 4px; margin-bottom: 12px; }
-.sample-heading { display: grid; gap: 1px; text-align: center; }
+.sample-heading { min-width: 0; display: grid; gap: 1px; text-align: center; }
 .sample-meta { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 #sampleModel { color: var(--ink); font: 650 1rem/1.4 var(--mono); white-space: nowrap; }
+html[data-platform="antigravity"] #sampleModel { white-space: normal; text-wrap: balance; }
 .sample-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: transparent; }
 .sample-arrow:hover { border-color: var(--accent); background: var(--soft); }
 .sample-arrow span { font: 1.625rem/1 Arial, sans-serif; }
@@ -151,6 +154,9 @@ textarea::placeholder { color: var(--muted); }
 .privacy-label { color: var(--muted); font-size: .8125rem; }
 .result-kicker { margin: 30px 0 0; text-align: center; font-size: 1.0625rem; font-weight: 700; }
 .model-name { width: 100%; margin: 16px 0 0; font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.05; letter-spacing: -.045em; text-align: center; white-space: nowrap; }
+html[data-platform="antigravity"] .result-panel { container-type: inline-size; }
+html[data-platform="antigravity"] .model-name { font-size: clamp(1rem, 6.4cqi, 2.5rem); }
+html[data-platform="antigravity"] .comparison-card strong { white-space: normal; }
 .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr)); gap: 8px; margin: 22px 0 0; }
 .metric, .comparison-card { padding: 14px 12px; border: 1px solid var(--line); border-radius: 15px; background: var(--inset); }
 .metric span, .comparison-card span { display: block; color: var(--muted); font-size: .8125rem; }
@@ -175,6 +181,10 @@ textarea::placeholder { color: var(--muted); }
 .distribution-title { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
 .distribution-title h3 { margin: 0; font-size: 1rem; }
 .distribution-title span { text-align: right; }
+.route-ranking { margin-top: 20px; }
+.route-ranking summary { color: var(--accent); }
+.route-ranking p { margin: 8px 0; color: var(--muted); font-size: .8125rem; }
+.route-ranking .candidate-row { grid-template-columns: minmax(0, 1.8fr) minmax(32px, 1fr) 36px; }
 .candidate-list { display: grid; gap: 12px; }
 .candidate-row { display: grid; grid-template-columns: 104px 1fr 38px; gap: 10px; align-items: center; font-size: .8125rem; }
 .candidate-row > span:first-child { overflow: hidden; text-overflow: ellipsis; }

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use TraceOne, please cite this software and the upstream ModelTrace project."
+message: "Please cite TraceOne and ModelTrace. For the Antigravity Gemini profile, also cite TraceAGY."
 title: "TraceOne: One-response behavioral route attribution and degradation auditing"
 type: software
 authors:

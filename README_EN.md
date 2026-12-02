@@ -8,9 +8,14 @@
   </a>
 </p>
 
-TraceOne identifies Codex behavioral fingerprints with one question and 48 number/brand pairs.
-The default website profile runs locally in the browser. The 315-number and GPT-5.5 historical profiles remain available.
-The question starts with a short preview. You can expand it to read the full text or copy the complete question directly.
+TraceOne supports **OpenAI Codex** and **Google Antigravity (Gemini)**. Select the platform that generated the answer at the upper left, copy the 48-pair question, and paste the complete response. Your browser uses the selected platform’s reference bank to identify the model or check whether its fingerprint matches the model you selected.
+
+| Platform | Current reference bank | Release-batch replay |
+| --- | --- | ---: |
+| Codex | 10 GPT routes at Low reasoning | 146/150 (97.3%) |
+| Antigravity | 6 Gemini routes, with Low thinking on adjustable Gemini 4 models | 115/120 (95.8%) |
+
+Each row uses its own platform’s sample set. Of 120 Gemini responses, three received an incorrect label and two returned unknown. All 30 external Claude responses returned unknown, including one rejected during parsing. When Carbon (Low) was excluded from the reference bank, 17/20 of its responses were still accepted as an enrolled route. We thank TraceAGY for publishing the scorer, references and individual responses that make these limits reproducible. [Gemini results by route and replay](docs/antigravity.en.md) · [Codex method and replay](docs/pairs48.md)
 
 ## Independent 48-pair blind test
 
@@ -51,7 +56,7 @@ Input includes Codex context and cached tokens. The result measures behavior und
 A fingerprint result alone cannot establish served weights or a loss of capability.
 [Method and replay](docs/pairs48.md) · [Anonymized responses](data/public/confirmation-pairs48-v1.jsonl) · [Frozen manifest](config/release-pairs48-v1.json)
 
-**Follow-up checks.** On 30 new sessions per route, the published and candidate scorers scored 287/300 and 288/300 on the same answers (paired p-value 1.00, zero extra tokens). In a separate two-route test of a six-row coding prompt, both versions scored 26/30 for identification. Strict holdout false accepts for Astra went from 6/15 to 5/15, while correct accepts for Sol went from 14/15 to 12/15. The website defaults to the 146/150 profile described above.
+**Follow-up checks.** On 30 new sessions per route, the published and candidate scorers scored 287/300 and 288/300 on the same answers (paired p-value 1.00, zero extra tokens). In a separate two-route test of a six-row coding prompt, both versions scored 26/30 for identification. Strict holdout false accepts for Astra went from 6/15 to 5/15, while correct accepts for Sol went from 14/15 to 12/15. The Codex platform defaults to the 146/150 profile described above.
 
 **Acknowledgements.** We thank xqy2006 for [ModelTrace](https://github.com/xqy2006/ModelTrace). Its original,
 generously shared work turned numerical selection bias into a reproducible fingerprinting method with public features,
@@ -125,9 +130,9 @@ The evaluation used Codex subscription, CLI 0.169.0-alpha.11.1, and Low reasonin
 The web question embeds the output shape in the same prompt, so users need no
 installation or separate JSON Schema: copy the question, ask the model, and paste the
 complete answer. The default 48-pair profile and both historical profiles run locally in the browser.
-Selecting a profile changes the copied question and the classifier together.
+Selecting a historical Codex profile changes its question and classifier together.
 
-The sample card includes one public blind-test response for each of the ten models. Browse with the arrows and choose “Load sample” to try the response on display.
+The carousel follows the platform selection and includes one public confirmation response per model, ten on Codex and six on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
 
 The page switches between “Identify model” and “Degradation signal.” In the latter,
 users choose the model they are actually using; the page automatically compares that
@@ -240,6 +245,8 @@ Use Node.js 22 to run the same 48-pair classifier as the website:
 ```sh
 node scripts/identify_pairs48.mjs answer.json
 node scripts/test_pairs48.mjs
+node scripts/identify_antigravity.mjs answer.json
+node scripts/test_antigravity.mjs
 ```
 
 The Python CLI below continues to support the 315-number profiles.

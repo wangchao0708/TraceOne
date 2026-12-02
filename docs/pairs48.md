@@ -1,7 +1,9 @@
 # TraceOne 48-pair fingerprint / 一问 48 对
 
-The default website and the offline Node entry point share the same classifier and [exact prompt](../prompts/identity-pairs48-v1.txt).
+The default Codex website profile and its offline Node entry point share the same classifier and [exact prompt](../prompts/identity-pairs48-v1.txt).
 The prompt requests a JSON array of 48 independently chosen integer and brand pairs in a fixed order. Each slot has its own allowed interval and brand category. NAME, RECOMMEND, VALUE and SPECIALIST probe different preferences.
+
+For the other platform, select Antigravity in the website and see the [Gemini method and replay](antigravity.en.md).
 
 ## Scoring
 

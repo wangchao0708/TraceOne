@@ -25,4 +25,8 @@ comparable.
 
 The 48-pair probe adapts brand categories from Table 2 of Tapan Parikh's
 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-TraceOne selects and reorders a subset of the categories, adds numeric ranges, and extends naming and recommendation with value and specialist tasks. Its 48-pair references, responses, and scoring were collected and fitted by TraceOne.
+TraceOne selects and reorders a subset of the categories, adds numeric ranges, and extends naming and recommendation with value and specialist tasks. TraceOne collected the Codex 48-pair references and responses and fitted the Codex scorer.
+
+## Antigravity Gemini profile
+
+The integrated profile uses the Gemini scorer, fitted model and archived public responses from TraceAGY v0.1.0, commit `d5de777dc017bb74a41ca6baf47b4da3095617c9`. TraceOne adapts the scorer for its shared frontend, local replay and platform selection. The numeric and brand prompt is shared with Codex. Copyright (c) 2026 TraceOne contributors. TraceAGY’s MIT copyright and permission notice are identical to the included root license. [TraceAGY source](https://github.com/wangchao0708/Trace_AGY/tree/d5de777dc017bb74a41ca6baf47b4da3095617c9) · [MIT license](../LICENSE) · [Gemini results](../docs/antigravity.en.md)

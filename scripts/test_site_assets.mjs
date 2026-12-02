@@ -17,7 +17,9 @@ const mirroredAssets = [
   "codex_low_current.json",
   "codex_low_gpt62.json",
 ];
-const requiredAssets = [...mirroredAssets, "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json"];
+const requiredAssets = [
+  ...mirroredAssets, "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json",
+];
 const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json"));
 if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(requiredAssets.sort())) {
   throw new Error("site data directory contains missing or superseded model assets");
@@ -31,6 +33,13 @@ for (const asset of mirroredAssets) {
 const html = text("dist/index.html");
 const css = text("dist/styles.css");
 const app = text("dist/app.js");
+const platformOptions = html.match(/<select\b[^>]*\bid="platformSelect"[^>]*>([\s\S]*?)<\/select>/)?.[1];
+assert(platformOptions, "the platform selector must be available in the page header");
+assert.deepEqual(
+  [...platformOptions.matchAll(/<option\b[^>]*\bvalue="([^"]+)"/g)].map(match => match[1]),
+  ["codex", "antigravity"],
+);
+assert(html.indexOf('id="platformSelect"') < html.indexOf("</header>"), "both platforms must be reachable from the header");
 const promptDisclosure = html.match(/<details class="prompt-disclosure" id="promptDisclosure">([\s\S]*?)<\/details>/)?.[1];
 if (!promptDisclosure?.includes('id="promptPreview"') || !promptDisclosure.includes("<summary")) {
   throw new Error("prompt must have a preview and a disclosure that starts closed");
