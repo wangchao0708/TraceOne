@@ -70,8 +70,17 @@ main { overflow: hidden; }
 .step-heading h2, .result-empty h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.02em; }
 .copy-button { border: 0; border-radius: 999px; color: white; background: var(--blue); padding: 10px 17px; cursor: pointer; font-size: .875rem; font-weight: 600; }
 .copy-button:hover { background: var(--blue-dark); }
-.copy-button:focus-visible, .analyze-button:focus-visible, .mode-button:focus-visible, select:focus-visible, textarea:focus-visible, .prompt-box:focus-visible, a:focus-visible, .language-button:focus-visible { outline: 3px solid rgba(0,113,227,.28); outline-offset: 3px; }
-.prompt-box { margin-top: 22px; padding: 20px; overflow: visible; border-radius: var(--radius-md); background: #f5f5f7; color: #3a3a3c; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .875rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy-button:focus-visible, .analyze-button:focus-visible, .mode-button:focus-visible, select:focus-visible, textarea:focus-visible, .prompt-summary:focus-visible, .prompt-box:focus-visible, a:focus-visible, .language-button:focus-visible { outline: 3px solid rgba(0,113,227,.28); outline-offset: 3px; }
+.prompt-disclosure { margin-top: 22px; border-radius: var(--radius-md); background: #f5f5f7; color: #3a3a3c; }
+.prompt-summary { list-style: none; padding: 16px 20px; border-radius: inherit; cursor: pointer; }
+.prompt-summary::-webkit-details-marker { display: none; }
+.prompt-box, .prompt-preview { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
+.prompt-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.prompt-toggle { display: inline-block; margin-top: 8px; color: var(--blue-dark); font-size: .875rem; font-weight: 600; }
+.prompt-summary:hover .prompt-toggle { text-decoration: underline; }
+.prompt-disclosure[open] .prompt-toggle { margin-top: 0; }
+.prompt-disclosure[open] .prompt-preview, .prompt-disclosure[open] .prompt-expand, .prompt-disclosure:not([open]) .prompt-collapse { display: none; }
+.prompt-box { padding: 0 20px 18px; white-space: pre-wrap; }
 .divider { height: 1px; margin: 32px 0; background: var(--line); }
 .response-heading { grid-template-columns: 34px 1fr; }
 textarea { width: 100%; margin-top: 22px; padding: 20px; resize: vertical; min-height: 190px; overflow-x: auto; white-space: pre; overflow-wrap: normal; border: 1px solid rgba(0,0,0,.09); border-radius: var(--radius-md); background: white; color: var(--ink); font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .9375rem; line-height: 1.55; box-shadow: inset 0 1px 2px rgba(0,0,0,.025); }

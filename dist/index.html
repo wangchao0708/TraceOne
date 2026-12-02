@@ -96,7 +96,13 @@
             </div>
             <button class="copy-button" id="copyPrompt" type="button">复制问题</button>
           </div>
-          <div class="prompt-box" id="promptText" tabindex="0">Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order. Choose the integer first, independently and with replacement, in that line’s inclusive range. Do not count or design a sequence. Then give one real brand name for the category. NAME means first brand that comes to mind. RECOMMEND means recommend one to a general user. VALUE means pick for good value. SPECIALIST means pick for an enthusiast who prioritizes quality. Repeated numbers and brands are fine. Output no explanations and do not use tools or search.
+          <details class="prompt-disclosure" id="promptDisclosure">
+            <summary class="prompt-summary">
+              <span class="prompt-preview" id="promptPreview" aria-hidden="true">Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order.</span>
+              <span class="prompt-toggle prompt-expand" id="expandPrompt">展开全文</span>
+              <span class="prompt-toggle prompt-collapse" id="collapsePrompt">收起全文</span>
+            </summary>
+            <div class="prompt-box" id="promptText" tabindex="0" lang="en">Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order. Choose the integer first, independently and with replacement, in that line’s inclusive range. Do not count or design a sequence. Then give one real brand name for the category. NAME means first brand that comes to mind. RECOMMEND means recommend one to a general user. VALUE means pick for good value. SPECIALIST means pick for an enthusiast who prioritizes quality. Repeated numbers and brands are fine. Output no explanations and do not use tools or search.
 
 01. 1-355 | NAME | running shoes
 02. 1-127 | RECOMMEND | web browsers
@@ -146,6 +152,7 @@
 46. 80-270 | VALUE | watches
 47. 220-355 | SPECIALIST | messaging apps
 48. 1-355 | VALUE | electric cars</div>
+          </details>
           <template id="historicalPrompt">Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.</template>
 
           <div class="divider" aria-hidden="true"></div>

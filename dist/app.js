@@ -11,6 +11,8 @@ import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
 const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
 const copyButton = document.querySelector("#copyPrompt");
+const promptDisclosure = document.querySelector("#promptDisclosure");
+const promptPreview = document.querySelector("#promptPreview");
 const promptText = document.querySelector("#promptText");
 const responseInput = document.querySelector("#modelResponse");
 const analyzeButton = document.querySelector("#analyzeButton");
@@ -65,6 +67,8 @@ const copy = {
     copyTitle: "发送给需要检测的模型",
     degradationCopyTitle: "发送给你正在使用的模型",
     copyButton: "复制问题",
+    expandPrompt: "展开全文",
+    collapsePrompt: "收起全文",
     copied: "已复制",
     manualCopy: "请按 Ctrl/⌘ + C",
     pasteKicker: "粘贴回答",
@@ -162,6 +166,8 @@ const copy = {
     copyTitle: "Send it to the model you want to check",
     degradationCopyTitle: "Send it to the model you are using",
     copyButton: "Copy question",
+    expandPrompt: "Show full question",
+    collapsePrompt: "Collapse question",
     copied: "Copied",
     manualCopy: "Press Ctrl/⌘ + C",
     pasteKicker: "Paste the answer",
@@ -300,6 +306,8 @@ function setLanguage(nextLanguage) {
   setText("modelSimilaritySource", t.modelSimilaritySource);
   setText("copyKicker", t.copyKicker);
   copyButton.textContent = t.copyButton;
+  setText("expandPrompt", t.expandPrompt);
+  setText("collapsePrompt", t.collapsePrompt);
   setText("pasteKicker", t.pasteKicker);
   setText("pasteTitle", t.pasteTitle);
   updateProfileCopy();
@@ -316,7 +324,9 @@ function setLanguage(nextLanguage) {
 function updateProfileCopy() {
   const t = copy[language];
   const pairs = profileSelect.value === "pairs48";
-  promptText.textContent = activePrompt();
+  const prompt = activePrompt();
+  promptText.textContent = prompt;
+  promptPreview.textContent = prompt.split("\n\n", 1)[0];
   responseInput.placeholder = pairs ? t.pairsPlaceholder : t.placeholder;
   setText("principle1Copy", pairs ? t.pairsPrinciple : t.principle1Copy);
   setText("principle2Copy", pairs ? t.pairsRanking : t.principle2Copy);
@@ -578,6 +588,8 @@ copyButton.addEventListener("click", async () => {
     copyButton.textContent = t.copied;
     setTimeout(() => { copyButton.textContent = copy[language].copyButton; }, 1600);
   } catch {
+    promptDisclosure.open = true;
+    promptText.focus();
     const selection = window.getSelection();
     const range = document.createRange();
     range.selectNodeContents(promptText);

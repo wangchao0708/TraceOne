@@ -10,6 +10,7 @@
 
 TraceOne identifies Codex behavioral fingerprints with one question and 48 number/brand pairs.
 The default website profile runs locally in the browser. The 315-number and GPT-5.5 historical profiles remain available.
+The question starts with a short preview. You can expand it to read the full text or copy the complete question directly.
 
 ## Independent 48-pair blind test
 
@@ -49,6 +50,8 @@ The paired comparison shares prompts, responses, and request usage. The table co
 Input includes Codex context and cached tokens. The result measures behavior under the tested prompt and reasoning setting.
 A fingerprint result alone cannot establish served weights or a loss of capability.
 [Method and replay](docs/pairs48.md) · [Anonymized responses](data/public/confirmation-pairs48-v1.jsonl) · [Frozen manifest](config/release-pairs48-v1.json)
+
+**Follow-up checks.** On 30 new sessions per route, the published and candidate scorers scored 287/300 and 288/300 on the same answers (paired p-value 1.00, zero extra tokens). In a separate two-route test of a six-row coding prompt, both versions scored 26/30 for identification. Strict holdout false accepts for Astra went from 6/15 to 5/15, while correct accepts for Sol went from 14/15 to 12/15. The website defaults to the 146/150 profile described above.
 
 **Acknowledgements.** We thank xqy2006 for [ModelTrace](https://github.com/xqy2006/ModelTrace). Its original,
 generously shared work turned numerical selection bias into a reproducible fingerprinting method with public features,

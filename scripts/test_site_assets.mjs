@@ -28,7 +28,14 @@ for (const asset of mirroredAssets) {
 const html = text("dist/index.html");
 const css = text("dist/styles.css");
 const app = text("dist/app.js");
-const promptMatch = html.match(/<div class="prompt-box" id="promptText"[^>]*>([\s\S]*?)<\/div>/);
+const promptDisclosure = html.match(/<details class="prompt-disclosure" id="promptDisclosure">([\s\S]*?)<\/details>/)?.[1];
+if (!promptDisclosure?.includes('id="promptPreview"') || !promptDisclosure.includes("<summary")) {
+  throw new Error("prompt must have a preview and a disclosure that starts closed");
+}
+if (!app.includes("navigator.clipboard.writeText(activePrompt())") || !app.includes("promptDisclosure.open = true;")) {
+  throw new Error("copy must use the full question and reveal it if clipboard access fails");
+}
+const promptMatch = promptDisclosure.match(/<div class="prompt-box" id="promptText"[^>]*>([\s\S]*?)<\/div>/);
 if (!promptMatch) throw new Error("prompt box not found");
 const normalize = (value) => value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const exactPairs = promptMatch[1].replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
@@ -98,7 +105,7 @@ console.log(JSON.stringify({
   mirroredAssets: mirroredAssets.length,
   promptSynchronized: true,
   dualModeWorkflow: true,
-  fullPromptVisible: true,
+  collapsiblePrompt: true,
   oneLineResultTitle: true,
   hostingManifest: true,
 }));
