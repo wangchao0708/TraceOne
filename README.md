@@ -229,12 +229,15 @@ OOD。完整结果在 [data/open-world-development-v2.json](data/open-world-deve
 
 ## 离线识别与历史 Python CLI
 
-48 对新版可用 Node.js 22 离线复现，并与网页共享评分器。
+用 Node.js 22 离线识别时，根据回答的来源平台选择命令。每个平台的 Node 入口与网页共享评分器。
 
 ```sh
-node scripts/identify_pairs48.mjs answer.json
+# Codex
+node scripts/identify_pairs48.mjs codex-answer.json
 node scripts/test_pairs48.mjs
-node scripts/identify_antigravity.mjs answer.json
+
+# Antigravity
+node scripts/identify_antigravity.mjs gemini-answer.json
 node scripts/test_antigravity.mjs
 ```
 

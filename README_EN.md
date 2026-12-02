@@ -240,12 +240,15 @@ registered-distractor check, not true OOD evidence. See
 
 ## Identify offline and use the historical Python CLI
 
-Use Node.js 22 to run the same 48-pair classifier as the website:
+Choose the Node.js 22 command for the platform that generated the answer. Both entry points use the same platform-specific scorers as the website.
 
 ```sh
-node scripts/identify_pairs48.mjs answer.json
+# Codex
+node scripts/identify_pairs48.mjs codex-answer.json
 node scripts/test_pairs48.mjs
-node scripts/identify_antigravity.mjs answer.json
+
+# Antigravity
+node scripts/identify_antigravity.mjs gemini-answer.json
 node scripts/test_antigravity.mjs
 ```
 
