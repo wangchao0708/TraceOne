@@ -11,14 +11,17 @@ const GAP = (xs, j) => xs[j] - Math.max(...xs.filter((_, i) => i !== j));
 const ZERO = (n) => Array(n).fill(0);
 const SAFE = (obj, key) => Object.hasOwn(obj, key) ? obj[key] : 0;
 
-let pending;
-export function loadPairs48() {
-  pending ??= fetch(new URL("./data/pairs48-v1.json", import.meta.url)).then((response) => {
+function cachedAsset(path, prepare) {
+  let pending;
+  return () => pending ??= fetch(new URL(path, import.meta.url)).then((response) => {
     if (!response.ok) throw new Error("48-pair model assets unavailable");
     return response.json();
-  }).then(preparePairs48).catch((error) => { pending = undefined; throw error; });
-  return pending;
+  }).then(prepare).catch((error) => { pending = undefined; throw error; });
 }
+
+export const loadPairs48 = cachedAsset("./data/pairs48-v1.json", preparePairs48);
+const loadCore = cachedAsset("./data/pairs48-v1-core.json", raw => ({raw, ready: preparePairs48(raw)}));
+const loadExpanded = cachedAsset("./data/pairs48-v1-expanded.json", model => model);
 
 function frequency(xs) {
   const out = new Map();
@@ -26,22 +29,31 @@ function frequency(xs) {
   return out;
 }
 
-function withNumbers(point) {
+function withNumbers(point, reference = false) {
   const nums = point.number;
   const positive = nums.filter((n) => n > 0);
   const count = frequency(positive);
   const blocks = ZERO(40);
   nums.forEach((n, i) => { if (n) blocks[10 * Math.floor(i / 12) + n % 10]++; });
+  const hist = new Map(Array.from(count, ([n, k]) => [n, Math.sqrt(k / positive.length)]));
   return {
     ...point,
     valid: positive.length,
-    hist: new Map(Array.from(count, ([n, k]) => [n, Math.sqrt(k / positive.length)])),
+    hist,
+    ...(reference ? {} : {numbers: [...hist.keys()], weights: [...hist.values()]}),
     digits: blocks.map((k) => Math.sqrt(k / positive.length)),
   };
 }
 
+function prepareReference(point) {
+  const reference = withNumbers(point, true);
+  const bins = new Float64Array(356);
+  for (const [number, weight] of reference.hist) bins[number] = weight;
+  return {...reference, bins};
+}
+
 function book(rank) {
-  const refs = (rank.refs ?? rank.points).map(withNumbers);
+  const refs = (rank.refs ?? rank.points).map(prepareReference);
   const routes = rank.routes;
   const perRoute = routes.map((r) => rank.labels.flatMap((label, i) => label === r ? [i] : []));
   const totals = Array.from({length: SIZE}, (_, j) => frequency(refs.map((x) => x.brand[j])));
@@ -60,12 +72,25 @@ function book(rank) {
 
 export function preparePairs48(data) {
   if (data.schema !== "traceone-pairs48-v1") throw new Error("Unexpected 48-pair asset schema");
-  const strict = data.strict;
+  let expanded, heldOut;
+  const pairRules = data.legacy.pairs.map((pair) => ({
+    ...pair,
+    kind: pair.params[0],
+    coef: Object.fromEntries(pair.keys.map((key, i) => [key, pair.coef[i]])),
+  }));
   return {
     ...data,
-    legacy: {...data.legacy, rank: book(data.legacy.rank)},
-    expanded: {...data.expanded, rank: book(data.expanded.rank)},
-    strict: {...strict, rank: book(strict.rank), near: {...strict.near, refs: strict.near.refs.map(withNumbers)}},
+    legacy: {...data.legacy, rank: book(data.legacy.rank), pairRules},
+    get expanded() {
+      const model = data.expanded;
+      return expanded ??= {...model, rank: book(model.rank),
+        keyMap: new Map(model.rank.keys.map((key, i) => [key, i]))};
+    },
+    get strict() {
+      const strict = data.strict;
+      return heldOut ??= {...strict, rank: book(strict.rank),
+        near: {...strict.near, refs: strict.near.refs.map(prepareReference)}};
+    },
   };
 }
 
@@ -118,12 +143,15 @@ function numMatch(a, b) {
     if (!x || !y) continue;
     valid++;
     exact += x === y;
-    for (const u of [1, 10, 100]) digit += Math.floor(x / u) % 10 === Math.floor(y / u) % 10;
+    digit += (x % 10 === y % 10) + (Math.floor(x / 10) % 10 === Math.floor(y / 10) % 10)
+      + (Math.floor(x / 100) % 10 === Math.floor(y / 100) % 10);
   }
   let histogram = 0;
-  for (const [n, x] of a.hist) histogram += x * (b.hist.get(n) ?? 0);
+  for (let i = 0; i < a.numbers.length; i++) histogram += a.weights[i] * b.bins[a.numbers[i]];
+  let digitHistogram = 0;
+  for (let i = 0; i < a.digits.length; i++) digitHistogram += a.digits[i] * b.digits[i];
   return .15 * exact / Math.max(1, valid) + .25 * digit / (3 * Math.max(1, valid))
-    + .45 * histogram + .15 * DOT(a.digits, b.digits);
+    + .45 * histogram + .15 * digitHistogram;
 }
 
 function z(xs) {
@@ -134,7 +162,12 @@ function z(xs) {
 
 function views(m, p, aligned = false) {
   const bl = p.brand.filter(Boolean).length;
-  const b = m.refs.map((r) => SUM(p.brand.map((name, i) => Number(name === r.brand[i]))) / (aligned ? bl : SIZE));
+  const denominator = aligned ? bl : SIZE;
+  const b = m.refs.map((r) => {
+    let matches = 0;
+    for (let i = 0; i < SIZE; i++) matches += p.brand[i] === r.brand[i];
+    return matches / denominator;
+  });
   const n = m.refs.map((r) => numMatch(p, r));
   const mix = m.mix ?? m.params[0];
   const raw = ZERO(m.routes.length);
@@ -200,7 +233,7 @@ function expandedScore(model, p) {
   const m = model.rank;
   const {b, raw, ll, ratio, num} = views(m, p);
   const near = m.perRoute.map((ids) => TOP(ids.map((i) => b[i]), 5));
-  const keyMap = new Map(m.keys.map((k, i) => [k, i]));
+  const keyMap = model.keyMap;
   const features = featureList(p, m.kind).map(([k, x]) => [keyMap.get(k), x]).filter(([i]) => i !== undefined);
   const lr = m.coef.map((coefs, j) => m.intercept[j] + SUM(features.map(([i, x]) => x * coefs[i])));
   const zz = z(raw), rz = z(ratio), rank = z(lr).map((v, i) => model.alpha * v + (1 - model.alpha) * zz[i] + .20 * rz[i]);
@@ -253,24 +286,23 @@ function partialCandidates(parsed, data) {
   return point ? [point] : [];
 }
 
-export function identifyPairs48(text, data) {
+function scorePairs48(text, data, deferExpanded) {
   const parsed = parse(text, data);
   const p = parsed.point;
   let baseline = null, label = null, scores = null, status = "invalid", used = p?.valid ?? 0;
   if (p) {
     baseline = legacyScore(data.legacy, p);
-    for (const pair of data.legacy.pairs) {
+    for (const pair of data.legacy.pairRules) {
       const [a, b] = pair.pair;
       if (![a, b].includes(baseline.label)) continue;
-      const coefficients = Object.fromEntries(pair.keys.map((key, i) => [key, pair.coef[i]]));
-      const score = pairLogit({...pair, kind: pair.params[0], coef: coefficients}, p);
+      const score = pairLogit(pair, p);
       if (score >= pair.cut + .20) baseline.label = b;
       else if (score <= pair.cut - .20) baseline.label = a;
     }
     label = baseline.label;
     scores = baseline;
     status = "legacy";
-    if (!label) {
+    if (!label && !deferExpanded) {
       const extra = expandedScore(data.expanded, p);
       if (extra.label && extra.label === baseline.closed) {
         label = extra.label;
@@ -297,6 +329,20 @@ export function identifyPairs48(text, data) {
   }
   return {label, baseline: baseline?.label ?? null, closed: baseline?.closed ?? null, path: status,
     used, valid: parsed.valid, ...(scores ? {scores: scores.scores, support: scores.support, threshold: scores.threshold, near: scores.near} : {})};
+}
+
+export function identifyPairs48(text, data) {
+  return scorePairs48(text, data, false);
+}
+
+export async function identifyPairs48Online(text) {
+  const {raw, ready} = await loadCore();
+  const first = scorePairs48(text, ready, !raw.expanded);
+  if (!raw.expanded && first.path === "legacy" && !first.label && first.closed) {
+    raw.expanded = await loadExpanded();
+    return identifyPairs48(text, ready);
+  }
+  return first;
 }
 
 function nearVector(p, refs) {

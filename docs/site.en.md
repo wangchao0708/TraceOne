@@ -1,21 +1,18 @@
 # TraceOne Web
 
-The default website now uses the frozen [48-pair profile](pairs48.md). The 315-number profile described below remains available as a historical option.
-
-
-The default Current Codex profile is v0.5.0, adding GPT-6.2 Sol/Astra to the candidate set.
-They scored 15/15 and 14/15; total 129/150. The all-ten-route gate failed.
-GPT-6.1 Sol cannot be reliably identified under current conditions; both languages and modes
-show this limitation. Both modes retain the same question and 315 requested integers.
-Bounded recovery keeps format warnings. Historical includes GPT-5.5 and corresponds to
-`--method optimized`. [Per-route evidence and limits](current.en.md)
-
-The eight-route workflow and implementation below are historical. The linked current
-evidence documents the extension, calibration, and confirmation.
-
 [简体中文](site.md) | [English](site.en.md)
 
-Public URL: <https://traceone-model-check.nutmeg-basil-6747.chatgpt.site>
+[Open TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
+
+## Current website
+
+The original A (Spectrum) design uses a dark background and mint-green controls. The default 48-pair Codex profile identifies behavioral fingerprints across ten Codex routes. Copy the question, send it once to the model, and paste its 48 number and brand pairs into the page. You can expand the preview to read the question or copy the full text while it is collapsed. [48-pair method and blind test](pairs48.md)
+
+To try identification with an empty answer box, select “Load sample,” then “Analyze response.” The expected result for this public sample is GPT-6.2 Sol. To check the same answer in “Degradation signal,” select GPT-6.2 Sol and click “Check consistency.” [Public replay dataset](../data/public/confirmation-pairs48-v1.jsonl)
+
+## Historical 315-number profiles
+
+The 315-number profile (v0.5.0) added GPT-6.2 Sol and Astra. They scored 15/15 and 14/15 in that release's blind test, with 129/150 overall. The all-ten-route gate failed and the profile struggled to identify GPT-6.1 Sol on that batch. Selecting this profile uses the same 315-number question in both modes. The historical option includes GPT-5.5 and corresponds to `--method optimized`. [Per-route evidence and limits](current.en.md)
 
 ## Historical deployment
 
@@ -52,7 +49,7 @@ are discarded, never padded or fabricated. Tolerance requires nine rows, 25–45
 integers per row and total 280–350; a complete response should be 9x35 integers in 1–355.
 Unreadable/inadmissible responses return unknown.
 
-## Source decision path and evidence
+## Historical eight-route decision path and evidence
 
 1. The unchanged ModelTrace-derived 16-model bank supplies distribution/order features.
 2. Eight-class ridge uses 48 bank, 355 raw-frequency and 188 repetition/order features.

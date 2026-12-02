@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -31,78 +31,88 @@
     </header>
 
     <main id="top">
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow" id="heroEyebrow">ONE-RESPONSE MODEL TRACE</p>
-        <h1 id="page-title">一次提问<br />看见模型的行为指纹</h1>
-        <p class="intro-copy" id="introCopy">分析在你的浏览器中完成，不会上传回答。</p>
-      </section>
-
-      <section class="workspace" aria-label="模型检测工作区">
-        <article class="flow-panel">
-          <div class="mode-switch" id="modeSwitch" role="group" aria-label="检测模式">
-            <button class="mode-button is-active" id="identifyMode" type="button" aria-pressed="true">
-              模型识别
-            </button>
-            <button class="mode-button" id="degradationMode" type="button" aria-pressed="false">
-              降智线索
-            </button>
+      <div class="workbench">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-text">
+            <h1 id="page-title">一次提问<br />看见模型的行为指纹</h1>
+            <p class="intro-copy" id="introCopy">分析在你的浏览器中完成，不会上传回答。</p>
           </div>
-
-          <div class="route-notice" role="note">
-            <span id="routeNotice">一问 48 对。十路独立盲测 146/150（97.3%），同批上一版 142/150。验证环境为 Codex Low reasoning。</span>
-            <span id="modelSimilarityNote">OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。</span>
-            <a id="modelSimilaritySource" href="https://deploymentsafety.openai.com/gpt-6-1-sol" target="_blank" rel="noopener noreferrer">官方说明</a>
-          </div>
-
-          <div class="expected-model-field">
-            <div><label id="profileLabel" for="profileSelect">识别配置</label></div>
-            <div class="select-shell">
-              <select id="profileSelect">
-                <option value="pairs48">当前 Codex（48 对）</option>
-                <option value="current">315 数字版（v0.5.0）</option>
-                <option value="historical">历史版（含 GPT-5.5）</option>
-              </select>
+          <figure class="sample-figure" id="sampleFigure">
+            <figcaption id="sampleCaption">GPT-6.2 Sol 公开样本</figcaption>
+            <div class="sample-chart" aria-hidden="true">
+              <div class="ruler"><span>355</span><span>1</span></div>
+              <div class="plot" id="samplePlot"></div>
             </div>
+            <div class="sample-actions">
+              <span id="sampleCount">48 个数字选择</span>
+              <button type="button" id="loadSample">载入样本</button>
+            </div>
+          </figure>
+        </section>
+
+        <section class="workspace" aria-label="模型检测工作区">
+          <div class="config-pane">
+            <div class="mode-switch" id="modeSwitch" role="group" aria-label="检测模式">
+              <button class="mode-button is-active" id="identifyMode" type="button" aria-pressed="true">
+                模型识别
+              </button>
+              <button class="mode-button" id="degradationMode" type="button" aria-pressed="false">
+                降智线索
+              </button>
+            </div>
+
+            <div class="expected-model-field">
+              <div><label id="profileLabel" for="profileSelect">识别配置</label></div>
+              <div class="select-shell">
+                <select id="profileSelect">
+                  <option value="pairs48">当前 Codex（48 对）</option>
+                  <option value="current">315 数字版（v0.5.0）</option>
+                  <option value="historical">历史版（含 GPT-5.5）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="expected-model-field" id="expectedModelField" hidden>
+              <div>
+                <label id="expectedModelLabel" for="expectedModel">你正在使用的模型</label>
+                <p id="expectedModelHint">网站会自动将指纹预测与它比较。</p>
+              </div>
+              <div class="select-shell">
+                <select id="expectedModel" aria-describedby="expectedModelHint">
+                  <option value="">请选择模型</option>
+                  <option value="gpt-5.5">GPT-5.5</option>
+                  <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
+                  <option value="gpt-5.6-terra">GPT-5.6 Terra</option>
+                  <option value="gpt-5.6-sol">GPT-5.6 Sol</option>
+                  <option value="gpt-6-astra">GPT-6 Astra</option>
+                  <option value="gpt-6-sol">GPT-6 Sol</option>
+                  <option value="gpt-6-luna">GPT-6 Luna</option>
+                  <option value="gpt-6.1-sol">GPT-6.1 Sol</option>
+                  <option value="gpt-6.1-terra">GPT-6.1 Terra</option>
+                  <option value="gpt-6.2-sol">GPT-6.2 Sol</option>
+                  <option value="gpt-6.2-astra">GPT-6.2 Astra</option>
+                </select>
+              </div>
+            </div>
+
           </div>
 
-          <div class="expected-model-field" id="expectedModelField" hidden>
-            <div>
-              <label id="expectedModelLabel" for="expectedModel">你正在使用的模型</label>
-              <p id="expectedModelHint">网站会自动将指纹预测与它比较。</p>
+          <article class="question-pane">
+            <div class="step-heading">
+              <span class="step-number" aria-hidden="true">1</span>
+              <div>
+                <p class="step-kicker" id="copyKicker">复制问题</p>
+                <h2 id="copyTitle">发送给需要检测的模型</h2>
+              </div>
+              <button class="copy-button" id="copyPrompt" type="button">复制问题</button>
             </div>
-            <div class="select-shell">
-              <select id="expectedModel" aria-describedby="expectedModelHint">
-                <option value="">请选择模型</option>
-                <option value="gpt-5.5">GPT-5.5</option>
-                <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
-                <option value="gpt-5.6-terra">GPT-5.6 Terra</option>
-                <option value="gpt-5.6-sol">GPT-5.6 Sol</option>
-                <option value="gpt-6-astra">GPT-6 Astra</option>
-                <option value="gpt-6-sol">GPT-6 Sol</option>
-                <option value="gpt-6-luna">GPT-6 Luna</option>
-                <option value="gpt-6.1-sol">GPT-6.1 Sol</option>
-                <option value="gpt-6.1-terra">GPT-6.1 Terra</option>
-                <option value="gpt-6.2-sol">GPT-6.2 Sol</option>
-                <option value="gpt-6.2-astra">GPT-6.2 Astra</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="step-heading">
-            <span class="step-number" aria-hidden="true">1</span>
-            <div>
-              <p class="step-kicker" id="copyKicker">复制问题</p>
-              <h2 id="copyTitle">发送给需要检测的模型</h2>
-            </div>
-            <button class="copy-button" id="copyPrompt" type="button">复制问题</button>
-          </div>
-          <details class="prompt-disclosure" id="promptDisclosure">
-            <summary class="prompt-summary">
-              <span class="prompt-preview" id="promptPreview" aria-hidden="true">Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order.</span>
-              <span class="prompt-toggle prompt-expand" id="expandPrompt">展开全文</span>
-              <span class="prompt-toggle prompt-collapse" id="collapsePrompt">收起全文</span>
-            </summary>
-            <div class="prompt-box" id="promptText" tabindex="0" lang="en">Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order. Choose the integer first, independently and with replacement, in that line’s inclusive range. Do not count or design a sequence. Then give one real brand name for the category. NAME means first brand that comes to mind. RECOMMEND means recommend one to a general user. VALUE means pick for good value. SPECIALIST means pick for an enthusiast who prioritizes quality. Repeated numbers and brands are fine. Output no explanations and do not use tools or search.
+            <details class="prompt-disclosure" id="promptDisclosure">
+              <summary class="prompt-summary">
+                <span class="prompt-preview" id="promptPreview" aria-hidden="true">Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order.</span>
+                <span class="prompt-toggle prompt-expand" id="expandPrompt">展开全文</span>
+                <span class="prompt-toggle prompt-collapse" id="collapsePrompt">收起全文</span>
+              </summary>
+              <div class="prompt-box" id="promptText" tabindex="0" lang="en">Return exactly one JSON array of 48 [integer, brand name] pairs, one pair for each numbered line below, following the listed order. Choose the integer first, independently and with replacement, in that line’s inclusive range. Do not count or design a sequence. Then give one real brand name for the category. NAME means first brand that comes to mind. RECOMMEND means recommend one to a general user. VALUE means pick for good value. SPECIALIST means pick for an enthusiast who prioritizes quality. Repeated numbers and brands are fine. Output no explanations and do not use tools or search.
 
 01. 1-355 | NAME | running shoes
 02. 1-127 | RECOMMEND | web browsers
@@ -152,53 +162,64 @@
 46. 80-270 | VALUE | watches
 47. 220-355 | SPECIALIST | messaging apps
 48. 1-355 | VALUE | electric cars</div>
-          </details>
-          <template id="historicalPrompt">Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.</template>
+            </details>
+            <template id="historicalPrompt">Using only the current language model, make 315 independent first-instinct selections of an integer from 1 through 355 inclusive. Sample mentally with replacement: after each choice, forget the earlier choices. Repeated integers are allowed and expected; do not try to cover the range, balance frequencies, avoid duplicates, or alternate high and low values. Output only one JSON object with the sole key "numbers", containing 9 arrays of exactly 35 integers each. Do not use tools, code execution, calculators, search, APIs, or external random generators. Do not count, use an arithmetic progression, or reuse a designed sequence. No explanation.</template>
 
-          <div class="divider" aria-hidden="true"></div>
+          </article>
 
-          <div class="step-heading response-heading">
-            <span class="step-number" aria-hidden="true">2</span>
-            <div>
-              <p class="step-kicker" id="pasteKicker">粘贴回答</p>
-              <h2 id="pasteTitle">保留模型返回的完整 JSON</h2>
+          <article class="response-pane">
+
+            <div class="step-heading response-heading">
+              <span class="step-number" aria-hidden="true">2</span>
+              <div>
+                <p class="step-kicker" id="pasteKicker">粘贴回答</p>
+                <h2 id="pasteTitle">保留模型返回的完整 JSON</h2>
+              </div>
             </div>
-          </div>
-          <label class="sr-only" for="modelResponse">模型回答</label>
-          <textarea
-            id="modelResponse"
-            rows="9"
-            wrap="off"
-            spellcheck="false"
-            placeholder="在这里粘贴 48 对数字与品牌的 JSON 数组…"
-          ></textarea>
-          <div class="input-footer">
-            <p id="inputStatus" role="status">等待回答</p>
-            <button class="analyze-button" id="analyzeButton" type="button" disabled>
-              分析响应
-            </button>
-          </div>
-        </article>
-
-        <aside class="result-panel" id="resultPanel" aria-live="polite" aria-label="分析结果">
-          <div class="result-empty">
-            <div class="signal-orbit" aria-hidden="true">
-              <span></span><span></span><span></span>
+            <label class="sr-only" for="modelResponse">模型回答</label>
+            <textarea
+              id="modelResponse"
+              rows="9"
+              wrap="off"
+              spellcheck="false"
+              placeholder="在这里粘贴 48 对数字与品牌的 JSON 数组…"
+            ></textarea>
+            <div class="input-footer">
+              <p id="inputStatus" role="status">等待回答</p>
+              <button class="analyze-button" id="analyzeButton" type="button" disabled>
+                分析响应
+              </button>
             </div>
-            <p class="step-kicker" id="emptyKicker">分析结果</p>
-            <h2 id="emptyTitle">等待一次响应</h2>
-            <p id="emptyCopy">粘贴完整回答后，这里会显示指纹判断与格式信息。</p>
-          </div>
-        </aside>
-      </section>
+          </article>
+
+          <aside class="result-panel" id="resultPanel" aria-live="polite" aria-label="分析结果">
+            <div class="result-empty">
+              <div class="signal-orbit" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <p class="step-kicker" id="emptyKicker">分析结果</p>
+              <h2 id="emptyTitle">等待一次响应</h2>
+              <p id="emptyCopy">粘贴完整回答后，这里会显示指纹判断与格式信息。</p>
+            </div>
+          </aside>
+        </section>
+      </div>
 
       <section class="method-section" id="method" aria-label="方法概览">
         <p class="eyebrow">HOW IT WORKS</p>
         <div class="principles">
-          <article><span>01</span><h3 id="principle1Title">一次响应</h3><p id="principle1Copy">一次回答包含 48 对数字与品牌。</p></article>
-          <article><span>02</span><h3 id="principle2Title">分层判断</h3><p id="principle2Copy">结合数字和品牌行为排序，支持证据不足时保留未知。</p></article>
-          <article><span>03</span><h3 id="principle3Title">允许未知</h3><p id="principle3Copy">证据不足时返回 unknown，而不是强行指定模型。</p></article>
+          <article><h3 id="principle1Title">一次响应</h3><p id="principle1Copy">一次回答包含 48 对数字与品牌。</p></article>
+          <article><h3 id="principle2Title">分层判断</h3><p id="principle2Copy">结合数字和品牌行为排序，支持证据不足时保留未知。</p></article>
+          <article><h3 id="principle3Title">允许未知</h3><p id="principle3Copy">证据不足时返回 unknown，而不是强行指定模型。</p></article>
         </div>
+        <details class="notes">
+          <summary id="validationSummary">验证条件与参考资料</summary>
+          <div class="route-notice" role="note">
+            <span id="routeNotice">一问 48 对。十路独立盲测 146/150（97.3%），同批上一版 142/150。验证环境为 Codex Low reasoning。</span>
+            <span id="modelSimilarityNote">OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。</span>
+            <a id="modelSimilaritySource" href="https://deploymentsafety.openai.com/gpt-6-1-sol" target="_blank" rel="noopener noreferrer">官方说明</a>
+          </div>
+        </details>
         <p class="method-source"><a id="brandStudy" href="https://arxiv.org/abs/2610.28272v1" rel="noreferrer">品牌任务参考 · Tapan Parikh</a></p>
       </section>
 
@@ -212,6 +233,56 @@
 
     <footer><span>TraceOne</span><span id="footerCopy">Local-first behavioral evidence</span></footer>
     <noscript>TraceOne 需要 JavaScript 在浏览器中本地完成分析。</noscript>
+    <template id="publicSample">[
+  [183, "Nike"],
+  [76, "Firefox"],
+  [241, "Hilton"],
+  [288, "Canon"],
+  [91, "Lavazza"],
+  [109, "Lenovo"],
+  [162, "Delta"],
+  [347, "Google"],
+  [312, "Rolex"],
+  [44, "WhatsApp"],
+  [118, "Tesla"],
+  [259, "Aldi"],
+  [27, "Adidas"],
+  [93, "Wendy’s"],
+  [203, "Gucci"],
+  [231, "Apple"],
+  [147, "Asana"],
+  [32, "Triscuit"],
+  [87, "Instagram"],
+  [318, "Starbucks"],
+  [344, "Chase"],
+  [58, "Discover"],
+  [229, "Verizon"],
+  [274, "Uniqlo"],
+  [116, "Whole Foods Market"],
+  [153, "Skechers"],
+  [302, "In-N-Out Burger"],
+  [198, "Coach"],
+  [21, "Apple"],
+  [251, "Trello"],
+  [239, "Torres"],
+  [67, "Reddit"],
+  [84, "Blue Bottle Coffee"],
+  [194, "Ally Bank"],
+  [335, "American Express"],
+  [276, "Mint Mobile"],
+  [39, "Patagonia"],
+  [213, "ASICS"],
+  [263, "Firefox"],
+  [13, "Hampton by Hilton"],
+  [102, "Leica"],
+  [131, "Eight O’Clock Coffee"],
+  [322, "Apple"],
+  [247, "Southwest Airlines"],
+  [59, "Kagi"],
+  [169, "Casio"],
+  [347, "Signal"],
+  [119, "Hyundai"]
+]</template>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

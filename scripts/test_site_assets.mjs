@@ -14,9 +14,9 @@ const mirroredAssets = [
   "codex_low_current.json",
   "codex_low_gpt62.json",
 ];
-const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json") && name !== "pairs48-v1.json");
-if (!fs.existsSync(path.join(root, "dist/data/pairs48-v1.json"))) throw new Error("48-pair asset is missing");
-if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(mirroredAssets.slice().sort())) {
+const requiredAssets = [...mirroredAssets, "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json"];
+const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json"));
+if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(requiredAssets.sort())) {
   throw new Error("site data directory contains missing or superseded model assets");
 }
 for (const asset of mirroredAssets) {
@@ -40,6 +40,11 @@ if (!promptMatch) throw new Error("prompt box not found");
 const normalize = (value) => value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const exactPairs = promptMatch[1].replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
 if (exactPairs !== text("prompts/identity-pairs48-v1.txt")) throw new Error("visible 48-pair prompt was changed");
+const sample = html.match(/<template id="publicSample">([\s\S]*?)<\/template>/)?.[1];
+const publicRows = text("data/public/confirmation-pairs48-v1.jsonl").trim().split("\n").map(line => JSON.parse(line));
+if (!publicRows.some(row => row.requested === "gpt-6.2-sol" && row.label === row.requested && row.response === sample)) {
+  throw new Error("the demo response must match a correctly identified public GPT-6.2 Sol sample");
+}
 const legacyTemplate = html.match(/<template id="historicalPrompt">([\s\S]*?)<\/template>/);
 if (!legacyTemplate) throw new Error("historical question is missing");
 const visiblePrompt = normalize(legacyTemplate[1]);
@@ -51,7 +56,7 @@ if (hash("src/traceone/data/identity-replacement-v1.txt") !== hash("prompts/iden
 if (!visiblePrompt.includes("make 315 independent")
     || !app.includes("identifyWithArtifacts(responseText, artifacts)")
     || !app.includes("identifyCurrentProfile(responseText")
-    || !app.includes("identifyPairs48(responseText, await loadPairs48())")
+    || !app.includes("await identifyPairs48Online(responseText)")
     || !app.includes('profileSelect.value === "pairs48" ? PAIRS48_PROMPT')
     || !html.includes('<option value="pairs48">')
     || app.includes("identifyLongWithArtifacts")) {

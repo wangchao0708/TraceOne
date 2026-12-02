@@ -5,11 +5,14 @@ import {
   targetRelativeWeights,
 } from "./traceone.js";
 import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
-import { identifyPairs48, loadPairs48 } from "./pairs48.js";
+import { identifyPairs48Online } from "./pairs48.js";
 import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
 
 const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
+const sampleButton = document.querySelector("#loadSample");
+const sampleFigure = document.querySelector("#sampleFigure");
+const sampleResponse = document.querySelector("#publicSample").content.textContent.trim();
 const copyButton = document.querySelector("#copyPrompt");
 const promptDisclosure = document.querySelector("#promptDisclosure");
 const promptPreview = document.querySelector("#promptPreview");
@@ -43,6 +46,12 @@ const MODEL_DISPLAY_NAMES = {
 
 const copy = {
   zh: {
+    sampleCaption: "GPT-6.2 Sol 公开样本",
+    sampleCount: "48 个数字选择",
+    loadSample: "载入样本",
+    validationSummary: "验证条件与参考资料",
+    invalidPairsHint: "请确认使用的是本页 48 对问题，再粘贴完整的原始 JSON 数组进行分析。",
+    unsupportedPairsHint: "请保留本次回答、使用入口和推理档位，连同上方的有效对数和支持分数一起复核。",
     htmlLang: "zh-CN",
     documentTitle: "TraceOne — 一次响应，识别模型行为指纹",
     languageButton: "EN",
@@ -142,6 +151,12 @@ const copy = {
     errorCopy: "本地模型资产没有成功载入。请刷新页面后重试。",
   },
   en: {
+    sampleCaption: "GPT-6.2 Sol public sample",
+    sampleCount: "48 number choices",
+    loadSample: "Load sample",
+    validationSummary: "Validation and sources",
+    invalidPairsHint: "Check that the question came from the 48-pair profile, then paste the complete original JSON array.",
+    unsupportedPairsHint: "Keep the answer, client, reasoning level, usable pair count and support score for review.",
     htmlLang: "en",
     documentTitle: "TraceOne — One-response behavioral model trace",
     languageButton: "中文",
@@ -244,6 +259,7 @@ const copy = {
 
 let language = "zh";
 let lastResult = null;
+let activeAnalysis = null;
 let mode = "identity";
 
 function setText(id, value) {
@@ -273,9 +289,9 @@ function setMode(nextMode) {
   degradationModeButton.setAttribute("aria-pressed", String(degradation));
   expectedModelField.hidden = !degradation;
   setText("copyTitle", degradation ? t.degradationCopyTitle : t.copyTitle);
-  analyzeButton.textContent = degradation ? t.analyzeDegradation : t.analyze;
   updateInputStatus();
-  if (lastResult && (!degradation || expectedModelSelect.value)) renderResult(lastResult);
+  if (activeAnalysis) renderLoading();
+  else if (lastResult && (!degradation || expectedModelSelect.value)) renderResult(lastResult);
   else renderEmptyState();
 }
 
@@ -297,6 +313,10 @@ function setLanguage(nextLanguage) {
   expectedModelSelect.options[0].textContent = t.expectedModelPlaceholder;
   document.querySelector("#page-title").innerHTML = t.pageTitle;
   setText("introCopy", t.introCopy);
+  setText("sampleCaption", t.sampleCaption);
+  setText("sampleCount", t.sampleCount);
+  setText("loadSample", t.loadSample);
+  setText("validationSummary", t.validationSummary);
   setText("routeNotice", t.routeNotice);
   setText("profileLabel", t.profile);
   profileSelect.options[0].textContent = t.pairsProfile;
@@ -324,6 +344,7 @@ function setLanguage(nextLanguage) {
 function updateProfileCopy() {
   const t = copy[language];
   const pairs = profileSelect.value === "pairs48";
+  sampleFigure.hidden = !pairs;
   const prompt = activePrompt();
   promptText.textContent = prompt;
   promptPreview.textContent = prompt.split("\n\n", 1)[0];
@@ -338,11 +359,20 @@ function updateProfileCopy() {
   if (expectedModelSelect.selectedOptions[0]?.disabled) expectedModelSelect.value = "";
 }
 
+function updateAnalyzeButton() {
+  const t = copy[language];
+  const degradation = mode === "degradation";
+  analyzeButton.disabled = Boolean(activeAnalysis) || !responseInput.value.trim()
+    || (degradation && !expectedModelSelect.value);
+  analyzeButton.textContent = activeAnalysis ? t.analyzing : degradation ? t.analyzeDegradation : t.analyze;
+}
+
 function updateInputStatus() {
   const length = responseInput.value.trim().length;
   const t = copy[language];
   const missingModel = mode === "degradation" && !expectedModelSelect.value;
-  analyzeButton.disabled = length === 0 || missingModel;
+  sampleButton.disabled = length > 0;
+  updateAnalyzeButton();
   inputStatus.textContent = missingModel ? t.chooseModel : length ? t.input(length) : t.waiting;
 }
 
@@ -462,6 +492,8 @@ function renderPairsResult(result) {
     ? `${formatNumber(payload.support, 3)} / ${formatNumber(payload.threshold, 3)}` : "—";
   const detail = result.status === "identified" ? (payload.valid ? "" : t.pairsPartial)
     : payload.path === "invalid" ? t.pairsInvalid : t.pairsUnsupported;
+  const hint = result.status === "unknown"
+    ? (payload.path === "invalid" ? t.invalidPairsHint : t.unsupportedPairsHint) : "";
   resultPanel.dataset.state = "result";
   resultPanel.innerHTML = `<div class="result-content">
     <div class="verdict-topline"><span class="status-pill${view.pillClass}">${view.pillText}</span>
@@ -473,7 +505,7 @@ function renderPairsResult(result) {
       <div class="metric"><span>${t.pairsFormat}</span><strong>${payload.used} / 48</strong></div>
       <div class="metric"><span>${t.pairsSupport}</span><strong>${score}</strong></div>
     </div>
-    ${detail ? `<div class="error-detail">${detail}</div>` : ""}
+    ${detail ? `<div class="error-detail">${detail}${hint ? `<p>${hint}</p>` : ""}</div>` : ""}
     <p class="result-warning">${view.warning}</p>
     <div class="result-actions"><button class="reset-button" id="resetButton" type="button">${t.reset}</button></div>
   </div>`;
@@ -532,17 +564,23 @@ function renderError() {
   </div>`;
 }
 
-async function runAnalysis(responseText) {
+function renderLoading() {
   const t = copy[language];
-  analyzeButton.disabled = true;
-  analyzeButton.textContent = t.analyzing;
   resultPanel.dataset.state = "result";
   resultPanel.innerHTML = `<div class="result-loading"><div><div class="loading-ring"></div><h2>${t.loadingTitle}</h2><p>${t.loadingCopy}</p></div></div>`;
+}
+
+async function runAnalysis(responseText) {
+  const request = Symbol();
+  activeAnalysis = request;
+  lastResult = null;
+  updateAnalyzeButton();
+  renderLoading();
   try {
     const profile = profileSelect.value;
     let result;
     if (profile === "pairs48") {
-      const pairs = identifyPairs48(responseText, await loadPairs48());
+      const pairs = await identifyPairs48Online(responseText);
       result = {pairs, status: pairs.label ? "identified" : "unknown", label: pairs.label};
     } else {
       const artifacts = await loadArtifacts();
@@ -550,7 +588,7 @@ async function runAnalysis(responseText) {
         ? { ...identifyWithArtifacts(responseText, artifacts), historical: true }
         : identifyCurrentProfile(responseText, { ...artifacts, current: await loadCurrentProfile() });
     }
-    if (profile !== profileSelect.value) return result;
+    if (activeAnalysis !== request) return result;
     lastResult = result;
     if (mode === "identity" || expectedModelSelect.value) renderResult(result);
     else renderEmptyState();
@@ -562,24 +600,36 @@ async function runAnalysis(responseText) {
     return result;
   } catch (error) {
     console.error(error);
-    renderError();
+    if (activeAnalysis === request) renderError();
     throw error;
   } finally {
-    analyzeButton.disabled = responseInput.value.trim().length === 0
-      || (mode === "degradation" && !expectedModelSelect.value);
-    analyzeButton.textContent = mode === "degradation"
-      ? copy[language].analyzeDegradation
-      : copy[language].analyze;
+    if (activeAnalysis === request) {
+      activeAnalysis = null;
+      updateAnalyzeButton();
+    }
   }
 }
 
-function resetExperience() {
+function invalidateResult() {
+  activeAnalysis = null;
   lastResult = null;
-  responseInput.value = "";
-  renderEmptyState();
+  if (resultPanel.hasAttribute("data-state")) renderEmptyState();
   updateInputStatus();
+}
+
+function resetExperience() {
+  responseInput.value = "";
+  invalidateResult();
   responseInput.focus();
 }
+
+sampleButton.addEventListener("click", () => {
+  if (responseInput.value.trim() || profileSelect.value !== "pairs48") return;
+  responseInput.value = sampleResponse;
+  invalidateResult();
+  responseInput.focus();
+  responseInput.scrollIntoView({ block: "center", behavior: "instant" });
+});
 
 copyButton.addEventListener("click", async () => {
   const t = copy[language];
@@ -599,7 +649,7 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
-responseInput.addEventListener("input", updateInputStatus);
+responseInput.addEventListener("input", invalidateResult);
 responseInput.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && !analyzeButton.disabled) {
     event.preventDefault();
@@ -615,7 +665,7 @@ expectedModelSelect.addEventListener("change", () => {
   else if (!expectedModelSelect.value) renderEmptyState();
 });
 profileSelect.addEventListener("change", () => {
-  lastResult = null;
+  invalidateResult();
   updateProfileCopy();
   setMode(mode);
 });
@@ -664,6 +714,13 @@ function registerWebMCP() {
       };
     },
   });
+}
+
+const samplePlot = document.querySelector("#samplePlot");
+for (const [number] of JSON.parse(sampleResponse)) {
+  const bar = document.createElement("i");
+  bar.style.height = `${number / 355 * 100}%`;
+  samplePlot.append(bar);
 }
 
 setLanguage("zh");
