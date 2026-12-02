@@ -8,14 +8,14 @@
   </a>
 </p>
 
-TraceOne supports **OpenAI Codex** and **Google Antigravity (Gemini)**. Select the platform that generated the answer at the upper left, copy the 48-pair question, and paste the complete response. Your browser uses the selected platform’s reference bank to identify the model or check whether its fingerprint matches the model you selected.
+TraceOne identifies GPT models on **OpenAI Codex** and Gemini models on **Google Antigravity** by their behavioral fingerprints. One question asks for 48 number–brand pairs. Your browser compares the response with the platform’s reference samples to identify the model or check whether it matches the model you selected.
 
 | Platform | Current reference bank | Release-batch replay |
 | --- | --- | ---: |
 | Codex | 10 GPT routes at Low reasoning | 146/150 (97.3%) |
 | Antigravity | 6 Gemini routes, with Low thinking on adjustable Gemini 4 models | 115/120 (95.8%) |
 
-Each row uses its own platform’s sample set. Of 120 Gemini responses, three received an incorrect label and two returned unknown. All 30 external Claude responses returned unknown, including one rejected during parsing. When Carbon (Low) was excluded from the reference bank, 17/20 of its responses were still accepted as an enrolled route. We thank TraceAGY for publishing the scorer, references and individual responses that make these limits reproducible. [Gemini results by route and replay](docs/antigravity.en.md) · [Codex method and replay](docs/pairs48.md)
+Each row uses its own platform’s sample set. Of 120 Gemini responses, three received an incorrect label and two returned unknown. All 30 external Claude responses returned unknown, including one rejected during parsing. When Carbon was excluded from the reference bank, 17/20 of its responses were still accepted as an enrolled route. We thank TraceAGY for publishing the scorer, references and individual responses that make these limits reproducible. [Gemini results by route and replay](docs/antigravity.en.md) · [Codex method and replay](docs/pairs48.md)
 
 ## Independent 48-pair blind test
 

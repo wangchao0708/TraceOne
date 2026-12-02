@@ -12,17 +12,17 @@ TraceOne replayed the 120 confirmation responses supplied by TraceAGY, 20 per re
 | --- | ---: | --- |
 | Gemini 3.5 Flash-Lite | 19/20 | 1 unknown |
 | Gemini 3.8 Flash | 20/20 | — |
-| Gemini 4 Hydrogen · Low | 19/20 | 1 assigned to Neon · Low |
-| Gemini 4 Carbon · Low | 19/20 | 1 unknown |
-| Gemini 4 Neon · Low | 20/20 | — |
-| Gemini 4 Argon · Orchestrator | 18/20 | 2 assigned to Carbon · Low |
+| Gemini 4 Hydrogen | 19/20 | 1 assigned to Neon |
+| Gemini 4 Carbon | 19/20 | 1 unknown |
+| Gemini 4 Neon | 20/20 | — |
+| Gemini 4 Argon | 18/20 | 2 assigned to Carbon |
 
 None of the 120 final confirmation responses shared an entire normalized sequence of numbers and brands with the 358 training references. All 120 earlier RC1 confirmation responses were incorporated into development of the final reference bank. The public replay omits session IDs and collection times. It supports reproducing individual verdicts. Independent verification of request timing and served weights would require additional records. [Final confirmation replay](../data/public/confirmation-pairs48-gemini-v1.jsonl) · [Release manifest](../config/release-antigravity-gemini-v1.json)
 
 ## Open-set rejection
 
 - All 30 Claude responses returned unknown, 15 each from Sonnet 5.5 and Opus 5.5. The scorer rejected all 29 usable responses. One response returned unknown during parsing. This set was also checked during evaluation of the earlier candidate.
-- A separate five-route scorer excluded Carbon · Low from fitting, references and threshold calibration. It still accepted 17/20 Carbon responses as enrolled routes. Among the five enrolled routes it identified 99/100 correctly. Closely related, unenrolled Gemini routes remain a difficult case.
+- A separate five-route scorer excluded Carbon from fitting, references and threshold calibration. It still accepted 17/20 Carbon responses as enrolled routes. Among the five enrolled routes it identified 99/100 correctly. Closely related, unenrolled Gemini routes remain a difficult case.
 - Select the platform where the answer was generated. In a cross-platform replay with the same prompt, the Codex scorer accepted 6 of the 120 Gemini responses. The chosen platform determines which reference bank the site uses. [Public Claude replay](../data/public/ood-antigravity-pairs48-gemini-v1.jsonl)
 
 ## Offline replay

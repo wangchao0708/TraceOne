@@ -12,17 +12,17 @@
 | --- | ---: | --- |
 | Gemini 3.5 Flash-Lite | 19/20 | 1 条未知 |
 | Gemini 3.8 Flash | 20/20 | — |
-| Gemini 4 Hydrogen · Low | 19/20 | 1 条判为 Neon · Low |
-| Gemini 4 Carbon · Low | 19/20 | 1 条未知 |
-| Gemini 4 Neon · Low | 20/20 | — |
-| Gemini 4 Argon · Orchestrator | 18/20 | 2 条判为 Carbon · Low |
+| Gemini 4 Hydrogen | 19/20 | 1 条判为 Neon |
+| Gemini 4 Carbon | 19/20 | 1 条未知 |
+| Gemini 4 Neon | 20/20 | — |
+| Gemini 4 Argon | 18/20 | 2 条判为 Carbon |
 
 120 份最终确认回答与 358 条训练参考的完整规范化数字和品牌序列重合数为零。较早的 RC1 确认集有 120 份回答，全部用于最终参考库开发。公开回放省略了会话 ID 和采集时间，支持逐条复算模型判定；仅靠公开数据无法独立核验每次请求的采样时间和服务端权重。[最终确认回放](../data/public/confirmation-pairs48-gemini-v1.jsonl) · [发布清单](../config/release-antigravity-gemini-v1.json)
 
 ## 拒识的适用范围
 
 - 跨家族回放包含 Claude Sonnet 5.5 和 Opus 5.5 各 15 份回答，30 份全部返回未知。其中 29 份可进入评分，另 1 份因格式无效返回未知。这组样本也用于早期候选的检查。
-- 独立的五路评分器在拟合、参考与阈值校准中移除 Carbon · Low 后，仍将该路由的 17/20 份回答误接纳为已登记路由。其余五路正确归因 99/100。未登记的同代 Gemini 是当前拒识的薄弱处。
+- 独立的五路评分器在拟合、参考与阈值校准中移除 Carbon 后，仍将该路由的 17/20 份回答误接纳为已登记路由。其余五路正确归因 99/100。未登记的同代 Gemini 是当前拒识的薄弱处。
 - 根据实际获取回答的客户端选择平台。同题交叉回放中，Codex 评分器接纳了 120 份 Gemini 回答中的 6 份。网页先依据用户选择确定参考库，再在库内归因。[Claude 公开回放](../data/public/ood-antigravity-pairs48-gemini-v1.jsonl)
 
 ## 离线复现

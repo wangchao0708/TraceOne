@@ -8,14 +8,14 @@
   </a>
 </p>
 
-TraceOne 支持 **OpenAI Codex** 和 **Google Antigravity（Gemini）** 两个平台。左上角选择生成回答的平台，复制「一问 48 对」，再粘贴完整回答。网页使用所选平台的参考库在浏览器内识别模型，也可核对回答的指纹是否与所选模型一致。
+TraceOne 是面向 **OpenAI Codex** 和 **Google Antigravity** 的模型溯源工具。一次提问收集 48 对数字与品牌选择，浏览器据此识别 GPT 或 Gemini 的行为指纹，也可核对指纹是否与所选模型一致。
 
 | 平台 | 当前参考库 | 发布批记录回放 |
 | --- | --- | ---: |
 | Codex | 10 条 GPT 路由，Low reasoning | 146/150（97.3%） |
 | Antigravity | 6 条 Gemini 路由，可调的 Gemini 4 型号使用 Low | 115/120（95.8%） |
 
-两行来自各平台自己的样本集。Gemini 的 120 份回答中有 3 条错判、2 条未知。外部 Claude 回放 30/30 返回未知，其中 1 条因格式无效拒绝。严格移除同族 Carbon · Low 时，仍有 17/20 份 Carbon 回答被误接纳。感谢 TraceAGY 公开评分器、参考库和逐条回放，使这些边界可以复核。[Gemini 逐模型结果与复现](docs/antigravity.md) · [Codex 方法与复现](docs/pairs48.md)
+两行来自各平台自己的样本集。Gemini 的 120 份回答中有 3 条错判、2 条未知。外部 Claude 回放 30/30 返回未知，其中 1 条因格式无效拒绝。严格移除同族 Carbon 时，仍有 17/20 份 Carbon 回答被误接纳。感谢 TraceAGY 公开评分器、参考库和逐条回放，使这些边界可以复核。[Gemini 逐模型结果与复现](docs/antigravity.md) · [Codex 方法与复现](docs/pairs48.md)
 
 <a id="一问-48-对的最新独立盲测"></a>
 

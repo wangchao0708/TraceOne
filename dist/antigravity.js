@@ -1,10 +1,10 @@
 import { identifyPairs48, loadPairs48 } from "./antigravity-pairs48.js";
 
 export const ANTIGRAVITY_MODEL_NAMES = {
-  "gemini-4-neon-low": "Gemini 4 Neon (Low)",
-  "gemini-4-carbon-low": "Gemini 4 Carbon (Low)",
-  "gemini-4-hydrogen-low": "Gemini 4 Hydrogen (Low)",
-  "gemini-pro-orchestrator-argon": "Gemini 4 Argon (Orchestrator)",
+  "gemini-4-neon-low": "Gemini 4 Neon",
+  "gemini-4-carbon-low": "Gemini 4 Carbon",
+  "gemini-4-hydrogen-low": "Gemini 4 Hydrogen",
+  "gemini-pro-orchestrator-argon": "Gemini 4 Argon",
   "gemini-3.8-flash-tiered": "Gemini 3.8 Flash",
   "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite"
 };
