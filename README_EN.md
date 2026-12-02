@@ -127,7 +127,7 @@ installation or separate JSON Schema: copy the question, ask the model, and past
 complete answer. The default 48-pair profile and both historical profiles run locally in the browser.
 Selecting a profile changes the copied question and the classifier together.
 
-Choose “Load sample” to try either mode with a public GPT-6.2 Sol response.
+The sample card includes one public blind-test response for each of the ten models. Browse with the arrows and choose “Load sample” to try the response on display.
 
 The page switches between “Identify model” and “Degradation signal.” In the latter,
 users choose the model they are actually using; the page automatically compares that

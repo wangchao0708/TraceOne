@@ -8,7 +8,7 @@
 
 The original A (Spectrum) design uses a dark background and mint-green controls. The default 48-pair Codex profile identifies behavioral fingerprints across ten Codex routes. Copy the question, send it once to the model, and paste its 48 number and brand pairs into the page. You can expand the preview to read the question or copy the full text while it is collapsed. [48-pair method and blind test](pairs48.md)
 
-To try identification with an empty answer box, select “Load sample,” then “Analyze response.” The expected result for this public sample is GPT-6.2 Sol. To check the same answer in “Degradation signal,” select GPT-6.2 Sol and click “Check consistency.” [Public replay dataset](../data/public/confirmation-pairs48-v1.jsonl)
+The carousel starts with GPT-6.2 Sol and includes one public blind-test response per model. Use the arrows or swipe across the card to browse. The model name appears in the center. Choose “Load sample,” then “Analyze response” to see the prediction. To try “Degradation signal,” select the model shown on the card and choose “Check consistency.” [Public replay dataset](../data/public/confirmation-pairs48-v1.jsonl)
 
 ## Historical 315-number profiles
 

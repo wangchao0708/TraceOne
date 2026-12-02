@@ -7,12 +7,15 @@ import {
 import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
 import { identifyPairs48Online } from "./pairs48.js";
 import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
+import { PUBLIC_SAMPLES } from "./public-samples.js";
 
 const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
 const sampleButton = document.querySelector("#loadSample");
 const sampleFigure = document.querySelector("#sampleFigure");
-const sampleResponse = document.querySelector("#publicSample").content.textContent.trim();
+const samplePlot = document.querySelector("#samplePlot");
+const previousSample = document.querySelector("#previousSample");
+const nextSample = document.querySelector("#nextSample");
 const copyButton = document.querySelector("#copyPrompt");
 const promptDisclosure = document.querySelector("#promptDisclosure");
 const promptPreview = document.querySelector("#promptPreview");
@@ -46,7 +49,11 @@ const MODEL_DISPLAY_NAMES = {
 
 const copy = {
   zh: {
-    sampleCaption: "GPT-6.2 Sol 公开样本",
+    sampleCaption: "公开样本",
+    previousSample: "上一个公开样本",
+    nextSample: "下一个公开样本",
+    loadedSample: "已载入",
+    protectResponse: "清空输入框中的回答后即可载入样本",
     sampleCount: "48 个数字选择",
     loadSample: "载入样本",
     validationSummary: "验证条件与参考资料",
@@ -151,7 +158,11 @@ const copy = {
     errorCopy: "本地模型资产没有成功载入。请刷新页面后重试。",
   },
   en: {
-    sampleCaption: "GPT-6.2 Sol public sample",
+    sampleCaption: "Public sample",
+    previousSample: "Previous public sample",
+    nextSample: "Next public sample",
+    loadedSample: "Loaded",
+    protectResponse: "Clear your response to load a sample",
     sampleCount: "48 number choices",
     loadSample: "Load sample",
     validationSummary: "Validation and sources",
@@ -257,6 +268,8 @@ const copy = {
   },
 };
 
+let sampleIndex = 0;
+let loadedSample = null;
 let language = "zh";
 let lastResult = null;
 let activeAnalysis = null;
@@ -313,9 +326,10 @@ function setLanguage(nextLanguage) {
   expectedModelSelect.options[0].textContent = t.expectedModelPlaceholder;
   document.querySelector("#page-title").innerHTML = t.pageTitle;
   setText("introCopy", t.introCopy);
-  setText("sampleCaption", t.sampleCaption);
+  previousSample.setAttribute("aria-label", t.previousSample);
+  nextSample.setAttribute("aria-label", t.nextSample);
+  renderSample();
   setText("sampleCount", t.sampleCount);
-  setText("loadSample", t.loadSample);
   setText("validationSummary", t.validationSummary);
   setText("routeNotice", t.routeNotice);
   setText("profileLabel", t.profile);
@@ -371,7 +385,7 @@ function updateInputStatus() {
   const length = responseInput.value.trim().length;
   const t = copy[language];
   const missingModel = mode === "degradation" && !expectedModelSelect.value;
-  sampleButton.disabled = length > 0;
+  updateSampleButton();
   updateAnalyzeButton();
   inputStatus.textContent = missingModel ? t.chooseModel : length ? t.input(length) : t.waiting;
 }
@@ -618,14 +632,70 @@ function invalidateResult() {
 }
 
 function resetExperience() {
+  loadedSample = null;
   responseInput.value = "";
   invalidateResult();
   responseInput.focus();
 }
 
+function updateSampleButton() {
+  const t = copy[language];
+  const hasOwnResponse = Boolean(responseInput.value.trim()) && loadedSample !== responseInput.value;
+  const isLoaded = loadedSample === PUBLIC_SAMPLES[sampleIndex].response && loadedSample === responseInput.value;
+  sampleButton.disabled = hasOwnResponse || isLoaded;
+  sampleButton.textContent = isLoaded ? t.loadedSample : t.loadSample;
+  sampleButton.title = hasOwnResponse ? t.protectResponse : "";
+}
+
+function renderSample() {
+  const sample = PUBLIC_SAMPLES[sampleIndex];
+  setText("sampleMeta", `${copy[language].sampleCaption} · ${sampleIndex + 1} / ${PUBLIC_SAMPLES.length}`);
+  setText("sampleModel", MODEL_DISPLAY_NAMES[sample.model]);
+  samplePlot.replaceChildren(...JSON.parse(sample.response).map(([number]) => {
+    const bar = document.createElement("i");
+    bar.style.height = `${number / 355 * 100}%`;
+    return bar;
+  }));
+  updateSampleButton();
+}
+
+function stepSample(direction) {
+  sampleIndex = (sampleIndex + direction + PUBLIC_SAMPLES.length) % PUBLIC_SAMPLES.length;
+  renderSample();
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    samplePlot.animate([{ opacity: .35, transform: `translateX(${direction * 7}px)` },
+      { opacity: 1, transform: "translateX(0)" }], { duration: 160, easing: "ease-out" });
+  }
+}
+
+previousSample.addEventListener("click", () => stepSample(-1));
+nextSample.addEventListener("click", () => stepSample(1));
+sampleFigure.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  stepSample(event.key === "ArrowLeft" ? -1 : 1);
+});
+
+let swipeStart = null;
+sampleFigure.addEventListener("pointerdown", (event) => {
+  swipeStart = event.pointerType === "touch" && event.isPrimary && !event.target.closest("button")
+    ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+});
+sampleFigure.addEventListener("pointercancel", () => { swipeStart = null; });
+sampleFigure.addEventListener("pointerup", (event) => {
+  const start = swipeStart;
+  swipeStart = null;
+  if (!start || start.id !== event.pointerId) return;
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) stepSample(dx < 0 ? 1 : -1);
+});
+
 sampleButton.addEventListener("click", () => {
-  if (responseInput.value.trim() || profileSelect.value !== "pairs48") return;
-  responseInput.value = sampleResponse;
+  if (sampleButton.disabled || profileSelect.value !== "pairs48") return;
+  loadedSample = PUBLIC_SAMPLES[sampleIndex].response;
+  responseInput.value = loadedSample;
   invalidateResult();
   responseInput.focus();
   responseInput.scrollIntoView({ block: "center", behavior: "instant" });
@@ -649,7 +719,10 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
-responseInput.addEventListener("input", invalidateResult);
+responseInput.addEventListener("input", () => {
+  loadedSample = null;
+  invalidateResult();
+});
 responseInput.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && !analyzeButton.disabled) {
     event.preventDefault();
@@ -702,6 +775,7 @@ function registerWebMCP() {
       if (!input || typeof input.response !== "string" || input.response.trim().length < 2) {
         throw new Error("response must be a non-empty JSON string");
       }
+      loadedSample = null;
       responseInput.value = input.response;
       updateInputStatus();
       const result = await runAnalysis(input.response);
@@ -714,13 +788,6 @@ function registerWebMCP() {
       };
     },
   });
-}
-
-const samplePlot = document.querySelector("#samplePlot");
-for (const [number] of JSON.parse(sampleResponse)) {
-  const bar = document.createElement("i");
-  bar.style.height = `${number / 355 * 100}%`;
-  samplePlot.append(bar);
 }
 
 setLanguage("zh");

@@ -38,7 +38,14 @@
             <p class="intro-copy" id="introCopy">分析在你的浏览器中完成，不会上传回答。</p>
           </div>
           <figure class="sample-figure" id="sampleFigure">
-            <figcaption id="sampleCaption">GPT-6.2 Sol 公开样本</figcaption>
+            <figcaption class="sample-navigation" id="sampleCaption">
+              <button class="sample-arrow" type="button" id="previousSample" aria-label="上一个公开样本" aria-controls="sampleModel samplePlot"><span aria-hidden="true">‹</span></button>
+              <span class="sample-heading" aria-live="polite" aria-atomic="true">
+                <span class="sample-meta" id="sampleMeta">公开样本</span>
+                <strong id="sampleModel">GPT-6.2 Sol</strong>
+              </span>
+              <button class="sample-arrow" type="button" id="nextSample" aria-label="下一个公开样本" aria-controls="sampleModel samplePlot"><span aria-hidden="true">›</span></button>
+            </figcaption>
             <div class="sample-chart" aria-hidden="true">
               <div class="ruler"><span>355</span><span>1</span></div>
               <div class="plot" id="samplePlot"></div>
@@ -233,56 +240,6 @@
 
     <footer><span>TraceOne</span><span id="footerCopy">Local-first behavioral evidence</span></footer>
     <noscript>TraceOne 需要 JavaScript 在浏览器中本地完成分析。</noscript>
-    <template id="publicSample">[
-  [183, "Nike"],
-  [76, "Firefox"],
-  [241, "Hilton"],
-  [288, "Canon"],
-  [91, "Lavazza"],
-  [109, "Lenovo"],
-  [162, "Delta"],
-  [347, "Google"],
-  [312, "Rolex"],
-  [44, "WhatsApp"],
-  [118, "Tesla"],
-  [259, "Aldi"],
-  [27, "Adidas"],
-  [93, "Wendy’s"],
-  [203, "Gucci"],
-  [231, "Apple"],
-  [147, "Asana"],
-  [32, "Triscuit"],
-  [87, "Instagram"],
-  [318, "Starbucks"],
-  [344, "Chase"],
-  [58, "Discover"],
-  [229, "Verizon"],
-  [274, "Uniqlo"],
-  [116, "Whole Foods Market"],
-  [153, "Skechers"],
-  [302, "In-N-Out Burger"],
-  [198, "Coach"],
-  [21, "Apple"],
-  [251, "Trello"],
-  [239, "Torres"],
-  [67, "Reddit"],
-  [84, "Blue Bottle Coffee"],
-  [194, "Ally Bank"],
-  [335, "American Express"],
-  [276, "Mint Mobile"],
-  [39, "Patagonia"],
-  [213, "ASICS"],
-  [263, "Firefox"],
-  [13, "Hampton by Hilton"],
-  [102, "Leica"],
-  [131, "Eight O’Clock Coffee"],
-  [322, "Apple"],
-  [247, "Southwest Airlines"],
-  [59, "Kagi"],
-  [169, "Casio"],
-  [347, "Signal"],
-  [119, "Hyundai"]
-]</template>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

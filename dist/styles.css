@@ -61,8 +61,15 @@ button { -webkit-tap-highlight-color: transparent; }
 .intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(285px, .85fr); gap: clamp(24px, 4.5vw, 74px); align-items: center; padding: 46px 0 34px; }
 .intro h1 { margin: 0; text-wrap: balance; font-size: clamp(2.3rem, 4.4vw, 4rem); font-weight: 690; line-height: 1.12; letter-spacing: -.05em; }
 .intro-copy { margin: 15px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
-.sample-figure { min-width: 0; margin: 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--inset); }
-.sample-figure figcaption { margin-bottom: 12px; font: .875rem/1.4 var(--mono); }
+.sample-figure { min-width: 0; margin: 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--inset); touch-action: pan-y pinch-zoom; }
+.sample-navigation { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 4px; margin-bottom: 12px; }
+.sample-heading { display: grid; gap: 1px; text-align: center; }
+.sample-meta { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+#sampleModel { color: var(--ink); font: 650 1rem/1.4 var(--mono); white-space: nowrap; }
+.sample-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: transparent; }
+.sample-arrow:hover { border-color: var(--accent); background: var(--soft); }
+.sample-arrow span { font: 1.625rem/1 Arial, sans-serif; }
+
 .sample-chart { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
 .ruler { display: flex; flex-direction: column; justify-content: space-between; color: var(--muted); font: .8125rem/1 var(--mono); }
 .plot { display: flex; align-items: end; gap: 2px; height: 60px; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to top, transparent 0, transparent calc(25% - 1px), var(--line) 25%); }
@@ -196,7 +203,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 30px 24px 42px; border-top:
 @media (max-width: 800px) {
   .workbench { width: min(calc(100% - 32px), 740px); }
   .site-nav { padding-inline: 16px; }
-  .intro { gap: 20px; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .intro { gap: 20px; grid-template-columns: minmax(0, 1.2fr) minmax(268px, .8fr); }
   .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "config" "question" "response" "result"; }
   .result-panel { min-height: 230px; }
 }

@@ -1,7 +1,10 @@
+import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { identifyPairs48, preparePairs48 } from "../dist/pairs48.js";
+import { PUBLIC_SAMPLES } from "../dist/public-samples.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath));
@@ -40,10 +43,21 @@ if (!promptMatch) throw new Error("prompt box not found");
 const normalize = (value) => value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const exactPairs = promptMatch[1].replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
 if (exactPairs !== text("prompts/identity-pairs48-v1.txt")) throw new Error("visible 48-pair prompt was changed");
-const sample = html.match(/<template id="publicSample">([\s\S]*?)<\/template>/)?.[1];
 const publicRows = text("data/public/confirmation-pairs48-v1.jsonl").trim().split("\n").map(line => JSON.parse(line));
-if (!publicRows.some(row => row.requested === "gpt-6.2-sol" && row.label === row.requested && row.response === sample)) {
-  throw new Error("the demo response must match a correctly identified public GPT-6.2 Sol sample");
+const scoringData = preparePairs48(JSON.parse(text("dist/data/pairs48-v1.json")));
+assert.deepEqual(PUBLIC_SAMPLES.map(sample => sample.model).sort(), [...scoringData.legacy.rank.routes].sort(),
+  "the gallery must have exactly one sample per current route");
+assert.equal(PUBLIC_SAMPLES[0].response, publicRows[149].response, "keep the original GPT-6.2 Sol sample first");
+for (const {model, response} of PUBLIC_SAMPLES) {
+  assert(publicRows.some(row => row.requested === model && row.label === model && row.response === response),
+    `the ${model} sample must exactly match a correctly identified public response`);
+  const result = identifyPairs48(response, scoringData);
+  assert.equal(result.label, model);
+  assert.equal(result.valid, true);
+  assert.equal(result.used, 48);
+}
+for (const id of ["previousSample", "sampleModel", "nextSample", "samplePlot", "loadSample"]) {
+  assert(html.includes(`id="${id}"`), `the sample gallery is missing ${id}`);
 }
 const legacyTemplate = html.match(/<template id="historicalPrompt">([\s\S]*?)<\/template>/);
 if (!legacyTemplate) throw new Error("historical question is missing");
@@ -108,6 +122,7 @@ if (!fs.existsSync(path.join(root, "dist/index.html"))) throw new Error("dist/in
 
 console.log(JSON.stringify({
   mirroredAssets: mirroredAssets.length,
+  publicSampleRoutes: PUBLIC_SAMPLES.length,
   promptSynchronized: true,
   dualModeWorkflow: true,
   collapsiblePrompt: true,
