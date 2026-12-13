@@ -12,12 +12,38 @@ TraceOne identifies GPT models on **OpenAI Codex** and Gemini models on **Google
 
 | Platform | Current reference bank | Release-batch replay |
 | --- | --- | ---: |
-| Codex | 10 GPT routes at Low reasoning | 146/150 (97.3%) |
+| Codex | 11 GPT routes at Low reasoning | 161/165 (97.6%) |
 | Antigravity | 6 Gemini routes, with Low thinking on adjustable Gemini 4 models | 115/120 (95.8%) |
 
 Each row uses its own platform’s sample set. Of 120 Gemini responses, three received an incorrect label and two returned unknown. All 30 external Claude responses returned unknown, including one rejected during parsing. When Carbon was excluded from the reference bank, 17/20 of its responses were still accepted as an enrolled route. We thank TraceAGY for publishing the scorer, references and individual responses that make these limits reproducible. [Gemini results by route and replay](docs/antigravity.en.md) · [Codex method and replay](docs/pairs48.md)
 
-## Independent 48-pair blind test
+## GPT-6.3 Astra · 48-pair blind test, 2026-12-13
+
+**GPT-6.3 Astra scored 15/15** and met the pre-set 14/15 minimum. We froze the prompt, model and decision rules before collecting 15 fresh sessions per requested route. Across the eleven routes there were **161/165 correct (97.6%)**, 4 wrong labels, 0 unknowns and 0 failed calls. Every attempt counts.
+
+| Requested route | Previous ten | Current eleven | Unknown | Failed |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-5.6 Luna | 15/15 | 15/15 | 0 | 0 |
+| GPT-5.6 Terra | 15/15 | 15/15 | 0 | 0 |
+| GPT-5.6 Sol | 15/15 | 15/15 | 0 | 0 |
+| GPT-6 Astra | 12/15 | 12/15 | 0 | 0 |
+| GPT-6 Sol | 15/15 | 15/15 | 0 | 0 |
+| GPT-6 Luna | 15/15 | 15/15 | 0 | 0 |
+| GPT-6.1 Sol | 14/15 | 14/15 | 0 | 0 |
+| GPT-6.1 Terra | 15/15 | 15/15 | 0 | 0 |
+| GPT-6.2 Sol | 15/15 | 15/15 | 0 | 0 |
+| GPT-6.2 Astra | 15/15 | 15/15 | 0 | 0 |
+| GPT-6.3 Astra | Unlisted | 15/15 | 0 | 0 |
+
+**Same responses.** Both scorers gave identical predictions on the original ten routes (146/150). Three GPT-6 Astra answers were attributed to GPT-6.1 Sol and one went the other way. The previous classifier had no GPT-6.3 Astra label and returned five other labels and ten unknowns on its 15 answers. All 15 gains came from the added route. Each route has only 15 observations.
+
+**Strict holdout.** With GPT-6 Astra omitted from the separate historical nine-route classifier, it accepted 6/15 of those Astra requests and correctly identified 14/15 GPT-6.1 Sol requests. This check only evaluates the omission of GPT-6 Astra.
+
+**Cost.** Both scorers used the same answer, adding zero model calls or tokens. Medians over 165 successful calls on Codex CLI 0.177.3, Low, without an output schema were 15,031 input tokens including context (5,244 uncached), 304 output, 15,355 total and 21.1 seconds. Fingerprints measure behavior under these conditions and cannot establish model identity or a loss of capability.
+
+[Method](docs/pairs48.md) · [Anonymized replay](data/public/confirmation-astra63-v1.jsonl) · [Release manifest](config/release-astra63-v1.json)
+
+## Earlier ten-route 48-pair blind test
 
 After freezing the prompt, references, and scoring rules, we collected 15 new sessions for each of ten Codex routes.
 The new classifier scored **146/150 (97.3%)**, compared with **142/150 (94.7%)** for the preceding 48-pair
@@ -56,7 +82,7 @@ Input includes Codex context and cached tokens. The result measures behavior und
 A fingerprint result alone cannot establish served weights or a loss of capability.
 [Method and replay](docs/pairs48.md) · [Anonymized responses](data/public/confirmation-pairs48-v1.jsonl) · [Frozen manifest](config/release-pairs48-v1.json)
 
-**Follow-up checks.** On 30 new sessions per route, the published and candidate scorers scored 287/300 and 288/300 on the same answers (paired p-value 1.00, zero extra tokens). In a separate two-route test of a six-row coding prompt, both versions scored 26/30 for identification. Strict holdout false accepts for Astra went from 6/15 to 5/15, while correct accepts for Sol went from 14/15 to 12/15. The Codex platform defaults to the 146/150 profile described above.
+**Follow-up checks.** On 30 new sessions per route, the published and candidate scorers scored 287/300 and 288/300 on the same answers (paired p-value 1.00, zero extra tokens). In a separate two-route test of a six-row coding prompt, both versions scored 26/30 for identification. Strict holdout false accepts for Astra went from 6/15 to 5/15, while correct accepts for Sol went from 14/15 to 12/15.
 
 **Acknowledgements.** We thank xqy2006 for [ModelTrace](https://github.com/xqy2006/ModelTrace). Its original,
 generously shared work turned numerical selection bias into a reproducible fingerprinting method with public features,
@@ -132,7 +158,7 @@ installation or separate JSON Schema: copy the question, ask the model, and past
 complete answer. The default 48-pair profile and both historical profiles run locally in the browser.
 Selecting a historical Codex profile changes its question and classifier together.
 
-The carousel follows the platform selection and includes one public confirmation response per model, ten on Codex and six on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
+The carousel follows the platform selection and includes one public confirmation response per model, eleven on Codex and six on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
 
 The page switches between “Identify model” and “Degradation signal.” In the latter,
 users choose the model they are actually using; the page automatically compares that
@@ -245,6 +271,7 @@ Choose the Node.js 22 command for the platform that generated the answer. Both e
 ```sh
 # Codex
 node scripts/identify_pairs48.mjs codex-answer.json
+node scripts/test_astra63.mjs
 node scripts/test_pairs48.mjs
 
 # Antigravity

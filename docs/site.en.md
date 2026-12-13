@@ -6,9 +6,11 @@
 
 ## Current website
 
-The original A (Spectrum) design uses a dark background and mint-green controls. Select the platform that produced the response at the upper left. The default Codex profile covers ten GPT routes. Antigravity uses its own reference bank for six Gemini routes. Copy the question, send it once to the model, and paste its 48 number and brand pairs into the page. You can expand the preview to read the question or copy the full text while it is collapsed. [48-pair method and blind test](pairs48.md)
+The original A (Spectrum) design uses a dark background and mint-green controls. Select the platform that produced the response at the upper left. The default Codex profile covers eleven GPT routes. Antigravity uses its own reference bank for six Gemini routes. Copy the question, send it once to the model, and paste its 48 number and brand pairs into the page. You can expand the preview to read the question or copy the full text while it is collapsed. [48-pair method and blind test](pairs48.md)
 
-The Codex carousel starts with GPT-6.2 Sol. Select Antigravity to browse the six Gemini samples. Each model has one public confirmation response. Use the arrows or swipe across the card to browse. The model name appears in the center. Choose “Load sample,” then “Analyze response” to see the prediction. To try “Degradation signal,” select the model shown on the card and choose “Check consistency.” [Codex public replay](../data/public/confirmation-pairs48-v1.jsonl) · [Gemini replay and method](antigravity.en.md)
+The Codex carousel starts with GPT-6.3 Astra. Select Antigravity to browse the six Gemini samples. Each model has one public confirmation response. Use the arrows or swipe across the card to browse. The model name appears in the center. Choose “Load sample,” then “Analyze response” to see the prediction. To try “Degradation signal,” select the model shown on the card and choose “Check consistency.” [GPT-6.3 Astra replay](../data/public/confirmation-astra63-v1.jsonl) · [Earlier Codex replay](../data/public/confirmation-pairs48-v1.jsonl) · [Gemini replay and method](antigravity.en.md)
+
+GPT-6.3 Astra is available in both modes with the 48-pair question. The 315-number profiles have no references for this route. A fingerprint mismatch alone cannot establish a drop in reasoning ability.
 
 ## Historical 315-number profiles
 

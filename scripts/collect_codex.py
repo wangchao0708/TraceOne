@@ -26,6 +26,7 @@ MODELS = (
     "gpt-6.2-sol",
     "gpt-6.2-astra",
 )
+PAIRS48_MODELS = MODELS + ("gpt-6.3-astra",)
 HISTORICAL_MODELS = ("gpt-5.5",)
 REFERENCE_OOD_MODELS = ("gpt-5.4",)
 PROSPECTIVE_MODELS = ()
@@ -190,7 +191,7 @@ def main() -> None:
     )
     parser.add_argument("--repeat", type=int, required=True)
     parser.add_argument(
-        "--model", choices=MODELS + HISTORICAL_MODELS + REFERENCE_OOD_MODELS + PROSPECTIVE_MODELS,
+        "--model", choices=PAIRS48_MODELS + HISTORICAL_MODELS + REFERENCE_OOD_MODELS + PROSPECTIVE_MODELS,
         required=True,
     )
     parser.add_argument("--codex")

@@ -63,6 +63,22 @@ class CollectionConfigTests(unittest.TestCase):
                 self.assertIn("--no-schema", command)
                 self.assertNotIn("--schema", command)
 
+    def test_pairs48_collects_the_eleven_enrolled_routes(self) -> None:
+        project = Path(__file__).resolve().parents[1]
+        expected = json.loads((project / "config/release-astra63-v1.json").read_bytes())["freeze"]["routes"]
+        with tempfile.TemporaryDirectory() as directory:
+            argv = ["collect_matrix.py", "--output-dir", directory,
+                    "--prompt", str(project / "prompts/identity-pairs48-v1.txt"),
+                    "--no-schema", "--run-id", "no-call-test", "--split", "confirmation",
+                    "--repeat-start", "1", "--repeat-end", "1"]
+            with patch.object(sys, "argv", argv), patch("scripts.collect_matrix.subprocess.Popen") as popen, patch("sys.stdout", new_callable=StringIO):
+                popen.return_value.communicate.return_value = ("", "")
+                popen.return_value.returncode = 0
+                collect_matrix_main()
+            commands = [call.args[0] for call in popen.call_args_list]
+            self.assertEqual([cmd[cmd.index("--model") + 1] for cmd in commands], expected)
+            self.assertTrue(all("--no-schema" in cmd for cmd in commands))
+
     def test_duplicate_routes_are_rejected_without_collecting(self) -> None:
         project = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as directory:

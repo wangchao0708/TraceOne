@@ -413,3 +413,40 @@ export function identifyWithoutAstra(text, data) {
   const j = jointScore(p, text.trim(), joint.refs, data.ranges);
   return (s >= reserve.narrow_cut ? j >= joint.threshold : j >= reserve.joint_cut) ? SOL : null;
 }
+
+// The 6.3 extension checks both discriminative evidence and absolute agreement
+// with complete reference responses. It never runs on the strict holdout path.
+const loadAstra63 = cachedAsset("./data/astra63-v1.json", model => model);
+
+function matchAstra63(text, data, model) {
+  const {point, valid} = parse(text, data);
+  if (!point || point.valid < model.minimumNumbers) return null;
+  let margin = model.intercept;
+  for (let i = 0; i < SIZE; i++) {
+    margin += SAFE(model.weights, `b${i}:${point.brand[i]}`);
+    const n = point.number[i];
+    if (!n) continue;
+    margin += .45 * SAFE(model.weights, `n${n}`);
+    margin += .32 * SAFE(model.weights, `d${i}:${n % 10}`);
+    margin += .48 * SAFE(model.weights, `x${i}:${n}`);
+    margin += .28 * SAFE(model.weights, `t${i}:${Math.floor(n / 30)}`);
+  }
+  if (margin < model.margin) return null;
+  const overlap = model.refs.map(ref =>
+    ref.reduce((matches, brand, i) => matches + Number(brand === point.brand[i]), 0));
+  const near = TOP(overlap, 3);
+  if (near < model.minimumBrands) return null;
+  return {
+    label: model.route, closed: model.route, path: "astra63", used: point.valid, valid,
+    support: 1 / (1 + Math.exp(-margin)), threshold: 1 / (1 + Math.exp(-model.margin)), near: near / SIZE,
+  };
+}
+
+export function identifyCodex(text, data, extension) {
+  return matchAstra63(text, data, extension) ?? identifyPairs48(text, data);
+}
+
+export async function identifyCodexOnline(text) {
+  const [{ready}, extension] = await Promise.all([loadCore(), loadAstra63()]);
+  return matchAstra63(text, ready, extension) ?? identifyPairs48Online(text);
+}

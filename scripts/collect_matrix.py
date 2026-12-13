@@ -10,19 +10,12 @@ import sys
 from pathlib import Path
 
 
-MODELS = (
-    "gpt-5.6-luna",
-    "gpt-5.6-terra",
-    "gpt-5.6-sol",
-    "gpt-6-astra",
-    "gpt-6-sol",
-    "gpt-6-luna",
-    "gpt-6.1-sol",
-    "gpt-6.1-terra",
-    "gpt-6.2-sol",
-    "gpt-6.2-astra",
-)
-COLLECTABLE_MODELS = MODELS + ("gpt-5.5", "gpt-5.4")
+if __package__:
+    from .collect_codex import HISTORICAL_MODELS, MODELS, PAIRS48_MODELS, REFERENCE_OOD_MODELS
+else:
+    from collect_codex import HISTORICAL_MODELS, MODELS, PAIRS48_MODELS, REFERENCE_OOD_MODELS
+
+COLLECTABLE_MODELS = PAIRS48_MODELS + HISTORICAL_MODELS + REFERENCE_OOD_MODELS
 PROJECT = Path(__file__).resolve().parents[1]
 COLLECTOR = PROJECT / "scripts" / "collect_codex.py"
 
@@ -44,12 +37,15 @@ def main() -> None:
         "--models",
         nargs="+",
         choices=COLLECTABLE_MODELS,
-        default=list(MODELS),
-        help="routes to collect; defaults to all release targets",
+        default=None,
+        help="routes to collect; defaults to eleven routes for the 48-pair prompt, ten otherwise",
     )
     args = parser.parse_args()
     if args.repeat_start < 1 or args.repeat_end < args.repeat_start:
         raise SystemExit("invalid repeat range")
+    if args.models is None:
+        pairs48 = PROJECT / "prompts" / "identity-pairs48-v1.txt"
+        args.models = PAIRS48_MODELS if args.prompt.read_bytes() == pairs48.read_bytes() else MODELS
     if len(set(args.models)) != len(args.models):
         raise SystemExit("model routes must be unique")
 

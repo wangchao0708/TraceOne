@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { identifyPairs48, preparePairs48 } from "../dist/pairs48.js";
+import { identifyCodex, preparePairs48 } from "../dist/pairs48.js";
 import { PUBLIC_SAMPLES } from "../dist/public-samples.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,7 +18,7 @@ const mirroredAssets = [
   "codex_low_gpt62.json",
 ];
 const requiredAssets = [
-  ...mirroredAssets, "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json",
+  ...mirroredAssets, "astra63-v1.json", "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json",
 ];
 const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json"));
 if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(requiredAssets.sort())) {
@@ -53,14 +53,16 @@ const normalize = (value) => value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
 const exactPairs = promptMatch[1].replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
 if (exactPairs !== text("prompts/identity-pairs48-v1.txt")) throw new Error("visible 48-pair prompt was changed");
 const publicRows = text("data/public/confirmation-pairs48-v1.jsonl").trim().split("\n").map(line => JSON.parse(line));
+const newRows = text("data/public/confirmation-astra63-v1.jsonl").trim().split("\n").map(line => JSON.parse(line));
+const extension = JSON.parse(text("dist/data/astra63-v1.json"));
 const scoringData = preparePairs48(JSON.parse(text("dist/data/pairs48-v1.json")));
-assert.deepEqual(PUBLIC_SAMPLES.map(sample => sample.model).sort(), [...scoringData.legacy.rank.routes].sort(),
+assert.deepEqual(PUBLIC_SAMPLES.map(sample => sample.model).sort(), [...scoringData.legacy.rank.routes, extension.route].sort(),
   "the gallery must have exactly one sample per current route");
-assert.equal(PUBLIC_SAMPLES[0].response, publicRows[149].response, "keep the original GPT-6.2 Sol sample first");
+assert.equal(PUBLIC_SAMPLES[0].model, "gpt-6.3-astra");
 for (const {model, response} of PUBLIC_SAMPLES) {
-  assert(publicRows.some(row => row.requested === model && row.label === model && row.response === response),
+  assert([...publicRows, ...newRows].some(row => row.requested === model && row.label === model && row.response === response),
     `the ${model} sample must exactly match a correctly identified public response`);
-  const result = identifyPairs48(response, scoringData);
+  const result = identifyCodex(response, scoringData, extension);
   assert.equal(result.label, model);
   assert.equal(result.valid, true);
   assert.equal(result.used, 48);
@@ -79,7 +81,7 @@ if (hash("src/traceone/data/identity-replacement-v1.txt") !== hash("prompts/iden
 if (!visiblePrompt.includes("make 315 independent")
     || !app.includes("identifyWithArtifacts(responseText, artifacts)")
     || !app.includes("identifyCurrentProfile(responseText")
-    || !app.includes("await identifyPairs48Online(responseText)")
+    || !app.includes("await identifyCodexOnline(responseText)")
     || !app.includes('profileSelect.value === "pairs48" ? PAIRS48_PROMPT')
     || !html.includes('<option value="pairs48">')
     || app.includes("identifyLongWithArtifacts")) {
@@ -99,7 +101,7 @@ if (!html.includes('value="gpt-6.1-sol"') || !app.includes("ambiguousPair")) {
 if (!app.includes("unreliableCurrentRoute")) {
   throw new Error("current GPT-6.1 Sol comparisons must remain inconclusive");
 }
-for (const model of ["gpt-6-sol", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"]) {
+for (const model of ["gpt-6-sol", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"]) {
   if (!html.includes(`value="${model}"`) || !app.includes(`"${model}"`)) {
     throw new Error(`${model} is missing from the page`);
   }

@@ -5,7 +5,7 @@ import {
   targetRelativeWeights,
 } from "./traceone.js";
 import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
-import { identifyPairs48Online } from "./pairs48.js";
+import { identifyCodexOnline } from "./pairs48.js";
 import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
 import { PUBLIC_SAMPLES } from "./public-samples.js";
 import { ANTIGRAVITY_MODEL_NAMES, ANTIGRAVITY_SAMPLES, identifyAntigravity } from "./antigravity.js";
@@ -50,6 +50,7 @@ const CODEX_MODEL_NAMES = {
   "gpt-6.1-terra": "GPT-6.1 Terra",
   "gpt-6.2-sol": "GPT-6.2 Sol",
   "gpt-6.2-astra": "GPT-6.2 Astra",
+  "gpt-6.3-astra": "GPT-6.3 Astra",
 };
 
 const MODEL_DISPLAY_NAMES = { ...CODEX_MODEL_NAMES, ...ANTIGRAVITY_MODEL_NAMES };
@@ -76,7 +77,7 @@ const copy = {
     aboutNav: "关于",
     pageTitle: "一次提问<br />看见模型的行为指纹",
     introCopy: "分析在你的浏览器中完成，不会上传回答。",
-    routeNotice: "一问 48 对。十路独立盲测 146/150（97.3%），同批上一版 142/150。验证环境为 Codex Low reasoning。",
+    routeNotice: "Codex Low · 一问 48 对。11 款模型盲测 161/165（97.6%），GPT-6.3 Astra 15/15。",
     modelSimilarityNote: "OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。",
     modelSimilaritySource: "官方说明",
     astraOverlapWarning: "GPT-6 Astra 与 GPT-6.1 Sol 的行为分布有重叠，这两类结果需要谨慎解释。",
@@ -186,7 +187,7 @@ const copy = {
     aboutNav: "About",
     pageTitle: "One question<br />See the model's behavioral trace",
     introCopy: "Analysis stays in your browser; the response is never uploaded.",
-    routeNotice: "One question, 48 pairs. Ten-route blind test: 146/150 (97.3%) versus 142/150 on the same responses. Evaluated on Codex Low reasoning.",
+    routeNotice: "Codex Low · One question, 48 pairs. Blind test across 11 routes, 161/165 (97.6%). GPT-6.3 Astra 15/15.",
     modelSimilarityNote: "OpenAI states that GPT-6.1 Sol and GPT-6 Astra share data and training types and the same safeguards stack; this is a possible background factor for similar fingerprints, not evidence that it caused the overlap.",
     modelSimilaritySource: "Official source",
     astraOverlapWarning: "GPT-6 Astra and GPT-6.1 Sol have overlapping behavioral distributions; interpret these results cautiously.",
@@ -448,7 +449,7 @@ function updateProfileCopy() {
   for (const option of expectedModelSelect.options) {
     if (!option.value) continue;
     option.disabled = pairs ? option.value === "gpt-5.5"
-      : profileSelect.value === "historical" && !TARGET_MODELS.includes(option.value);
+      : option.value === "gpt-6.3-astra" || (profileSelect.value === "historical" && !TARGET_MODELS.includes(option.value));
   }
   if (expectedModelSelect.selectedOptions[0]?.disabled) expectedModelSelect.value = "";
 }
@@ -695,7 +696,7 @@ async function runAnalysis(responseText) {
     if (profile === "pairs48") {
       const pairs = platform === "antigravity"
         ? await identifyAntigravity(responseText)
-        : await identifyPairs48Online(responseText);
+        : await identifyCodexOnline(responseText);
       result = {pairs, status: pairs.label ? "identified" : "unknown", label: pairs.label};
     } else {
       const artifacts = await loadArtifacts();
