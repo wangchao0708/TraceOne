@@ -1,0 +1,159 @@
+{
+  "id": "antigravity-helium-v1",
+  "status": "supported",
+  "freeze": {
+    "frozen_at": "2026-12-27T08:20:42.952040+00:00",
+    "assets": {
+      "prompts/identity-pairs48-v1.txt": "81dbf47a9fe19db4e8d13457992c150b8c667322fa82d076f4d82ef2d2e09dab",
+      "dist/pairs48-prompt.js": "4a7a880a9207cac991ad01dd5b7c7a11b1fea5552a73802f5d3e70d44908ba45",
+      "dist/antigravity-pairs48.js": "3bac1133ec6a70794fc29b85f41def117a556ccf21a66a1b9a3cd53ad7a1e109",
+      "dist/data/pairs48-gemini-v1.json": "1efe5506d4b3c33e36c245d39f56a7dff975f35b81ab0b846b49bc35e722d064",
+      "dist/data/pairs48-gemini-v2.json": "40de878ffa632bd394c5aa9b3468ef007c46df8cb49e540d519544d90bc630c7",
+      "data/public/development-helium-v1.jsonl": "1ec695976c073bf430b0f647a4cf4cd5330230525a21186fe60c4b20e76fb784",
+      "scripts/refit_antigravity.py": "cc8ad354ee3ec0ee2af4cdca0a06232076040b27db6c15a09a32a7ee5856423d",
+      "scripts/identify_antigravity.mjs": "edfa45fa87e2f587e7e9fec181833dac14e314206bbbb52b36eb3382e9e58aaf",
+      "dist/data/pairs48-v1.json": "d9bfe53e0b70fb0da7567c06d4f226144e066d980c3cfc0a3dd61f0f36543d84",
+      "data/public/development-astra63-v1.jsonl": "8d4abcbc7830cb278b0e0ce2a8bf0698373bbcefdd3d70a8b65906580b1206e8"
+    },
+    "collector": "de74fda1cd2df95acc2ba4c12379be693db7bcf510987d404348335c0957cbad",
+    "development": "c3ca8a8529b204236899b71867ae6b8d05efc0c9adedb0868d1f2d7446672bab",
+    "routes": [
+      "gemini-helium-low",
+      "gemini-4-hydrogen-low",
+      "gemini-4-neon-low",
+      "gemini-4-carbon-low"
+    ],
+    "repeats": 20,
+    "cli": "agy 1.6.4",
+    "effort": "low",
+    "requests": 1,
+    "pairs": 48,
+    "train_calls": 64,
+    "train_failures": 1,
+    "rule": "Score every scheduled attempt. No retries. Wrong labels, unknowns, invalid replies without a correct prediction and CLI failures count as misses. Compare the same answers with v1. Require at least 18/20 Helium and no net loss on the other three routes for regular support. Otherwise mark experimental. Archived replays are regression checks only."
+  },
+  "audit": {
+    "scheduled": 80,
+    "completed_with_response": 75,
+    "verified_session_ids": 75,
+    "failures": {
+      "effort_rejected": 2,
+      "eligibility_check_failed": 3
+    },
+    "duplicate_session_ids": 0,
+    "fully_parsed_sequences": 75,
+    "duplicate_sequences": 0,
+    "overlap_with_training": 0,
+    "overlap_with_archive": 0,
+    "medians": {
+      "seconds": 17.226,
+      "input_tokens": 13294,
+      "output_tokens": 1806,
+      "thinking_tokens": 1286,
+      "cache_read_tokens": 0,
+      "total_tokens": 15113
+    },
+    "first_attempt": "2026-12-27T08:21:02.146127+00:00",
+    "last_completion": "2026-12-27T08:31:15.385343+00:00",
+    "blind_sha256": "461a83d1e9f203f2cc441176d6503c8a3b71dd9568108ad778b1851252de5975",
+    "freeze_sha256": "87b52b3970f21d5717f12a37785b8e9b4c8d51efb61d5e5266ff6345bb02617c"
+  },
+  "by_route": {
+    "gemini-helium-low": {
+      "calls": 20,
+      "correct": 18,
+      "previous": 0,
+      "unknown": 0,
+      "previous_unknown": 14,
+      "failures": 2,
+      "invalid": 0,
+      "as_helium": 18
+    },
+    "gemini-4-hydrogen-low": {
+      "calls": 20,
+      "correct": 19,
+      "previous": 19,
+      "unknown": 0,
+      "previous_unknown": 0,
+      "failures": 1,
+      "invalid": 0,
+      "as_helium": 0
+    },
+    "gemini-4-neon-low": {
+      "calls": 20,
+      "correct": 18,
+      "previous": 18,
+      "unknown": 0,
+      "previous_unknown": 0,
+      "failures": 2,
+      "invalid": 0,
+      "as_helium": 0
+    },
+    "gemini-4-carbon-low": {
+      "calls": 20,
+      "correct": 15,
+      "previous": 13,
+      "unknown": 1,
+      "previous_unknown": 2,
+      "failures": 0,
+      "invalid": 0,
+      "as_helium": 0
+    }
+  },
+  "shared": {
+    "calls": 60,
+    "correct": 52,
+    "previous": 50,
+    "unknown": 1,
+    "previous_unknown": 2,
+    "failures": 3,
+    "invalid": 0,
+    "as_helium": 0
+  },
+  "summary": {
+    "calls": 80,
+    "correct": 70,
+    "previous": 50,
+    "unknown": 1,
+    "previous_unknown": 16,
+    "failures": 5,
+    "invalid": 0,
+    "as_helium": 18
+  },
+  "checks": {
+    "confirmation-pairs48-gemini-v1": {
+      "calls": 120,
+      "correct": 116,
+      "previous": 115,
+      "unknown": 1,
+      "previous_unknown": 2,
+      "failures": 0,
+      "invalid": 0,
+      "as_helium": 0
+    },
+    "ood-antigravity-pairs48-gemini-v1": {
+      "calls": 30,
+      "correct": 0,
+      "previous": 0,
+      "unknown": 30,
+      "previous_unknown": 30,
+      "failures": 0,
+      "invalid": 3,
+      "as_helium": 0
+    },
+    "confirmation-astra63-v1": {
+      "calls": 165,
+      "correct": 0,
+      "previous": 0,
+      "unknown": 165,
+      "previous_unknown": 165,
+      "failures": 0,
+      "invalid": 3,
+      "as_helium": 0
+    }
+  },
+  "replay": {
+    "path": "data/public/confirmation-helium-v1.jsonl",
+    "sha256": "512cf54fba4b8ae769eea68fea8fff0f197740196ecb5f08fcfcc456f9a19f89"
+  }
+}

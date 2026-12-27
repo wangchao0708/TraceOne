@@ -283,26 +283,28 @@ const antigravityCopy = {
     ...copy.zh,
     copyTitle: "发送给 Antigravity 中的 Gemini 模型",
     degradationCopyTitle: "发送给你在 Antigravity 使用的模型",
-    routeNotice: "TraceAGY 发布数据覆盖六条 Gemini 路由。在 120 条公开回答中识别正确 115 条（95.8%），两条返回未知。",
-    modelSimilarityNote: "30 条 Claude 域外样本全部返回未知。原项目报告的 Carbon 留出试验中，20 条未登记的 Carbon 回答有 17 条被误接纳。同族近邻和思考档位变化仍会影响判断。",
+    routeNotice: "支持 7 款 Gemini。本轮在 Antigravity CLI 用 Low 测试 4 款，正确 70/80，含 5 次调用失败。Helium 正确 18/20，两次调用失败。其余 3 款保留历史参考。",
+    modelSimilarityNote: "历史回放中，30 条 Claude 样本全部返回未知。原项目报告的 Carbon 留出试验中，20 条未登记的 Carbon 回答有 17 条被误接纳。同族近邻和思考档位变化仍会影响判断。",
     modelSimilaritySource: "Gemini 数据与验证说明",
-    pairsRanking: "结合数字与品牌偏好，在六条已登记的 Gemini 路由中排序，并检查支持分数。",
+    pairsRanking: "结合数字与品牌偏好，对七款已登记的 Gemini 模型排序，并检查支持分数。",
     pairsEmpty: "粘贴 Antigravity 中的完整回答，查看 Gemini 指纹与格式检查结果。",
     expectedModelLabel: "你在 Antigravity 使用的模型",
     candidates: "Gemini 候选路由",
+    carbonOverlapWarning: "本轮有 4 份 Carbon 回答被判为 Argon。两者指纹容易混淆，单次结果无法确认模型切换或能力下降。",
     unsupportedPairsHint: "请记录当前 Gemini 路由、思考档位和支持分数，以便复核。",
   },
   en: {
     ...copy.en,
     copyTitle: "Send it to the Gemini model in Antigravity",
     degradationCopyTitle: "Send it to the model you use in Antigravity",
-    routeNotice: "TraceAGY covers six Gemini routes. The released scorer identified 115 of 120 public responses (95.8%) and returned unknown for two.",
-    modelSimilarityNote: "All 30 out-of-domain Claude samples returned unknown. TraceAGY reports 17 false accepts among 20 Carbon responses when Carbon was held out. Closely related routes and changes in thinking level can affect the result.",
+    routeNotice: "7 Gemini models. On Antigravity CLI at Low, 4 models scored 70/80 including 5 failed calls. Helium scored 18/20 with two failed calls. Three models use archived references.",
+    modelSimilarityNote: "All 30 archived Claude samples returned unknown. TraceAGY reports 17 false accepts among 20 Carbon responses when Carbon was held out. Closely related routes and changes in thinking level can affect the result.",
     modelSimilaritySource: "Gemini data and validation",
-    pairsRanking: "Rank the six enrolled Gemini routes by their number and brand choices, then check the support score.",
+    pairsRanking: "Rank the seven enrolled Gemini routes by their number and brand choices, then check the support score.",
     pairsEmpty: "Paste the complete Antigravity response to see its Gemini fingerprint and format checks.",
     expectedModelLabel: "Model you use in Antigravity",
     candidates: "Gemini candidates",
+    carbonOverlapWarning: "Four Carbon answers were classified as Argon in this test. Their fingerprints overlap. A single mismatch cannot establish a model switch or loss of capability.",
     unsupportedPairsHint: "Keep the Gemini route, thinking level and support score for review.",
   },
 };
@@ -573,7 +575,9 @@ function resultPresentation(result) {
     <span class="comparison-arrow" aria-hidden="true">→</span>
     <div><span>${t.predictedModel}</span><strong>${predictedName}</strong></div>
   </div>`;
-  const closelyRelated = ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra"];
+  const closelyRelated = platform === "antigravity"
+    ? ["gemini-4-carbon-low", "gemini-pro-orchestrator-argon"]
+    : ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra"];
   const ambiguousPair = expected !== result.label
     && closelyRelated.includes(expected) && closelyRelated.includes(result.label);
   const unreliableCurrentRoute = profileSelect.value === "current"
@@ -584,7 +588,8 @@ function resultPresentation(result) {
       pillText: t.degradationUnknown,
       title: t.degradationUnknown,
       comparison,
-      warning: t.degradationWarning + overlapWarning,
+      warning: ambiguousPair && platform === "antigravity"
+        ? t.carbonOverlapWarning : t.degradationWarning + overlapWarning,
     };
   }
   const matches = result.label === expected;

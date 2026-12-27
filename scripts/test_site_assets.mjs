@@ -18,7 +18,7 @@ const mirroredAssets = [
   "codex_low_gpt62.json",
 ];
 const requiredAssets = [
-  ...mirroredAssets, "astra63-v1.json", "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json",
+  ...mirroredAssets, "astra63-v1.json", "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json", "pairs48-gemini-v2.json",
 ];
 const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json"));
 if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(requiredAssets.sort())) {

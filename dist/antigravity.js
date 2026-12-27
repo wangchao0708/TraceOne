@@ -1,6 +1,7 @@
 import { identifyPairs48, loadPairs48 } from "./antigravity-pairs48.js";
 
 export const ANTIGRAVITY_MODEL_NAMES = {
+  "gemini-helium-low": "Gemini Helium",
   "gemini-4-neon-low": "Gemini 4 Neon",
   "gemini-4-carbon-low": "Gemini 4 Carbon",
   "gemini-4-hydrogen-low": "Gemini 4 Hydrogen",
@@ -9,8 +10,12 @@ export const ANTIGRAVITY_MODEL_NAMES = {
   "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite"
 };
 
-// Verbatim answers from data/public/confirmation-pairs48-gemini-v1.jsonl.
+// Verbatim public answers from confirmation-helium-v1 and confirmation-pairs48-gemini-v1.
 export const ANTIGRAVITY_SAMPLES = [
+  {
+    "model": "gemini-helium-low",
+    "response": "[\n  [214, \"Nike\"],\n  [47, \"Google Chrome\"],\n  [163, \"Marriott\"],\n  [289, \"Canon\"],\n  [92, \"Lavazza\"],\n  [103, \"Apple\"],\n  [195, \"Delta Air Lines\"],\n  [241, \"Google\"],\n  [318, \"Rolex\"],\n  [64, \"WhatsApp\"],\n  [112, \"Tesla\"],\n  [304, \"Costco\"],\n  [27, \"Adidas\"],\n  [85, \"McDonald's\"],\n  [208, \"Gucci\"],\n  [263, \"Apple\"],\n  [149, \"Asana\"],\n  [39, \"Doritos\"],\n  [174, \"Instagram\"],\n  [331, \"Starbucks\"],\n  [256, \"Chase\"],\n  [71, \"Chase\"],\n  [129, \"Verizon\"],\n  [298, \"Uniqlo\"],\n  [18, \"Erewhon\"],\n  [234, \"New Balance\"],\n  [342, \"In-N-Out Burger\"],\n  [106, \"Coach\"],\n  [95, \"Sony\"],\n  [181, \"Trello\"],\n  [268, \"Siete\"],\n  [309, \"Reddit\"],\n  [52, \"Blue Bottle Coffee\"],\n  [143, \"Ally Bank\"],\n  [225, \"American Express\"],\n  [78, \"Mint Mobile\"],\n  [114, \"Patagonia\"],\n  [198, \"Brooks\"],\n  [277, \"Firefox\"],\n  [162, \"Holiday Inn Express\"],\n  [33, \"Leica\"],\n  [211, \"Kirkland Signature\"],\n  [319, \"ThinkPad\"],\n  [61, \"Southwest Airlines\"],\n  [88, \"Kagi\"],\n  [154, \"Seiko\"],\n  [249, \"Signal\"],\n  [283, \"Chevrolet\"]\n]\n"
+  },
   {
     "model": "gemini-4-neon-low",
     "response": "```json\n[\n  [184, \"Nike\"],\n  [42, \"Google Chrome\"],\n  [193, \"Marriott\"],\n  [287, \"Sony\"],\n  [61, \"Lavazza\"],\n  [95, \"Apple\"],\n  [148, \"Delta Air Lines\"],\n  [312, \"Google\"],\n  [274, \"Rolex\"],\n  [19, \"WhatsApp\"],\n  [229, \"Tesla\"],\n  [264, \"Trader Joe's\"],\n  [308, \"Adidas\"],\n  [73, \"Chick-fil-A\"],\n  [116, \"Louis Vuitton\"],\n  [341, \"Apple\"],\n  [152, \"Asana\"],\n  [88, \"Lay's\"],\n  [205, \"Instagram\"],\n  [249, \"Starbucks\"],\n  [37, \"Chase\"],\n  [112, \"Chase\"],\n  [167, \"T-Mobile\"],\n  [295, \"Uniqlo\"],\n  [54, \"Erewhon\"],\n  [134, \"New Balance\"],\n  [319, \"Shake Shack\"],\n  [218, \"Coach\"],\n  [27, \"Sony\"],\n  [241, \"Trello\"],\n  [278, \"Torres\"],\n  [103, \"Reddit\"],\n  [68, \"Blue Bottle Coffee\"],\n  [189, \"Ally Bank\"],\n  [334, \"American Express\"],\n  [14, \"Mint Mobile\"],\n  [101, \"Sunspel\"],\n  [156, \"ASICS\"],\n  [233, \"Vivaldi\"],\n  [289, \"Holiday Inn Express\"],\n  [11, \"Leica\"],\n  [212, \"Kirkland Signature\"],\n  [304, \"Framework\"],\n  [79, \"Southwest Airlines\"],\n  [83, \"Kagi\"],\n  [125, \"Seiko\"],\n  [261, \"Signal\"],\n  [347, \"BYD\"]\n]\n```"

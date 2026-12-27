@@ -13,9 +13,13 @@ TraceOne identifies GPT models on **OpenAI Codex** and Gemini models on **Google
 | Platform | Current reference bank | Release-batch replay |
 | --- | --- | ---: |
 | Codex | 11 GPT routes at Low reasoning | 161/165 (97.6%) |
-| Antigravity | 6 Gemini routes, with Low thinking on adjustable Gemini 4 models | 115/120 (95.8%) |
+| Antigravity | 7 Gemini routes, 4 tested at Low in this batch | 70/80 (87.5%) |
 
-Each row uses its own platform’s sample set. Of 120 Gemini responses, three received an incorrect label and two returned unknown. All 30 external Claude responses returned unknown, including one rejected during parsing. When Carbon was excluded from the reference bank, 17/20 of its responses were still accepted as an enrolled route. We thank TraceAGY for publishing the scorer, references and individual responses that make these limits reproducible. [Gemini results by route and replay](docs/antigravity.en.md) · [Codex method and replay](docs/pairs48.md)
+**Gemini Helium scored 18/20** in the new Antigravity CLI blind test. Both misses were failed calls. All 18 returned Helium answers were identified correctly. Across the four models, five calls failed and 70 of 75 returned answers were correct.
+
+On the same 60 responses from Hydrogen, Neon and Carbon, the previous scorer got 50/60 and the new scorer got 52/60. Three older routes retain archived evidence only. The two platforms use different test sets.
+
+We thank TraceAGY for its reproducible six-route scorer and public responses. The new test extends that work. [Gemini results by route, rejection limits and replay](docs/antigravity.en.md) · [Codex method and replay](docs/pairs48.md)
 
 ## GPT-6.3 Astra · 48-pair blind test, 2026-12-13
 
@@ -158,7 +162,7 @@ installation or separate JSON Schema: copy the question, ask the model, and past
 complete answer. The default 48-pair profile and both historical profiles run locally in the browser.
 Selecting a historical Codex profile changes its question and classifier together.
 
-The carousel follows the platform selection and includes one public confirmation response per model, eleven on Codex and six on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
+The carousel follows the platform selection and includes one public confirmation response per model, eleven on Codex and seven on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
 
 The page switches between “Identify model” and “Degradation signal.” In the latter,
 users choose the model they are actually using; the page automatically compares that

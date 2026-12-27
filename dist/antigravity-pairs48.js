@@ -24,7 +24,7 @@ const SAFE = (obj, key) => (Object.hasOwn(obj, key) ? obj[key] : 0);
 
 let pending;
 export function loadPairs48() {
-  pending ??= fetch(new URL("./data/pairs48-gemini-v1.json", import.meta.url))
+  pending ??= fetch(new URL("./data/pairs48-gemini-v2.json", import.meta.url))
     .then((response) => {
       if (!response.ok) throw new Error("48-pair Gemini model assets unavailable");
       return response.json();
@@ -450,6 +450,21 @@ function partialCandidates(parsed, data) {
 export function identifyPairs48(text, data) {
   const parsed = parse(text, data);
   const p = parsed.point;
+  // Archived v1 and its strict Carbon experiment have no platform guard.
+  const partials = p ? [] : partialCandidates(parsed, data);
+  const guard = data.platform_guard;
+  if (guard && (p || partials.length)) {
+    const margins = (p ? [p] : partials).map(point =>
+      guard.intercept + SUM(featureList(point, "joint").map(([k, x]) => x * SAFE(guard.weights, k))));
+    const margin = Math.min(...margins);
+    if (margin < guard.cutoff) {
+      return {
+        label: null, baseline: null, closed: null, path: "platform_guard",
+        valid: parsed.valid, fenced: parsed.fenced, used: (p ?? partials[0]).valid,
+        support: 1 / (1 + Math.exp(-margin)), threshold: 1 / (1 + Math.exp(-guard.cutoff)),
+      };
+    }
+  }
   let baseline = null;
   let label = null;
   let scores = null;
@@ -489,7 +504,7 @@ export function identifyPairs48(text, data) {
       }
     }
   } else {
-    const partial = partialCandidates(parsed, data).map((point) => ({
+    const partial = partials.map((point) => ({
       ...legacyScore(data.legacy, point, true),
       used: point.valid,
     }));
