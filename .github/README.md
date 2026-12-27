@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/">
-    <img src="../app/docs/assets/quick-online-pairs.svg" alt="快速在线使用" width="428" />
+    <img src="../app/docs/assets/quick-online-pairs.svg?v=2" alt="快速在线使用" width="428" />
   </a>
 </p>
 

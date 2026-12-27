@@ -37,19 +37,19 @@
     #en, #en:target + #zh { display:none }
     #en:target { display:inline }
     @keyframes blink { 0%,34%,44%,100% { transform:scaleY(1) } 38%,40% { transform:scaleY(.12) } }
-    /* Each 21px row rests for 1.5s, then glides up for 0.5s. */
+    /* Each 21px row rests for 1.6s, then glides up for 0.4s. */
     @keyframes roll {
-      0%,  7.5% { transform:translateY(0) }
-      10%,17.5% { transform:translateY(-21px) }
-      20%,27.5% { transform:translateY(-42px) }
-      30%,37.5% { transform:translateY(-63px) }
-      40%,47.5% { transform:translateY(-84px) }
-      50%,57.5% { transform:translateY(-105px) }
-      60%,67.5% { transform:translateY(-126px) }
-      70%,77.5% { transform:translateY(-147px) }
-      80%,87.5% { transform:translateY(-168px) }
-      90%,97.5% { transform:translateY(-189px) }
-      100%      { transform:translateY(-210px) }
+      0%,  8% { transform:translateY(0) }
+      10%,18% { transform:translateY(-21px) }
+      20%,28% { transform:translateY(-42px) }
+      30%,38% { transform:translateY(-63px) }
+      40%,48% { transform:translateY(-84px) }
+      50%,58% { transform:translateY(-105px) }
+      60%,68% { transform:translateY(-126px) }
+      70%,78% { transform:translateY(-147px) }
+      80%,88% { transform:translateY(-168px) }
+      90%,98% { transform:translateY(-189px) }
+      100%    { transform:translateY(-210px) }
     }
     @keyframes wave { 50% { transform:rotate(8deg) } }
     @keyframes glide { 0%,70%,100% { transform:translateX(0) } 85% { transform:translateX(2px) } }
