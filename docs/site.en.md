@@ -6,13 +6,11 @@
 
 ## Current website
 
-The original A (Spectrum) design uses a dark background and mint-green controls. Select the platform that produced the response at the upper left. The default Codex profile covers eleven GPT routes. Antigravity uses its own reference bank for seven Gemini routes. Copy the question, send it once to the model, and paste its 48 number and brand pairs into the page. You can expand the preview to read the question or copy the full text while it is collapsed. [48-pair method and blind test](pairs48.md)
+Auto is selected on first load. It compares the 48-pair answer with platform-specific evidence for eleven GPT and seven Gemini models. Choose Codex or Antigravity explicitly to use one bank. The expected model is only used after scoring. [Auto mode and validation](mixed48.md)
 
-The Codex carousel starts with GPT-6.3 Astra. Select Antigravity to see Gemini Helium first and browse all seven Gemini samples. Each model has one public confirmation response. Use the arrows or swipe across the card to browse. The model name appears in the center. Choose “Load sample,” then “Analyze response” to see the prediction. To try “Degradation signal,” select the model shown on the card and choose “Check consistency.” [GPT-6.3 Astra replay](../data/public/confirmation-astra63-v1.jsonl) · [Earlier Codex replay](../data/public/confirmation-pairs48-v1.jsonl) · [Gemini replay and method](antigravity.en.md)
+The gallery has one answer per model. Browse with the arrows, load a sample and run the analysis. The two manual galleries retain their own answers when switching. Only Codex offers the earlier 315-number profiles. Low is the reference setting for newer Gemini models. Flash-Lite, Flash and Argon have archived evidence only.
 
-GPT-6.3 Astra is available in both modes with the 48-pair question. The 315-number profiles have no references for this route. A fingerprint mismatch alone cannot establish a drop in reasoning ability.
-
-Gemini Helium was evaluated on the Low setting in the Antigravity CLI. Medium, High and XHigh have no separate blind test. Flash-Lite, Flash and Argon retain archived references and were absent from the CLI roster for this batch.
+[Pelican ride](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en) is a separate comparison of original animated SVG outputs. It uses no fingerprint samples and does not affect the predictions.
 
 ## Historical 315-number profiles
 

@@ -68,7 +68,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .sample-heading { min-width: 0; display: grid; gap: 1px; text-align: center; }
 .sample-meta { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 #sampleModel { color: var(--ink); font: 650 1rem/1.4 var(--mono); white-space: nowrap; }
-html[data-platform="antigravity"] #sampleModel { white-space: normal; text-wrap: balance; }
+html:is([data-platform="antigravity"], [data-platform="auto"]) #sampleModel { white-space: normal; text-wrap: balance; }
 .sample-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: transparent; }
 .sample-arrow:hover { border-color: var(--accent); background: var(--soft); }
 .sample-arrow span { font: 1.625rem/1 Arial, sans-serif; }
@@ -154,9 +154,9 @@ textarea::placeholder { color: var(--muted); }
 .privacy-label { color: var(--muted); font-size: .8125rem; }
 .result-kicker { margin: 30px 0 0; text-align: center; font-size: 1.0625rem; font-weight: 700; }
 .model-name { width: 100%; margin: 16px 0 0; font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.05; letter-spacing: -.045em; text-align: center; white-space: nowrap; }
-html[data-platform="antigravity"] .result-panel { container-type: inline-size; }
-html[data-platform="antigravity"] .model-name { font-size: clamp(1rem, 6.4cqi, 2.5rem); }
-html[data-platform="antigravity"] .comparison-card strong { white-space: normal; }
+html:is([data-platform="antigravity"], [data-platform="auto"]) .result-panel { container-type: inline-size; }
+html:is([data-platform="antigravity"], [data-platform="auto"]) .model-name { font-size: clamp(1rem, 6.4cqi, 2.5rem); }
+html:is([data-platform="antigravity"], [data-platform="auto"]) .comparison-card strong { white-space: normal; }
 .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr)); gap: 8px; margin: 22px 0 0; }
 .metric, .comparison-card { padding: 14px 12px; border: 1px solid var(--line); border-radius: 15px; background: var(--inset); }
 .metric span, .comparison-card span { display: block; color: var(--muted); font-size: .8125rem; }
@@ -234,4 +234,11 @@ footer { max-width: 1180px; margin: 0 auto; padding: 30px 24px 42px; border-top:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
+
+#pelicanNav { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; color: var(--accent); background: var(--soft); border: 1px solid #87e5c63b; border-radius: 8px; font-weight: 640; }
+#pelicanNav:hover { color: var(--accent-hover); border-color: var(--accent); text-decoration: none; }
+@media (max-width: 680px) {
+  .site-nav:has(#pelicanNav) .nav-links { flex-basis: 100%; justify-content: space-between; gap: 8px; }
+  .site-nav:has(#pelicanNav) .platform-control { margin-inline-start: auto; }
 }

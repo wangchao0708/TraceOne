@@ -18,7 +18,7 @@ const mirroredAssets = [
   "codex_low_gpt62.json",
 ];
 const requiredAssets = [
-  ...mirroredAssets, "astra63-v1.json", "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json", "pairs48-gemini-v2.json",
+  ...mirroredAssets, "codex-support-v1.json", "astra63-v1.json", "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json", "pairs48-gemini-v2.json",
 ];
 const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json"));
 if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(requiredAssets.sort())) {
@@ -37,7 +37,7 @@ const platformOptions = html.match(/<select\b[^>]*\bid="platformSelect"[^>]*>([\
 assert(platformOptions, "the platform selector must be available in the page header");
 assert.deepEqual(
   [...platformOptions.matchAll(/<option\b[^>]*\bvalue="([^"]+)"/g)].map(match => match[1]),
-  ["codex", "antigravity"],
+  ["auto", "codex", "antigravity"],
 );
 assert(html.indexOf('id="platformSelect"') < html.indexOf("</header>"), "both platforms must be reachable from the header");
 const promptDisclosure = html.match(/<details class="prompt-disclosure" id="promptDisclosure">([\s\S]*?)<\/details>/)?.[1];
@@ -82,6 +82,8 @@ if (!visiblePrompt.includes("make 315 independent")
     || !app.includes("identifyWithArtifacts(responseText, artifacts)")
     || !app.includes("identifyCurrentProfile(responseText")
     || !app.includes("await identifyCodexOnline(responseText)")
+    || !app.includes("await identifyMixedOnline(responseText)")
+    || !app.includes("await identifyGeminiOnline(responseText)")
     || !app.includes('profileSelect.value === "pairs48" ? PAIRS48_PROMPT')
     || !html.includes('<option value="pairs48">')
     || app.includes("identifyLongWithArtifacts")) {

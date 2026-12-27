@@ -8,22 +8,65 @@
   </a>
 </p>
 
-TraceOne 是面向 **OpenAI Codex** 和 **Google Antigravity** 的模型溯源工具。一次提问收集 48 对数字与品牌选择，浏览器据此识别 GPT 或 Gemini 的行为指纹，也可核对指纹是否与所选模型一致。
+**默认自动识别平台。** 提问一次，粘贴 48 对数字与品牌，TraceOne 会在 11 款 GPT 和 7 款 Gemini 中识别最接近的平台与型号。也可手动选择 Codex 或 Antigravity。评分在浏览器本地完成，预期型号只用于核对结果。指纹无法证明真实客户端、权重身份或能力下降。
 
-| 平台 | 当前参考库 | 发布批记录回放 |
-| --- | --- | ---: |
-| Codex | 11 条 GPT 路由，Low reasoning | 161/165（97.6%） |
-| Antigravity | 7 款 Gemini，本轮盲测 4 款 Low | 70/80（87.5%） |
+**[鹈鹕测智 · 并排看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html)**　同一道中文题，比较两个模型生成的 SVG 动画。可以隐藏型号、重新播放、下载原作。这个对照实验独立于指纹识别，不给模型打智力分。
 
-**新增 Gemini Helium，本轮盲测正确 18/20**。两次 Helium 调用失败，实际返回的 18 份回答全部识别正确。四款合计 5 次调用失败，收到的回答中正确 70/75。
+已收录 14/18 款原作。Carbon 本次遇到订阅额度限制，Flash-Lite、Flash 和 Argon 已无法调用。[原题与来源](docs/pelicans.md)
 
-在 Hydrogen、Neon、Carbon 同批 60 份回答上，旧版正确 50/60，新版正确 52/60。另三款保留历史结果。两个平台分别测试，分母独立。
+## 全新盲测
 
-感谢 TraceAGY 公开可复现的六款 Gemini 评分器和逐条回答，为这次扩展提供了扎实的基础。[Gemini 逐款成绩、拒识边界与复现](docs/antigravity.md) · [Codex 方法与复现](docs/pairs48.md)
+每轮先冻结评分规则，再通过 Antigravity CLI 的 Low 档位开启新会话。同一份回答交给不同版本评分。Gemini 统计正确识别，Claude 统计正确拒识。调用失败也计入分母。
+
+| 轮次 | 验证内容 | 旧版手动 AGY | 自动 R1 | 自动 R2 |
+| --- | --- | ---: | ---: | ---: |
+| R1 | 识别 Carbon | 13/20 | **16/20** | — |
+| R1 | 拒识 Sonnet 5.5 | 15/15 | 15/15 | — |
+| R1 | 拒识 Opus 5.5 | 12/15 | 12/15 | — |
+| R2 | 识别 Helium | 7/8 | 7/8 | 7/8 |
+| R2 | 拒识 Opus 5.5 | 7/8 | 7/8 | **8/8** |
+
+**Carbon 从 65% 提升到 80%，增加 15 个百分点。** 改进来自对数字频率、数字位置和品牌偏好的二次核对。收到的 19 份回答中，16 份正确，3 份错判为 Argon。另 1 次 CLI 资格检查失败。Argon 本轮无法调用，只有历史回放。
+
+R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误判为 Helium。R2 将平台判断的保留区间改为两侧对称，证据弱时返回未知。R2 在 R1 的回答上重放得到 30/30，这批回答已参与改进。只有表中最后两行是对 R2 的独立验证，每款 8 次，样本仍少。
+
+[66 次匿名记录](data/public/confirmation-mixed48.jsonl) · [冻结摘要与结果](config/release-mixed48.json) · [方法与限制](docs/mixed48.md)
+
+## 18 款模型逐项准确率 · 历史回放
+
+**自动识别与新版手动均为 293/305（96.07%）**。[旧版](https://github.com/wangchao0708/TraceOne/tree/be0c6909e9136ece5bb725741cf86e1fa28ef1d9)提前选对平台时为 289/305（94.75%）。其中 **Carbon 由 15/20 升至 19/20（75% → 95%）**，贡献了全部 4 次提升。本批自动与新版手动的判定逐条相同，包含 5 次调用失败、1 次未知、6 次错判。
+
+| 请求型号 | 旧版手动 | 新版手动 | 自动识别 | 自动准确率 | 调用失败 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-5.6 Luna | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-5.6 Terra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-5.6 Sol | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6 Astra | 12/15 | 12/15 | 12/15 | 80.0% | 0 |
+| GPT-6 Sol | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6 Luna | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6.1 Sol | 14/15 | 14/15 | 14/15 | 93.3% | 0 |
+| GPT-6.1 Terra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6.2 Sol | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6.2 Astra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6.3 Astra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| Gemini Helium | 18/20 | 18/20 | 18/20 | 90.0% | 2 |
+| Gemini 4 Hydrogen | 19/20 | 19/20 | 19/20 | 95.0% | 1 |
+| Gemini 4 Neon | 18/20 | 18/20 | 18/20 | 90.0% | 2 |
+| Gemini 4 Carbon | 15/20 | 19/20 | 19/20 | 95.0% | 0 |
+| Gemini 3.5 Flash-Lite | 20/20 | 20/20 | 20/20 | 100.0% | 0 |
+| Gemini 3.8 Flash | 20/20 | 20/20 | 20/20 | 100.0% | 0 |
+| Gemini 4 Argon | 18/20 | 18/20 | 18/20 | 90.0% | 0 |
+| **合计** | **289/305** | **293/305** | **293/305** | **96.07%** | **5** |
+
+每款取升级前最近的公开确认批次，混合打乱后只向自动评分器传入回答。这些历史数据参与过开发检查，不能当作 18 款全新盲测。历史 Claude 回放拒识 30/30，与手动 AGY 持平。另查 450 份更早的 GPT 回答，自动模式多拒绝了 1 份原本识别正确的 GPT-6.2 Sol。
+
+**未收录的同系列型号仍容易误判。** 从训练和参考库中移除 Carbon，用其余六款 Gemini 重新拟合后，最近一批历史 Carbon 回答仍有 20/20 被误接纳为其他型号。Claude 的拒识率无法代表所有未知型号。
+
+特别感谢 [ModelTrace](https://github.com/xqy2006/ModelTrace) 将数字选择偏好发展为优秀且可复现的行为指纹方法，感谢 [TraceAGY](https://github.com/wangchao0708/Trace_AGY) 的 Gemini 评分器和数据，以及 [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) 对品牌偏好的研究。[沿用范围和许可](third_party/NOTICE.md) · [Gemini 归档](docs/antigravity.md) · [Codex 归档](docs/pairs48.md)
 
 <a id="一问-48-对的最新独立盲测"></a>
 
-## GPT-6.3 Astra · 一问 48 对盲测（2026-12-13）
+## 历史版本 · GPT-6.3 Astra 一问 48 对盲测（2026-12-13）
 
 **GPT-6.3 Astra 正确 15/15**，达到预设的 14/15 门槛。冻结原题、参考库和评分规则后，按请求的模型各采集 15 个全新会话。十一款合计 **161/165（97.6%）**，错判 4 次、未知 0 次、调用失败 0 次，全部计入分母。
 
@@ -147,7 +190,7 @@ v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用�
 [打开 TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
 
 网页把输出形状直接写进同一个问题，用户无需安装软件或附加 JSON Schema：复制
-问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。默认使用 48 对提示。在 Codex 平台选择旧 315 数字或历史配置时，复制内容和评分器会一起切换。
+问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。默认使用自动识别和 48 对提示。在 Codex 平台选择旧 315 数字或历史配置时，复制内容和评分器会一起切换。
 
 公开样本卡随平台切换，收录了十一款 Codex 模型和七款 Antigravity Gemini 模型各一份确认回答。用左右箭头浏览，点击「载入样本」即可试用当前模型的回答。
 
@@ -259,16 +302,20 @@ OOD。完整结果在 [data/open-world-development-v2.json](data/open-world-deve
 
 ## 离线识别与历史 Python CLI
 
-用 Node.js 22 离线识别时，根据回答的来源平台选择命令。每个平台的 Node 入口与网页共享评分器。
+用 Node.js 22 离线识别，默认自动选择平台。手动模式使用与网页相同的评分器。
 
 ```sh
+# Auto
+node scripts/identify_mixed.mjs answer.json
+node scripts/test_mixed48.mjs
+
 # Codex
-node scripts/identify_pairs48.mjs codex-answer.json
+node scripts/identify_mixed.mjs --platform codex codex-answer.json
 node scripts/test_astra63.mjs
 node scripts/test_pairs48.mjs
 
 # Antigravity
-node scripts/identify_antigravity.mjs gemini-answer.json
+node scripts/identify_mixed.mjs --platform antigravity gemini-answer.json
 node scripts/test_antigravity.mjs
 ```
 

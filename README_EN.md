@@ -8,20 +8,63 @@
   </a>
 </p>
 
-TraceOne identifies GPT models on **OpenAI Codex** and Gemini models on **Google Antigravity** by their behavioral fingerprints. One question asks for 48 number–brand pairs. Your browser compares the response with the platform’s reference samples to identify the model or check whether it matches the model you selected.
+**Auto is the default.** Ask once for 48 number–brand pairs. TraceOne estimates the closest platform and model among 11 GPT and 7 Gemini profiles. You can still select Codex or Antigravity. Scoring stays in the browser, and the expected model only enters the subsequent consistency check. A fingerprint cannot verify the actual client, model weights or a loss of ability.
 
-| Platform | Current reference bank | Release-batch replay |
-| --- | --- | ---: |
-| Codex | 11 GPT routes at Low reasoning | 161/165 (97.6%) |
-| Antigravity | 7 Gemini routes, 4 tested at Low in this batch | 70/80 (87.5%) |
+**[Pelican comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)** lets you compare two animated SVG rides, hide the model names, replay and download the originals. Each example uses the same Chinese prompt. The gallery is separate from the classifier and carries no intelligence score.
 
-**Gemini Helium scored 18/20** in the new Antigravity CLI blind test. Both misses were failed calls. All 18 returned Helium answers were identified correctly. Across the four models, five calls failed and 70 of 75 returned answers were correct.
+Gallery coverage is 14/18. Carbon hit a subscription limit. Flash-Lite, Flash and Argon were unavailable. [Prompt and provenance](docs/pelicans.md)
 
-On the same 60 responses from Hydrogen, Neon and Carbon, the previous scorer got 50/60 and the new scorer got 52/60. Three older routes retain archived evidence only. The two platforms use different test sets.
+## Independent blind tests
 
-We thank TraceAGY for its reproducible six-route scorer and public responses. The new test extends that work. [Gemini results by route, rejection limits and replay](docs/antigravity.en.md) · [Codex method and replay](docs/pairs48.md)
+We froze the scoring rules before each round and used new Antigravity CLI sessions at Low. Both versions scored the same answers. Correct outcomes are model matches for Gemini and rejections for Claude. A failed request counts as a miss.
 
-## GPT-6.3 Astra · 48-pair blind test, 2026-12-13
+| Round | Task | Previous manual AGY | Auto R1 | Auto R2 |
+| --- | --- | ---: | ---: | ---: |
+| R1 | Carbon identification | 13/20 | **16/20** | — |
+| R1 | Sonnet 5.5 rejection | 15/15 | 15/15 | — |
+| R1 | Opus 5.5 rejection | 12/15 | 12/15 | — |
+| R2 | Helium identification | 7/8 | 7/8 | 7/8 |
+| R2 | Opus 5.5 rejection | 7/8 | 7/8 | **8/8** |
+
+**Carbon gained 15 percentage points (65% to 80%)** from a second check of number frequencies, positions and brand choices. Of 19 returned answers, 16 were correct and three were attributed to Argon. One CLI eligibility check failed. Argon was unavailable for a fresh test.
+
+R1 rejected **27/30 Claude requests**, including one unparsable answer. Three Opus responses were attributed to Helium. R2 added symmetric abstention for uncertain platform decisions. It rejects 30/30 on the R1 answers in hindsight. Only the last two rows independently test this revision. Eight trials per route give limited evidence.
+
+[66 anonymized attempts](data/public/confirmation-mixed48.jsonl) · [Frozen hashes and results](config/release-mixed48.json) · [Method and limits](docs/mixed48.md)
+
+## Historical replay across 18 models
+
+**Auto and the updated manual profiles both got 293/305 (96.07%)**, up from 289/305 (94.75%) with the correct platform selected in [the previous release](https://github.com/wangchao0708/TraceOne/tree/be0c6909e9136ece5bb725741cf86e1fa28ef1d9). All four gains came from **Carbon, up from 15/20 to 19/20 (75% → 95%)**. Automatic selection preserved every updated manual decision in this batch. There were five failed calls, one unknown and six wrong labels.
+
+| Model | Previous manual | Current manual | Auto | Auto accuracy | Failed calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-5.6 Luna | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-5.6 Terra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-5.6 Sol | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6 Astra | 12/15 | 12/15 | 12/15 | 80.0% | 0 |
+| GPT-6 Sol | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6 Luna | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6.1 Sol | 14/15 | 14/15 | 14/15 | 93.3% | 0 |
+| GPT-6.1 Terra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6.2 Sol | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6.2 Astra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| GPT-6.3 Astra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
+| Gemini Helium | 18/20 | 18/20 | 18/20 | 90.0% | 2 |
+| Gemini 4 Hydrogen | 19/20 | 19/20 | 19/20 | 95.0% | 1 |
+| Gemini 4 Neon | 18/20 | 18/20 | 18/20 | 90.0% | 2 |
+| Gemini 4 Carbon | 15/20 | 19/20 | 19/20 | 95.0% | 0 |
+| Gemini 3.5 Flash-Lite | 20/20 | 20/20 | 20/20 | 100.0% | 0 |
+| Gemini 3.8 Flash | 20/20 | 20/20 | 20/20 | 100.0% | 0 |
+| Gemini 4 Argon | 18/20 | 18/20 | 18/20 | 90.0% | 0 |
+| **Total** | **289/305** | **293/305** | **293/305** | **96.07%** | **5** |
+
+This replay uses each model’s most recent public confirmation batch before this upgrade. These answers informed development. We shuffled the inputs and withheld the labels from the scorer. No new 18-model blind test is implied. Auto rejected 30/30 archived Claude responses, matching AGY. In a separate 450-answer GPT replay, Auto rejected one additional GPT-6.2 Sol answer.
+
+**Unknown siblings remain difficult.** After excluding Carbon and refitting the six remaining Gemini profiles, the system still accepted 20/20 of the recent archived Carbon responses as another model. Do not extrapolate from Claude rejection to all unknown routes.
+
+We thank [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent, reproducible number fingerprinting work, [TraceAGY](https://github.com/wangchao0708/Trace_AGY) for the Gemini scorer and data, and [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) for the brand preference research. [Reuse and licensing](third_party/NOTICE.md) · [Gemini archive](docs/antigravity.en.md) · [Codex archive](docs/pairs48.md)
+
+## Earlier release · GPT-6.3 Astra blind test, 2026-12-13
 
 **GPT-6.3 Astra scored 15/15** and met the pre-set 14/15 minimum. We froze the prompt, model and decision rules before collecting 15 fresh sessions per requested route. Across the eleven routes there were **161/165 correct (97.6%)**, 4 wrong labels, 0 unknowns and 0 failed calls. Every attempt counts.
 
@@ -171,7 +214,7 @@ selection with the fingerprint prediction and returns “Fingerprint consistent,
 consistency screen. Capability loss still requires the separate canary evaluation and
 cannot be concluded from one fingerprint mismatch alone.
 
-The default is the current Codex profile. Use the historical profile for GPT-5.5
+Auto is selected initially. Choose Codex to access older profiles. Use the historical profile for GPT-5.5
 or to reproduce v0.3.0. [Web workflow](docs/site.en.md)
 
 ## Extensions built on ModelTrace
@@ -270,16 +313,20 @@ registered-distractor check, not true OOD evidence. See
 
 ## Identify offline and use the historical Python CLI
 
-Choose the Node.js 22 command for the platform that generated the answer. Both entry points use the same platform-specific scorers as the website.
+Use Node.js 22 for offline scoring. Auto and the manual profiles use the website classifiers.
 
 ```sh
+# Auto
+node scripts/identify_mixed.mjs answer.json
+node scripts/test_mixed48.mjs
+
 # Codex
-node scripts/identify_pairs48.mjs codex-answer.json
+node scripts/identify_mixed.mjs --platform codex codex-answer.json
 node scripts/test_astra63.mjs
 node scripts/test_pairs48.mjs
 
 # Antigravity
-node scripts/identify_antigravity.mjs gemini-answer.json
+node scripts/identify_mixed.mjs --platform antigravity gemini-answer.json
 node scripts/test_antigravity.mjs
 ```
 

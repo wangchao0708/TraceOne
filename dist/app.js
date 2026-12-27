@@ -8,7 +8,9 @@ import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
 import { identifyCodexOnline } from "./pairs48.js";
 import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
 import { PUBLIC_SAMPLES } from "./public-samples.js";
-import { ANTIGRAVITY_MODEL_NAMES, ANTIGRAVITY_SAMPLES, identifyAntigravity } from "./antigravity.js";
+import { ANTIGRAVITY_MODEL_NAMES, ANTIGRAVITY_SAMPLES } from "./antigravity.js";
+
+import { identifyMixedOnline, identifyGeminiOnline } from "./mixed48.js";
 
 const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
@@ -283,46 +285,78 @@ const antigravityCopy = {
     ...copy.zh,
     copyTitle: "发送给 Antigravity 中的 Gemini 模型",
     degradationCopyTitle: "发送给你在 Antigravity 使用的模型",
-    routeNotice: "支持 7 款 Gemini。本轮在 Antigravity CLI 用 Low 测试 4 款，正确 70/80，含 5 次调用失败。Helium 正确 18/20，两次调用失败。其余 3 款保留历史参考。",
+    routeNotice: "支持 7 款 Gemini。4 款 Low 档的同批历史回放，旧版正确 70/80，当前版正确 74/80，均含 5 次调用失败。其余 3 款保留历史参考。",
     modelSimilarityNote: "历史回放中，30 条 Claude 样本全部返回未知。原项目报告的 Carbon 留出试验中，20 条未登记的 Carbon 回答有 17 条被误接纳。同族近邻和思考档位变化仍会影响判断。",
     modelSimilaritySource: "Gemini 数据与验证说明",
     pairsRanking: "结合数字与品牌偏好，对七款已登记的 Gemini 模型排序，并检查支持分数。",
     pairsEmpty: "粘贴 Antigravity 中的完整回答，查看 Gemini 指纹与格式检查结果。",
     expectedModelLabel: "你在 Antigravity 使用的模型",
     candidates: "Gemini 候选路由",
-    carbonOverlapWarning: "本轮有 4 份 Carbon 回答被判为 Argon。两者指纹容易混淆，单次结果无法确认模型切换或能力下降。",
+    carbonOverlapWarning: "Carbon 和 Argon 的行为指纹容易混淆，单次结果无法确认模型切换或能力下降。",
     unsupportedPairsHint: "请记录当前 Gemini 路由、思考档位和支持分数，以便复核。",
   },
   en: {
     ...copy.en,
     copyTitle: "Send it to the Gemini model in Antigravity",
     degradationCopyTitle: "Send it to the model you use in Antigravity",
-    routeNotice: "7 Gemini models. On Antigravity CLI at Low, 4 models scored 70/80 including 5 failed calls. Helium scored 18/20 with two failed calls. Three models use archived references.",
+    routeNotice: "Seven Gemini models. On the same four-model Low replay, the release scored 70/80 and the new version scored 74/80. Both include five failed calls. Three models use older references.",
     modelSimilarityNote: "All 30 archived Claude samples returned unknown. TraceAGY reports 17 false accepts among 20 Carbon responses when Carbon was held out. Closely related routes and changes in thinking level can affect the result.",
     modelSimilaritySource: "Gemini data and validation",
     pairsRanking: "Rank the seven enrolled Gemini routes by their number and brand choices, then check the support score.",
     pairsEmpty: "Paste the complete Antigravity response to see its Gemini fingerprint and format checks.",
     expectedModelLabel: "Model you use in Antigravity",
     candidates: "Gemini candidates",
-    carbonOverlapWarning: "Four Carbon answers were classified as Argon in this test. Their fingerprints overlap. A single mismatch cannot establish a model switch or loss of capability.",
+    carbonOverlapWarning: "Carbon and Argon have overlapping fingerprints. A single mismatch cannot establish a model switch or loss of capability.",
     unsupportedPairsHint: "Keep the Gemini route, thinking level and support score for review.",
   },
 };
 
+const automaticCopy = {
+  zh: {
+    ...copy.zh,
+    autoOption: "自动识别 · 18 款",
+    copyTitle: "发送给需要检测的模型",
+    pairsRanking: "先判断回答更符合哪组参考数据，再识别具体型号。证据不足时保留未知。",
+    routeNotice: "一问 48 对，覆盖 11 款 GPT 和 7 款 Gemini。历史混合回放中，旧版手动选择正确平台时为 289/305，自动识别为 293/305，均含 5 次调用失败。",
+    modelSimilarityNote: "平台名称表示回答更接近哪一组参考数据，无法证明实际使用的客户端。不同推理档位或模型更新可能改变结果。",
+    modelSimilaritySource: "项目与验证说明",
+    pairsEmpty: "粘贴一次完整回答，查看推测的平台和型号。",
+    candidates: antigravityCopy.zh.candidates,
+    carbonOverlapWarning: antigravityCopy.zh.carbonOverlapWarning,
+    pairsUnsupported: "证据不足，无法可靠判断平台和型号。",
+  },
+  en: {
+    ...copy.en,
+    autoOption: "Auto · 18 models",
+    copyTitle: "Send to the model you want to check",
+    pairsRanking: "Compare the response with both platform profiles, then identify the model when the evidence is sufficient.",
+    routeNotice: "One question covers 11 GPT and 7 Gemini models. The mixed historical replay scored 289/305 with the previous manual profiles and 293/305 in Auto. Both include five failed calls.",
+    modelSimilarityNote: "The predicted platform indicates which reference group the answer resembles. Actual clients, model versions and reasoning levels can vary.",
+    modelSimilaritySource: "Project and evaluation",
+    pairsEmpty: "Paste one complete answer to see the estimated platform and model.",
+    candidates: antigravityCopy.en.candidates,
+    carbonOverlapWarning: antigravityCopy.en.carbonOverlapWarning,
+    pairsUnsupported: "Insufficient evidence to identify the platform and model.",
+  },
+};
+const automaticSamples = PUBLIC_SAMPLES.flatMap((sample, i) =>
+  ANTIGRAVITY_SAMPLES[i] ? [sample, ANTIGRAVITY_SAMPLES[i]] : [sample]);
+const platformNames = {codex: "Codex", antigravity: "Antigravity"};
 let platform = "codex";
 const platformDrafts = new Map();
 let sampleIndex = 0;
 let loadedSample = null;
-let language = "zh";
+let language = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "zh";
 let lastResult = null;
 let activeAnalysis = null;
 let mode = "identity";
 
 function currentCopy() {
-  return (platform === "antigravity" ? antigravityCopy : copy)[language];
+  return ({auto: automaticCopy, antigravity: antigravityCopy, codex: copy})[platform][language];
 }
 
 function currentSamples() {
+  if (platform === "auto") return automaticSamples;
   return platform === "antigravity" ? ANTIGRAVITY_SAMPLES : PUBLIC_SAMPLES;
 }
 
@@ -339,11 +373,13 @@ function switchPlatform(nextPlatform) {
   platform = nextPlatform;
   document.documentElement.dataset.platform = platform;
   const draft = platformDrafts.get(platform);
-  const isAntigravity = platform === "antigravity";
-  profileSelect.value = isAntigravity ? "pairs48" : draft?.profile ?? "pairs48";
-  profileField.hidden = isAntigravity;
+  const pairsOnly = platform !== "codex";
+  profileSelect.value = pairsOnly ? "pairs48" : draft?.profile ?? "pairs48";
+  profileField.hidden = pairsOnly;
   expectedModelSelect.replaceChildren(new Option(currentCopy().expectedModelPlaceholder, ""));
-  for (const [id, name] of Object.entries(isAntigravity ? ANTIGRAVITY_MODEL_NAMES : CODEX_MODEL_NAMES)) {
+  const names = {codex: CODEX_MODEL_NAMES, antigravity: ANTIGRAVITY_MODEL_NAMES, auto: MODEL_DISPLAY_NAMES};
+  for (const [id, name] of Object.entries(names[platform])) {
+    if (platform === "auto" && id === "gpt-5.5") continue;
     expectedModelSelect.add(new Option(name, id));
   }
   expectedModelSelect.value = draft?.expected ?? "";
@@ -395,7 +431,10 @@ function setLanguage(nextLanguage) {
   languageButton.textContent = t.languageButton;
   languageButton.setAttribute("aria-label", t.languageLabel);
   setText("platformLabel", t.platformLabel);
+  platformSelect.options[0].textContent = automaticCopy[language].autoOption;
   setText("methodNav", t.methodNav);
+  setText("pelicanLabel", language === "zh" ? "鹈鹕测智" : "Pelican ride");
+  document.querySelector("#pelicanNav").href = language === "zh" ? "./pelican.html" : "./pelican.html?lang=en";
   setText("brandStudy", t.brandStudy);
   setText("aboutNav", t.aboutNav);
   modeSwitch.setAttribute("aria-label", t.modeLabel);
@@ -420,7 +459,7 @@ function setLanguage(nextLanguage) {
   setText("modelSimilaritySource", t.modelSimilaritySource);
   similaritySource.href = platform === "antigravity"
     ? `https://github.com/wangchao0708/TraceOne/blob/main/docs/antigravity${language === "en" ? ".en" : ""}.md`
-    : codexSimilarityUrl;
+    : platform === "auto" ? "https://github.com/wangchao0708/TraceOne" : codexSimilarityUrl;
   setText("copyKicker", t.copyKicker);
   copyButton.textContent = t.copyButton;
   setText("expandPrompt", t.expandPrompt);
@@ -575,7 +614,8 @@ function resultPresentation(result) {
     <span class="comparison-arrow" aria-hidden="true">→</span>
     <div><span>${t.predictedModel}</span><strong>${predictedName}</strong></div>
   </div>`;
-  const closelyRelated = platform === "antigravity"
+  const gemini = result.label?.startsWith("gemini-");
+  const closelyRelated = gemini
     ? ["gemini-4-carbon-low", "gemini-pro-orchestrator-argon"]
     : ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra"];
   const ambiguousPair = expected !== result.label
@@ -588,7 +628,7 @@ function resultPresentation(result) {
       pillText: t.degradationUnknown,
       title: t.degradationUnknown,
       comparison,
-      warning: ambiguousPair && platform === "antigravity"
+      warning: ambiguousPair && gemini
         ? t.carbonOverlapWarning : t.degradationWarning + overlapWarning,
     };
   }
@@ -606,6 +646,8 @@ function renderPairsResult(result) {
   const t = currentCopy();
   const view = resultPresentation(result);
   const payload = result.pairs;
+  const source = platform === "auto" && payload.platform ? platformNames[payload.platform] : "";
+  const hasContrast = payload.path === "carbon_argon";
   const score = Number.isFinite(payload.support)
     ? `${formatNumber(payload.support, 3)} / ${formatNumber(payload.threshold, 3)}` : "—";
   const detail = result.status === "identified" ? (payload.valid ? "" : t.pairsPartial)
@@ -616,14 +658,15 @@ function renderPairsResult(result) {
   resultPanel.innerHTML = `<div class="result-content">
     <div class="verdict-topline"><span class="status-pill${view.pillClass}">${view.pillText}</span>
       <span class="privacy-label">${t.local}</span></div>
-    <p class="step-kicker result-kicker">${t.resultKicker}</p>
+    <p class="step-kicker result-kicker">${t.resultKicker}${source ? " · " + source : ""}</p>
     <h2 class="model-name">${view.title}</h2>
     ${view.comparison}
     <div class="metrics-grid">
       <div class="metric"><span>${t.pairsFormat}</span><strong>${payload.used} / 48</strong></div>
-      <div class="metric"><span>${t.pairsSupport}</span><strong>${score}</strong></div>
+      <div class="metric"><span>${hasContrast ? (language === "zh" ? "复核依据" : "Cross-check") : t.pairsSupport}</span>
+        <strong>${hasContrast ? (language === "zh" ? "数字与品牌" : "Pairs") : score}</strong></div>
     </div>
-    ${platform === "antigravity" ? geminiRanking(payload, t) : ""}
+    ${payload.routes ? geminiRanking(payload, t) : ""}
     ${detail ? `<div class="error-detail">${detail}${hint ? `<p>${hint}</p>` : ""}</div>` : ""}
     <p class="result-warning">${view.warning}</p>
     <div class="result-actions"><button class="reset-button" id="resetButton" type="button">${t.reset}</button></div>
@@ -699,8 +742,8 @@ async function runAnalysis(responseText) {
     const profile = profileSelect.value;
     let result;
     if (profile === "pairs48") {
-      const pairs = platform === "antigravity"
-        ? await identifyAntigravity(responseText)
+      const pairs = platform === "auto" ? await identifyMixedOnline(responseText)
+        : platform === "antigravity" ? await identifyGeminiOnline(responseText)
         : await identifyCodexOnline(responseText);
       result = {pairs, status: pairs.label ? "identified" : "unknown", label: pairs.label};
     } else {
@@ -894,6 +937,7 @@ function registerWebMCP() {
       const result = await runAnalysis(input.response);
       return {
         ...selected,
+        ...(selected.platform === "auto" ? {predictedPlatform: result.pairs.platform} : {}),
         status: result.status,
         label: result.label,
         ...(result.pairs
@@ -904,5 +948,6 @@ function registerWebMCP() {
   });
 }
 
-setLanguage("zh");
+platformSelect.value = "auto";
+switchPlatform("auto");
 registerWebMCP();

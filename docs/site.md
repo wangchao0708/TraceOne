@@ -6,13 +6,11 @@
 
 ## 当前网页
 
-原版 A「光谱」采用深色背景和薄荷绿按钮。在左上角选择生成回答的平台。Codex 默认配置涵盖十一条 GPT 路由，Antigravity 涵盖七条 Gemini 路由，各自使用独立的参考库。复制完整问题，向待测模型提问一次，再把返回的 48 对数字与品牌粘贴到页面。问题可展开阅读，折叠时也能复制全文。[48 对方法与盲测](pairs48.md)
+首次打开默认自动识别平台。将同一份 48 对回答与 11 款 GPT 和 7 款 Gemini 的特征比对。左上角可手动选择 Codex 或 Antigravity，只在对应库中判定。预期型号只用于预测后的核对。[自动识别与验证](mixed48.md)
 
-Codex 样本卡从 GPT-6.3 Astra 开始，切换到 Antigravity 后，第一份样本是 Gemini Helium，可左右浏览全部七款 Gemini。每款模型各有一份公开确认回答。点击左、右箭头或在卡片上左右滑动即可浏览，卡片中间显示当前模型名。点击「载入样本」，再点击「分析响应」，即可查看识别结果。试用「降智线索」时，选择卡片中的模型并点击「检查一致性」。[GPT-6.3 Astra 回放](../data/public/confirmation-astra63-v1.jsonl) · [此前十款样本集](../data/public/confirmation-pairs48-v1.jsonl) · [Gemini 样本集与方法](antigravity.md)
+样本卡每款各一份回答。用左右箭头浏览，点击「载入样本」再分析。切换平台时分别保留输入。历史 315 数字配置只在 Codex 下可选。较新的 Gemini 以 Low 为参考。Flash-Lite、Flash 和 Argon 只有归档结果。
 
-GPT-6.3 Astra 在默认的 48 对配置下支持两种模式。旧版 315 数字配置没有该型号的参考数据。指纹异常本身不能证明推理能力下降。
-
-Gemini Helium 的参考回答来自 Antigravity CLI 的 Low 档位。Medium、High、XHigh 暂无独立盲测。Flash-Lite、Flash 和 Argon 保留历史参考，本轮 CLI 未列出这三款。
+[鹈鹕测智](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html) 独立展示模型生成的 SVG 动画，和指纹检测不共用回答，也不改变模型判定。
 
 ## 历史 315 数字配置
 

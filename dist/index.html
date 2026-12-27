@@ -11,7 +11,7 @@
     />
     <meta
       name="description"
-      content="TraceOne 面向 Codex 和 Google Antigravity，通过一问 48 对识别 GPT 与 Gemini 的行为指纹。模型溯源与指纹一致性检查均在浏览器本地完成。"
+      content="TraceOne 默认自动识别平台。用一问 48 对在浏览器本地对比 18 款 GPT 与 Gemini 指纹，也可手动选择 Codex 或 Antigravity。"
     />
     <title>TraceOne — 一次响应，识别模型行为指纹</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -27,12 +27,14 @@
         <span class="sr-only" id="platformLabel">检测平台</span>
         <span class="select-shell">
           <select id="platformSelect">
-            <option value="codex" selected>Codex · GPT</option>
+            <option value="auto" selected>自动识别 · 18 款</option>
+            <option value="codex">Codex · GPT</option>
             <option value="antigravity">Antigravity · Gemini</option>
           </select>
         </span>
       </label>
       <nav class="nav-links" aria-label="页面导航">
+        <a id="pelicanNav" href="./pelican.html"><svg viewBox="0 0 28 20" width="23" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="14" r="4.5"/><circle cx="22" cy="14" r="4.5"/><path d="M6 14l5-8 3 8H6m8 0 5-8h-8m11 8L18 3h3M9 3h4"/></svg><span id="pelicanLabel">鹈鹕测智</span></a>
         <a id="methodNav" href="#method">方法</a>
         <a id="aboutNav" href="#about">关于</a>
         <button class="language-button" type="button" aria-label="切换到英文">EN</button>

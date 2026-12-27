@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2pvIqfgEuS/Q2Qcj6umU8b3pP+ZOIYUQ8JwPfZBrwOM=' 'sha256-fFf0dxmHrlGiVUiqRQynKxzZRzt+W//V2M5ZP8pkcbw=' 'sha256-T8uXGXN5v7g6D9hKgFPtaaY3bgpzfQ7XRNum58Jang0=' 'sha256-Uc6XNORRzCKc6hI0eK1UQ5UzMXVR6SKzaBfVjTsNfc4=' 'sha256-cjN/wku/6yg0R/m2wKsfyKQft5h8RIBY713+sDoSJhA=' 'sha256-y1WW7ZCx5PDUyI7n2/j8J9RbDu4J8T1RsRuqm5kJpVk=' 'sha256-s1aWNEtabcduHnsZJD7IMCxIhnG0zNYwL4vO4qImngU=' 'sha256-xQ9bdkP2l4m7MBxUvQgg1quzv6Kguhnq9lvLZgDlUcE='; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>鹈鹕测智 · TraceOne</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./pelican.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <a class="wordmark" href="./"><span class="mark" aria-hidden="true"></span>TraceOne</a>
+    <nav class="nav-links">
+      <a id="home" href="./">模型识别</a>
+      <a aria-current="page" id="here" href="./pelican.html">鹈鹕测智</a>
+      <button type="button" class="language-button" id="language">EN</button>
+    </nav>
+  </header>
+  <main class="workbench">
+    <section class="hero">
+      <div>
+        <h1 id="title">鹈鹕测智</h1>
+        <p id="intro">同一道题，看看不同模型怎么让鹈鹕骑起来。</p>
+      </div>
+      <div class="controls">
+        <button id="replay" class="control" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg>
+          <span id="replayText">同时重播</span>
+        </button>
+        <button id="blind" class="control" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+          <span id="blindText">盲看一组</span>
+        </button>
+        <button id="shuffle" class="control mint" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-4c2-3 3-4 5-4h2m-3-3 3 3-3 3"/></svg>
+          <span id="shuffleText">换一组</span>
+        </button>
+      </div>
+    </section>
+    <p id="status" role="status">正在载入作品…</p>
+    <div class="stages" id="stages"></div>
+    <template id="card">
+      <article class="work">
+        <div class="model-row">
+          <span class="letter"></span>
+          <label class="select-shell"><span class="sr-only"></span><select></select></label>
+          <strong class="hidden-name" hidden></strong>
+          <button class="zoom control">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          </button>
+        </div>
+        <div class="canvas"><iframe sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+        <div class="caption"><span class="source"></span><button class="download"></button></div>
+      </article>
+    </template>
+    <section class="prompt">
+      <div><h2 id="questionTitle">生成原题</h2><p lang="zh-CN" id="question"></p></div>
+      <button class="control" id="copy" disabled>复制原题</button>
+    </section>
+    <div class="notes-row">
+      <p id="hint"></p>
+      <details><summary id="coverage"></summary><p id="info"></p><p id="missing"></p></details>
+    </div>
+  </main>
+  <dialog id="viewer">
+    <div class="model-row"><strong id="largeTitle"></strong><button id="close" class="control">关闭</button></div>
+    <div class="canvas"><iframe sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+  </dialog>
+  <script type="module" src="./pelican.js"></script>
+</body>
+</html>
