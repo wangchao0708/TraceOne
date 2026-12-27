@@ -236,9 +236,44 @@ footer { max-width: 1180px; margin: 0 auto; padding: 30px 24px 42px; border-top:
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
 
-#pelicanNav { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; color: var(--accent); background: var(--soft); border: 1px solid #87e5c63b; border-radius: 8px; font-weight: 640; }
-#pelicanNav:hover { color: var(--accent-hover); border-color: var(--accent); text-decoration: none; }
-@media (max-width: 680px) {
+
+#pelicanNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 2px 18px 2px 9px;
+  background: linear-gradient(110deg, #b5f783, #78e8d1, #b5f783);
+  background-size: 220% 100%;
+  color: #10252b;
+  border: 1px solid #a3ffca;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #7eefbf32;
+  font-weight: 650;
+  font-size: 1rem;
+  transition: transform .2s;
+}
+#pelicanNav:hover { transform: translateY(-2px); color: #081b24; text-decoration: none; }
+@keyframes tide { 50% { background-position: 100% 50%; } }
+@keyframes lean { 50% { transform: translateX(2px) rotate(-4deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  #pelicanNav { animation: tide 6s ease-in-out infinite; }
+  #pelicanNav img { transform-origin: 55% 86%; animation: lean 2s ease-in-out infinite; }
+}
+@media (max-width: 720px) {
   .site-nav:has(#pelicanNav) .nav-links { flex-basis: 100%; justify-content: space-between; gap: 8px; }
   .site-nav:has(#pelicanNav) .platform-control { margin-inline-start: auto; }
+  html:has(#pelicanNav) { scroll-padding-top: 135px; }
+}
+@media (max-width: 405px) {
+  #pelicanNav { padding-right: 11px; gap: 5px; }
+  #pelicanNav img { width: 39px; }
+}
+@media (max-width: 360px) {
+  .site-nav:has(#pelicanNav) { padding-inline: 12px; column-gap: 6px; }
+  .site-nav:has(#pelicanNav) .wordmark { font-size: 1rem; gap: 6px; }
+  .site-nav:has(#pelicanNav) .platform-control select { font-size: .8125rem; max-width: 53vw; }
+  .site-nav:has(#pelicanNav) .nav-links { font-size: .8125rem; }
+  html[lang="zh-CN"] .intro h1 { font-size: 9.6vw; }
+  .intro-copy { text-wrap: balance; }
 }

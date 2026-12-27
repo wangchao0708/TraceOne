@@ -1,26 +1,34 @@
 # 鹈鹕测智 / Pelican ride
 
-[观看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html) · [Open comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)
+[作品墙](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html) · [双屏对照](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare) · [English](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)
 
 > 创建一个 HTML，内容是 SVG 绘制一个鹈鹕骑自行车的 2D 动画，你不需要任何测试，不要有任何限制
 
 ## 看什么
 
-对比自行车轮子和路面的相对运动、脚蹼与踏板的连接，以及车架、翅膀与身体的遮挡关系。点击「盲看一组」随机抽出两份不同作品，揭晓时保留当前播放进度。「同时重播」会重新加载两份页面。每种型号只展示一份原作，没有自动打分，也不会影响模型识别或一致性检查。
+同一道题生成了 58 份可展示的动画，覆盖 14/18 款模型。点开一幅作品，可以观察脚蹼有没有踩在踏板上、车轮和路面是否同步、翅膀和车架的遮挡关系是否合理。
+
+- Codex 的 11 款模型默认显示 Low。用左右箭头在 Low、Medium、High、XHigh、Max 之间循环切换。每款每档各一份，合计 55 份。未调用 Ultra。
+- Gemini 收录 3 款的 Low 原作。暂缺 Gemini 4 Argon、Gemini 4 Carbon、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite。
+- 双屏可以选同一款模型的两个不同档位，或对比不同模型。「盲看一组」随机抽取两款不同模型的 Low 原作，揭晓时保持播放进度。「同时重播」会重新加载两份页面。
 
 ## 来源和限制
 
-两端采用相同的中文提示、独立空目录、Low 档位和现有订阅。Codex 使用 codex-cli 0.180.0-alpha.5.1，Antigravity 使用 agy 1.6.4。型号指请求时指定的路由。客户端系统提示和可用工具不同，生成有随机性。单份作品无法代表某个模型的稳定能力。
+每份原作均在独立的空目录中使用现有订阅生成。Codex 使用 codex-cli 0.180.0-alpha.5.1，Antigravity 使用 agy 1.6.4。型号和推理强度来自客户端请求设置。它们不能证明后端运行的具体权重或实际推理量。不同客户端的系统提示、工具和随机性也会影响表现。
 
-共收录 14/18 份，未收录的型号为 Gemini 4 Argon、Gemini 4 Carbon、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite。旧 Gemini Flash-Lite、Flash 和 Argon 在当前客户端无法调用。Carbon 第一次未取得列目录的命令权限，第二次遇到额度限制，均未取得原作。
+每个型号与档位各展示一份通过离线检查的原作，模型画错的细节也原样保留。只在生成失败、记录不完整或无法独立离线展示时重试。GPT-6 Astra 的 Medium 首份作品引用了外部字体，改用同题重采的离线原作。GPT-6.2 Astra 的 Max 首次调用超时，未获得完整的会话记录，因此重新采集。Carbon 的采集遇到命令权限、订阅额度和会话超时问题，暂未取得可验证的原作。Flash-Lite、Flash 和 Argon 在采集时无法调用。单份作品无法代表稳定能力。该功能独立于 [48 对指纹识别](mixed48.md)，不评分，也不作为降智证据。
 
-[原作集合](../dist/pelicans.json)保留提示、请求型号、原始 HTML 及 SHA-256。下载内容与模型写出的 HTML 一致。页面在隔离的 iframe 中显示作品，仅对显示副本添加内容安全策略并缩放视窗，不修改绘图或动作。代码由各模型生成，下载后可先查阅源码。此功能独立于 [48 对指纹](mixed48.md)。
+[作品数据](../dist/pelicans.json)的 `items` 保存 Low 原作和模型信息，`variants` 按型号和档位保存额外的原作。`attempts` 记录该组合的尝试次数。页面在隔离的 iframe 中以统一的 1152 × 792 窗口展示作品，按需等比缩放，限制联网和脚本。下载保留原始 HTML 内容，运行前可先查看代码。
 
 ## English
 
-The gallery uses one Chinese prompt per requested route in separate empty working directories at Low. It preserves the original HTML, including visual mistakes. Generated output can vary across runs and clients. Compare wheel motion, pedal contact and occlusion. Blind mode randomizes two distinct works and hides their labels until reveal. The controls do not score intelligence or change any fingerprint decision.
+The gallery contains 58 originals from 14 of 18 models. Every work uses the Chinese prompt above, in a separate empty directory. The label records the requested reasoning effort. It does not establish how much reasoning actually occurred.
 
-We obtained 14 of 18 originals. Flash-Lite, Flash and Argon were unavailable. Carbon returned no artwork after a command permission failure and a subscription quota error. The catalog contains model names, client versions, the prompt, source text and SHA-256 digests. The viewer isolates each work and applies a restrictive content policy to the display copy. Downloads contain the original generated HTML.
+The 11 Codex models start at Low. Use the arrows to cycle through Low, Medium, High, XHigh and Max. There is one example per model per setting. Ultra was excluded. We have Low originals from 3 Gemini models. Carbon encountered a permission failure, a quota limit and a timeout. Three earlier Gemini models were unavailable. GPT-6 Astra at Medium was retried because the first file referenced an external font. The first GPT-6.2 Astra run at Max timed out without a complete session record and was repeated.
+
+Choose two different efforts of a single model for a side-by-side comparison. Blind mode draws two different models at Low, hiding both names and efforts until reveal. The examples preserve visual mistakes. Client instructions, tools and sampling can affect the result. One sample cannot measure general ability or establish degradation.
+
+The catalog stores Low originals in `items` and additional settings in `variants`. Each record retains its original HTML, version, requested effort, attempt count and SHA-256 digest. The viewer scales a 1152 × 792 viewport. Only the sandboxed display copy receives a restrictive content policy. Downloads contain the original HTML. Review generated code before running it locally.
 
 ```sh
 node scripts/test_pelicans.mjs

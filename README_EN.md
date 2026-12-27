@@ -10,9 +10,9 @@
 
 **Auto is the default.** Ask once for 48 number–brand pairs. TraceOne estimates the closest platform and model among 11 GPT and 7 Gemini profiles. You can still select Codex or Antigravity. Scoring stays in the browser, and the expected model only enters the subsequent consistency check. A fingerprint cannot verify the actual client, model weights or a loss of ability.
 
-**[Pelican comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)** lets you compare two animated SVG rides, hide the model names, replay and download the originals. Each example uses the same Chinese prompt. The gallery is separate from the classifier and carries no intelligence score.
+**[Pelican comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)** groups animated SVGs by Codex and Gemini. Enlarge a work or use the arrows to change reasoning effort for the same model. [Compare two efforts](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#compare), try a blind pair or download the originals. This visual comparison is separate from the classifier and carries no intelligence score.
 
-Gallery coverage is 14/18. Carbon hit a subscription limit. Flash-Lite, Flash and Argon were unavailable. [Prompt and provenance](docs/pelicans.md)
+Gallery coverage is 14/18 models with 58 original animations. Carbon is pending. Three older Gemini models were unavailable. [Prompt and provenance](docs/pelicans.md)
 
 ## Independent blind tests
 

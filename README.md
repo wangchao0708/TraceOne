@@ -10,9 +10,9 @@
 
 **默认自动识别平台。** 提问一次，粘贴 48 对数字与品牌，TraceOne 会在 11 款 GPT 和 7 款 Gemini 中识别最接近的平台与型号。也可手动选择 Codex 或 Antigravity。评分在浏览器本地完成，预期型号只用于核对结果。指纹无法证明真实客户端、权重身份或能力下降。
 
-**[鹈鹕测智 · 并排看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html)**　同一道中文题，比较两个模型生成的 SVG 动画。可以隐藏型号、重新播放、下载原作。这个对照实验独立于指纹识别，不给模型打智力分。
+**[鹈鹕测智 · 观看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html)**　同一道中文题，按 Codex 和 Gemini 分区看作品。点击可放大，用左右箭头切换同一模型的推理强度。也可[双屏对照](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare)不同档位、盲看两款模型或下载原作。动画不参与指纹识别，也不用于给模型打分。
 
-已收录 14/18 款原作。Carbon 本次遇到订阅额度限制，Flash-Lite、Flash 和 Argon 已无法调用。[原题与来源](docs/pelicans.md)
+已收录 14/18 款模型的 58 份原作。Carbon 原作待补录，另三款旧 Gemini 暂时无法调用。[原题与来源](docs/pelicans.md)
 
 ## 全新盲测
 

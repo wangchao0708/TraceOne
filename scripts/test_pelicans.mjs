@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import {Script} from "node:vm";
 import {PUBLIC_SAMPLES} from "../dist/public-samples.js";
 import {ANTIGRAVITY_MODEL_NAMES} from "../dist/antigravity.js";
+import {EFFORTS, groupOriginals, pickEffort, stepEffort} from "../dist/pelican-models.js";
 
 const read = path => readFileSync(new URL("../dist/" + path, import.meta.url), "utf8");
 const hash = (s, encoding = "hex") => createHash("sha256").update(s).digest(encoding);
@@ -13,26 +14,66 @@ assert.equal(gallery.prompt, "创建一个 HTML，内容是 SVG 绘制一个鹈�
 assert.equal(hash(gallery.prompt), gallery.promptSHA256);
 const routes = new Set([...PUBLIC_SAMPLES.map(item => item.model), ...Object.keys(ANTIGRAVITY_MODEL_NAMES)]);
 assert.equal(gallery.items.length + gallery.missing.length, routes.size);
-assert.equal(new Set(gallery.items.map(w => w.sha256)).size, gallery.items.length);
 assert(read("index.html").includes('href="./pelican.html"'));
+assert(read("index.html").includes('src="./pelican-rider.svg"'));
+assert(read("pelican-rider.svg").includes("@keyframes"));
+for (const id of ["codex", "gemini", "effort", "compare", "tile", "viewer"]) assert(page.includes('id="' + id + '"'));
 assert.equal((page.match(/sandbox="allow-scripts"/g) ?? []).length, 2);
 assert(!page.includes("allow-same-origin"));
 assert(!page.includes("unsafe-eval"));
 assert(read("pelican.js").includes("childPolicy"));
 for (const item of gallery.items) {
   assert(routes.delete(item.id), "Unknown or repeated model " + item.id);
-  assert.equal(hash(item.source), item.sha256, item.id);
   assert.equal(item.effort, "low");
   assert.equal(item.client, item.id.startsWith("gpt-") ? "Codex" : "Antigravity");
   if (item.client === "Antigravity") assert.equal(item.name, ANTIGRAVITY_MODEL_NAMES[item.id]);
-  assert.match(item.source, /<svg\b/i);
-  assert.match(item.source, /requestAnimationFrame|@keyframes|<animate/i);
-  assert.doesNotMatch(item.source, /https?:\/\/(?!www\.w3\.org\/)|\/Users\/|\bfetch\s*\(|XMLHttpRequest|<iframe|<embed|<object|<foreignObject|\s(?:src|on\w+)\s*=/i);
-  for (const [, script] of item.source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/ig)) {
-    const digest = hash(script.replace(/\r\n/g, "\n"), "base64");
-    assert(page.includes("'sha256-" + digest + "'"), "CSP mismatch for " + item.name);
-    new Script(script, {filename: item.id + ".js"});
-  }
 }
 assert.deepEqual([...routes].map(m => ANTIGRAVITY_MODEL_NAMES[m]).sort(), [...gallery.missing].sort());
-console.log("Verified animated HTML files", gallery.items.length, "missing", gallery.missing);
+const levels = ["low", "medium", "high", "xhigh", "max"];
+assert.deepEqual(Object.keys(EFFORTS), levels);
+const models = groupOriginals(gallery);
+const originals = models.flatMap(g => g.works);
+assert.equal(new Set(originals.map(w => w.sha256)).size, originals.length);
+const scripts = new Set();
+for (const item of originals) {
+  assert.equal(hash(item.source), item.sha256, item.id + " " + item.effort);
+  assert(item.version && Number.isInteger(item.attempts) && item.attempts > 0);
+  assert.match(item.source, /<svg\b/i);
+  assert.match(item.source, /requestAnimationFrame|@keyframes|<animate/i);
+  assert.doesNotMatch(item.source, /https?:\/\/(?!www\.w3\.org\/)|\/Users\/|\bfetch\s*\(|XMLHttpRequest|<iframe|<embed|<object|<foreignObject|\s(?:src|on\w+)\s*=|@import|\burl\((?!#)|\beval\(|postMessage|WebSocket|sendBeacon|<form\b/i);
+  for (const [, script] of item.source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/ig)) {
+    const digest = hash(script.replace(/\r\n/g, "\n"), "base64");
+    scripts.add("'sha256-" + digest + "'");
+    new Script(script, {filename: item.id + "-" + item.effort + ".js"});
+  }
+}
+assert.deepEqual(new Set(page.match(/'sha256-[A-Za-z0-9+/=]+'/g)), scripts);
+for (const group of models) {
+  const list = group.works;
+  const names = list.map(w => w.effort);
+  assert.deepEqual(names, group.client === "Codex" ? levels : ["low"], group.name);
+  for (const current of list) {
+    const next = stepEffort(group, current, 1);
+    assert.equal(stepEffort(group, next, -1), current);
+    assert.equal(pickEffort(group, current.effort), current);
+    if (list.length === 1) {
+      assert.equal(pickEffort(group, current.effort, current), undefined);
+    } else {
+      assert.notEqual(pickEffort(group, current.effort, current), current);
+      const remaining = new Set();
+      let work = next;
+      for (let i = 0; i < list.length - 1; i++) {
+        assert.notEqual(work, current);
+        remaining.add(work);
+        work = stepEffort(group, work, 1, current);
+      }
+      assert.equal(remaining.size, list.length - 1);
+      assert.equal(work, next);
+    }
+  }
+}
+const sample = gallery.variants[0];
+for (const invalid of [sample, {...sample, id:"unregistered"}, {...sample, effort:"ultra"}]) {
+  assert.throws(() => groupOriginals({...gallery, variants: [...gallery.variants, invalid]}));
+}
+console.log("Verified", originals.length, "originals from", models.length, "models. Missing", gallery.missing);
