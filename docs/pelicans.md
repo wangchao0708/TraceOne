@@ -6,7 +6,7 @@
 
 ## 看什么
 
-同一道题生成了 58 份可展示的动画，覆盖 14/18 款模型。作品墙顶部直接展示原题，可一键复制。列表用原作的静态画面做封面，鼠标悬停或键盘聚焦时只播放当前一幅。手机上点图即可放大播放。点开一幅作品，可以观察脚蹼有没有踩在踏板上、车轮和路面是否同步、翅膀和车架的遮挡关系是否合理。
+同一道题生成了 58 份可展示的动画，覆盖 14/18 款模型。作品墙顶部直接展示原题，可一键复制。列表直接展示原作的 SVG 动画。滚动时和离开视野后暂停预览，停下后自动播放可见作品。开启系统的减少动态效果选项时，预览默认暂停。点开一幅作品，可以观察脚蹼有没有踩在踏板上、车轮和路面是否同步、翅膀和车架的遮挡关系是否合理。
 
 - Codex 的 11 款模型默认显示 High。用左右箭头在 Low、Medium、High、XHigh、Max 之间循环切换。每款每档各一份，合计 55 份。未调用 Ultra。
 - Gemini 收录 3 款的 Low 原作。暂缺 Gemini 4 Argon、Gemini 4 Carbon、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite。
@@ -20,13 +20,13 @@
 
 [作品数据](../dist/pelicans.json)的 `items` 保存 Low 原作和模型信息，`variants` 按型号和档位保存额外的原作。`attempts` 记录该组合的尝试次数。页面在隔离的 iframe 中以统一的 1152 × 792 窗口展示作品，按需等比缩放，限制联网和脚本。下载保留原始 HTML 内容，运行前可先查看代码。
 
-### 更新封面
+### 更新预览
 
-新增或替换作品时，截取该作品 1152 × 792 窗口的完整画面，保存为 448 × 308 的 WebP，用原作的 SHA-256 命名。运行 `node scripts/sync_pelican_previews.mjs <封面目录>` 可按校验值复用其余图片。页面首先读取 `pelican-wall.json`，换档时才载入 `pelican-levels.json`，播放或下载时才读取 `pelicans.json`。
+更新作品或预览脚本后，运行 `node scripts/sync_pelican_previews.mjs` 同步默认档位和脚本校验值。首次打开时，`pelican-wall.json` 只包含各模型默认档位的完整作品和其他档位的索引。首次需要其他档位时才加载 `pelicans.json`。列表中，脚本驱动的动画最多每秒刷新 30 次，同时可见超过三幅时降至 24 次。放大和双屏对照保留原作的播放节奏。
 
 ## English
 
-The gallery contains 58 originals from 14 of 18 models. Every work uses the Chinese prompt above, in a separate empty directory. Copy the prompt directly from the gallery banner. The gallery initially shows still frames from the originals. Hover or focus a card to play just that work. On touchscreens, tap to open the animation. The label records the requested reasoning effort. It does not establish how much reasoning actually occurred.
+The gallery contains 58 originals from 14 of 18 models. Every work uses the Chinese prompt above, in a separate empty directory. Copy the prompt directly from the gallery banner. The gallery displays the original SVG animations. Previews pause during scrolling and off screen. When scrolling stops, visible previews resume. Reduced motion starts the gallery paused. The label records the requested reasoning effort. It does not establish how much reasoning actually occurred.
 
 The 11 Codex models start at High. Use the arrows to cycle through Low, Medium, High, XHigh and Max. There is one example per model per setting. Ultra was excluded. We have Low originals from 3 Gemini models. Carbon encountered a permission failure, a quota limit and a timeout. Three earlier Gemini models were unavailable. GPT-6 Astra at Medium was retried because the first file referenced an external font. The first GPT-6.2 Astra run at Max timed out without a complete session record and was repeated.
 
@@ -34,7 +34,7 @@ Choose two different efforts of a single model for a side-by-side comparison. Bl
 
 The catalog stores Low originals in `items` and additional settings in `variants`. Each record retains its original HTML, version, requested effort, attempt count and SHA-256 digest. The viewer scales a 1152 × 792 viewport. Only the sandboxed display copy receives a restrictive content policy. Downloads contain the original HTML. Review generated code before running it locally.
 
-For a new or changed original, capture the complete 1152 × 792 viewport as a 448 × 308 WebP named `<source-sha256>.webp`. Run `node scripts/sync_pelican_previews.mjs <cover-directory>` to refresh the gallery. It reuses existing covers by hash. The page loads the default covers first, additional covers on effort changes, and the original HTML on playback or download.
+After changing an original or the preview script, run `node scripts/sync_pelican_previews.mjs` to rebuild the default selection and script hashes. The gallery starts with the default works and an index of other efforts in `pelican-wall.json`. It loads `pelicans.json` on the first request for a different effort. The preview clock limits animation frame callbacks to 30 per second, or 24 with more than three visible works. Enlarged and side-by-side views keep the original timing.
 
 ```sh
 node scripts/test_pelicans.mjs

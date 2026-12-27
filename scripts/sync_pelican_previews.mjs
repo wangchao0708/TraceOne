@@ -1,31 +1,33 @@
-// Reuse existing covers by source hash. For new originals provide
-// <sha256>.webp stills of the sandboxed 1152 x 792 viewport at 448 x 308.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// Ship only default SVG documents on the first visit. Keep the canonical
+// collection and every downloaded byte independent of the gallery scheduler.
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
 import { groupOriginals } from "../dist/pelican-models.js";
+import { clockSource } from "../dist/pelican-preview.js";
 
 const dist = new URL("../dist/", import.meta.url);
-const read = file => JSON.parse(readFileSync(new URL(file, dist), "utf8"));
-const write = (file, obj) => writeFileSync(new URL(file, dist), JSON.stringify(obj) + "\n");
-const wall = "pelican-wall.json", levels = "pelican-levels.json";
-const catalogue = read("pelicans.json");
-const cached = {
-  ...(existsSync(new URL(wall, dist)) ? read(wall).posters : {}),
-  ...(existsSync(new URL(levels, dist)) ? read(levels) : {}),
-};
-const directory = process.argv[2];
-const posters = {}, extra = {};
-for (const group of groupOriginals(catalogue)) {
-  for (const work of group.works) {
-    const key = work.sha256;
-    const file = directory && join(directory, key + ".webp");
-    const url = file && existsSync(file)
-      ? "data:image/webp;base64," + readFileSync(file).toString("base64")
-      : cached[key];
-    if (!url) throw Error("Missing cover for " + work.id + " " + work.effort);
-    (work === group.defaultWork ? posters : extra)[key] = url;
-  }
+const read = name => readFileSync(new URL(name, dist), "utf8");
+const write = (name, text) => writeFileSync(new URL(name, dist), text);
+const catalog = JSON.parse(read("pelicans.json"));
+const initial = new Set(groupOriginals(catalog).map(group => group.defaultWork));
+function entry(work) {
+  if (initial.has(work)) return work;
+  const {source, ...metadata} = work;
+  return metadata;
 }
-const outline = ({source, ...info}) => info;
-write(wall, {...catalogue, items: catalogue.items.map(outline), variants: catalogue.variants.map(outline), posters});
-write(levels, extra);
+const wall = {...catalog, items: catalog.items.map(entry), variants: catalog.variants.map(entry)};
+write("pelican-wall.json", JSON.stringify(wall) + "\n");
+
+const hashes = new Set();
+function allow(script) {
+  const digest = createHash("sha256").update(script.replace(/\r\n/g, "\n")).digest("base64");
+  hashes.add("'sha256-" + digest + "'");
+}
+for (const item of [...catalog.items, ...catalog.variants]) {
+  for (const match of item.source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) allow(match[1]);
+}
+allow(clockSource);
+const page = read("pelican.html");
+const policy = /script-src 'self' [^;]+; connect-src/;
+if (!policy.test(page)) throw Error("Missing gallery script policy");
+write("pelican.html", page.replace(policy, "script-src 'self' " + [...hashes].join(" ") + "; connect-src"));

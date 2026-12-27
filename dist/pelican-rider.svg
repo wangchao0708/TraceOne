@@ -1,33 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 164" fill="none" stroke="#102d39" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
-<style>
-@keyframes rotate{to{transform:rotate(360deg)}}@keyframes bounce{to{transform:translateY(-2px) rotate(-1.5deg)}}@keyframes flutter{to{transform:skewY(7deg)}}@keyframes leg{to{transform:rotate(15deg)}}@keyframes run{to{transform:translateX(-26px)}}
-.spokes,.crank{transform-box:fill-box;transform-origin:center;animation:rotate 1.55s linear infinite}.crank{animation-duration:1.12s}.bird{animation:bounce .56s ease-in-out infinite alternate;transform-origin:90px 88px}.tail{animation:flutter .5s ease-in-out alternate infinite;transform-origin:106px 53px}.lines{animation:run 1s linear infinite}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-<defs>
-<g id="wheel">
- <circle r="31" stroke="#113142" stroke-width="6"/><circle r="27.5" stroke="#dcf4e9" stroke-width="2"/>
- <g class="spokes" stroke="#779d9a" stroke-width="1.5"><path d="M-27 0h54M0-27v54M-19-19l38 38m0-38-38 38"/><path d="M-25-10 25 10M10-25-10 25m-15-15L25-10m-35-15 20 50"/><path d="M-10-30q6-2 12-1m8 61q-6 2-12 1" stroke="#84e2c3" stroke-width="3"/></g>
- <circle r="4" fill="#f5b44e"/>
-</g></defs>
-<ellipse fill="#123a4255" stroke="none" cx="102" cy="154" rx="93" ry="4"/>
-<use href="#wheel" x="48" y="119"/><use href="#wheel" x="158" y="119"/>
-<path d="M48 119 82 77l18 42H48m52 0 43-36-58 1m73 35-20-51h8" stroke-width="8"/><path d="M48 119 82 77l18 42H48m52 0 43-36-58 1m73 35-20-51h8" stroke="#ff7458" stroke-width="4"/>
-<path d="M70 77h25m40-9h16" stroke-width="7"/>
-<g stroke="#183544" stroke-width="7" stroke-linejoin="round"><path d="M88 76 115 86 100 119"><animate attributeName="d" dur="1.12s" repeatCount="indefinite" values="M88 76 117 88 113 119;M88 76 106 99 100 132;M88 76 104 91 87 119;M88 76 108 79 100 106;M88 76 117 88 113 119"/></path></g>
-<circle cx="100" cy="119" r="11" fill="#547b80"/><g class="crank" stroke="#f3f2d9" stroke-width="3"><path d="M87 119H113"/><circle cx="87" cy="119" r="2"/><circle cx="113" cy="119" r="2"/></g>
-<path stroke-width="9" d="M85 76 100 94 87 119"><animate attributeName="d" dur="1.12s" repeatCount="indefinite" values="M85 76 100 94 87 119;M85 76 110 78 100 106;M85 76 118 88 113 119;M85 76 109 101 100 132;M85 76 100 94 87 119"/></path>
-<path stroke="#ffb545" stroke-width="4.5" d="M85 76 100 94 87 119"><animate attributeName="d" dur="1.12s" repeatCount="indefinite" values="M85 76 100 94 87 119;M85 76 110 78 100 106;M85 76 118 88 113 119;M85 76 109 101 100 132;M85 76 100 94 87 119"/></path>
-<g><animateMotion dur="1.12s" repeatCount="indefinite" path="M87 119a13 13 0 1 1 26 0a13 13 0 1 1-26 0"/><path d="M-5 1Q0-8 13-2l4 5H-5Z" fill="#ffab3b"/></g>
-<g class="bird">
- <path d="M52 58 28 48l10 13-7 1 26 6" fill="#1c4355"/>
- <path d="M42 53Q60 32 88 42C100 49 104 42 101 30 96 9 116 1 132 12Q146 20 138 34L126 42Q130 84 79 78 55 75 42 53Z" fill="#fffdf1"/>
- <path d="M50 55Q75 68 88 63T122 55Q107 83 74 75 58 70 50 55Z" fill="#cfe2df" stroke="none"/>
- <path d="M113 49q16 11 35 16l-3 6q-26-4-38-9" fill="#fffdf1"/>
- <path d="M47 49Q83 31 101 59 79 68 57 58l7-2Z" fill="#f7fcf4"/>
- <path d="M122 26Q153 19 193 37Q200 42 189 45L174 44C155 74 121 50 122 26Z" fill="#ffab38"/>
- <path d="M123 29Q151 40 189 42" stroke-width="2.2"/><path d="M123 28Q152 20 191 38L184 40Q138 37 123 28Z" fill="#ffdb7f" stroke="none"/>
- <circle cx="121" cy="19" r="3.9" fill="#112d38" stroke="none"/><circle cx="122" cy="18" r="1.1" fill="white" stroke="none"/>
- <path d="M103 43Q84 38 63 33T26 29l6 5-9 4Q43 36 61 42T102 50" class="tail" fill="#ff765c" stroke-width="2.2"/>
- <path d="M98 40q12 8 27 4l1 6q-17 6-31-4Z" fill="#ff765c" stroke-width="2.2"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none" stroke="#092131" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+  <title>TraceOne · Pelican</title>
+  <defs>
+    <linearGradient id="casque" x2=".2" y2="1">
+      <stop stop-color="#effff4"/><stop offset=".5" stop-color="#6affcc"/><stop offset="1" stop-color="#16acb3"/>
+    </linearGradient>
+    <linearGradient id="pouch" x2=".2" y2="1">
+      <stop stop-color="#ffcf51"/><stop offset="1" stop-color="#ff682d"/>
+    </linearGradient>
+    <linearGradient id="lens" x2=".7" y2="1">
+      <stop stop-color="#303094"/><stop offset=".62" stop-color="#189dec"/><stop offset="1" stop-color="#82fffa"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes blink { 0%, 43%, 48%, 100% { transform:scaleY(1) } 45%,46% { transform:scaleY(.09) } }
+    @keyframes stream { 50% { transform:rotate(9deg) } }
+    .eye { transform-origin:55px 41px; animation:blink 4.6s linear infinite }
+    .silk { transform-origin:34px 72px; animation:stream 1.6s ease-in-out infinite }
+    @media(prefers-reduced-motion:reduce) { .eye,.silk { animation:none } }
+  </style>
+  <path class="silk" d="M38 67C24 71 14 58 1 62l9 8-9 6c14-3 23 11 37 4Z" fill="#ff624c"/>
+  <path d="M26 94c9-10 12-24 5-36l-10 2 5-9-12-2 11-12C29 9 67 12 68 43L57 58c-10 14-4 23 10 36" fill="#fffcf0"/>
+  <path d="M27 50c6 11 17 14 26 12-9 11-4 20 5 30H31c6-20 8-29-4-42" fill="#abdae0" stroke="none"/>
+  <path d="M28 65q11 9 25 4l4 11q-13 8-31-3Z" fill="#ff513f"/>
+  <path d="M32 70l10 4" stroke="#ffb067" stroke-width="3"/>
+  <path d="M52 49Q68 95 108 53Z" fill="url(#pouch)"/>
+  <path d="M53 48c16-7 43-4 61 5q5 3-3 8l-2-5q-28 3-56-5Z" fill="#ffdb60" stroke-width="3"/>
+  <path d="M64 48q16-2 28 1" stroke="#fff7ad" stroke-width="2.5"/>
+  <g class="eye">
+    <ellipse cx="55" cy="41" rx="5.2" ry="6.4" fill="#092131" stroke="none"/>
+    <circle cx="56.7" cy="38.8" r="1.9" fill="white" stroke="none"/>
+  </g>
+  <path d="M35 37l6 10" stroke-width="4"/>
+  <path d="M9 35C15 4 53-6 68 22L44 33l-7 10Z" fill="url(#casque)"/>
+  <path d="M38 6q9 2 19 19l11-3Q58 4 38 6Z" fill="#ff694c" stroke-width="2.5"/>
+  <path d="M17 29q10-10 25-10l-10 9Z" fill="#0c4556" stroke="none"/>
+  <path d="M33 29q17-11 39-7l-4 12q-18-3-30 4Z" fill="url(#lens)"/>
+  <path d="M48 26l-5 8m14-10-5 8" stroke="#efffff" stroke-width="2.8"/>
+</svg>

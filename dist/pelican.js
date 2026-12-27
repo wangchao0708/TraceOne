@@ -1,4 +1,5 @@
 import { EFFORTS, groupOriginals, stepEffort, pickEffort } from "./pelican-models.js";
+import { clockSource } from "./pelican-preview.js";
 
 const $ = id => document.getElementById(id);
 const copy = {
@@ -12,8 +13,8 @@ const copy = {
     hint: "留意脚蹼与踏板、车轮与路面是否同步。单份动画无法代表模型的整体能力。",
     info: "同一道中文题，每个档位展示一份原始 HTML。推理强度是生成时请求的设置。盲看从两款不同模型各抽取一份 Low 原作，揭晓前隐藏型号与档位。",
     missing: "暂无原作的型号：", pending: "待补录", absent: "暂无原作", effort: "推理强度",
-    lower: "上一个推理档位", higher: "下一个推理档位", show: "开启悬停播放", hide: "关闭悬停播放",
-    tap: "点图播放", retry: "加载失败，请重试", loading: "正在载入动画…",
+    lower: "上一个推理档位", higher: "下一个推理档位", show: "播放预览", hide: "暂停预览",
+    retry: "加载失败，请重试", loading: "正在载入动画…",
     coverage: (n, total) => n + " 款模型 · " + total + " 份原作 · 查看说明",
     count: (n, total) => n + " / " + total + " 款已收录",
     loadError: "作品加载失败，请刷新页面重试。",
@@ -28,8 +29,8 @@ const copy = {
     hint: "Watch the feet, pedals and wheels. A single animation cannot establish a model’s overall ability.",
     info: "One Chinese prompt, one original HTML file per setting. Effort is the requested setting. Blind mode picks two different models at Low and hides their names and efforts until reveal.",
     missing: "No original available for ", pending: "Pending", absent: "Unavailable", effort: "Reasoning effort",
-    lower: "Previous effort", higher: "Next effort", show: "Enable hover", hide: "Disable hover",
-    tap: "Tap to play", retry: "Failed to load. Retry", loading: "Loading animation…",
+    lower: "Previous effort", higher: "Next effort", show: "Play previews", hide: "Pause previews",
+    retry: "Failed to load. Retry", loading: "Loading animation…",
     coverage: (n, total) => n + " models · " + total + " originals · Details",
     count: (n, total) => n + " / " + total + " available",
     loadError: "Unable to load artwork. Refresh the page to try again.",
@@ -43,14 +44,15 @@ const cards = [], players = [];
 const viewer = $("viewer");
 const childPolicy = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; form-action \'none\'; base-uri \'none\'">';
 
-// Separate stills from full HTML so browsing or scrolling runs no artwork.
+// The first response includes only default SVGs and a compact index of the other efforts.
 async function readAsset(file) {
   const response = await fetch("./" + file);
   if (!response.ok) throw Error("Missing " + file);
   return response.json();
 }
-let originals, otherPosters;
+let originals;
 function sourceFor(work) {
+  if (work.source) return work.source;
   originals ??= readAsset("pelicans.json").then(data =>
     new Map([...data.items, ...data.variants].map(item => [item.sha256, item.source]))
   ).catch(error => { originals = null; throw error; });
@@ -69,18 +71,17 @@ function release(frame) {
   frame.parentElement?.removeAttribute("data-message");
   frame.classList.remove("ready");
 }
-async function mount(frame, work, title) {
+async function mount(frame, work, title, card = null) {
   const ticket = {};
   release(frame);
   pending.set(frame, ticket);
-  if (!frame.closest(".tile")) frame.parentElement.dataset.message = t().loading;
+  frame.parentElement.dataset.message = t().loading;
   let html;
   try {
     html = await sourceFor(work);
   } catch {
     if (pending.get(frame) !== ticket) return;
-    if (frame.closest(".tile")) stopPreview();
-    else frame.parentElement.dataset.message = t().retry;
+    frame.parentElement.dataset.message = t().retry;
     return;
   }
   if (!frame.isConnected || pending.get(frame) !== ticket) return;
@@ -88,11 +89,16 @@ async function mount(frame, work, title) {
     if (pending.get(frame) !== ticket) return;
     frame.classList.add("ready");
     frame.parentElement.removeAttribute("data-message");
+    if (card) {
+      card.rate = null;
+      syncClock(card);
+    }
   };
   frame.title = title;
-  // Inject the restrictive policy only in the opaque, sandboxed display copy.
+  // Only the sandboxed thumbnail gets the clock. No model code runs in the host page.
   const doctype = html.match(/^\s*<!doctype[^>]*>/i)?.[0] ?? "";
-  frame.srcdoc = doctype + childPolicy + html.slice(doctype.length);
+  const clock = card ? "<script>" + clockSource + "<\/script>" : "";
+  frame.srcdoc = doctype + childPolicy + clock + html.slice(doctype.length);
 }
 async function download(work) {
   let source;
@@ -150,7 +156,7 @@ function renderViewer() {
 function openViewer(state) {
   expanded = state;
   viewer.showModal();
-  stopPreview();
+  updateCards();
   if (comparing) releasePair();
   renderViewer();
 }
@@ -180,67 +186,87 @@ viewer.addEventListener("click", e => {
 viewer.addEventListener("close", () => {
   release(viewer.querySelector("iframe"));
   if (comparing && !document.hidden) updatePair("both");
+  updateCards();
 });
 
-function posterFor(state) {
-  const {work, poster} = state;
-  if (state.shown === work) return;
-  const show = url => {
-    if (state.work !== work) return;
-    if (!url) {
-      state.box.dataset.message = t().tap;
-      return;
-    }
-    state.box.removeAttribute("data-message");
-    poster.src = url;
-    state.shown = work;
-  };
-  const cover = catalog.posters[work.sha256];
-  if (cover) return show(cover);
-  poster.removeAttribute("src");
-  state.box.dataset.message = t().loading;
-  state.shown = null;
-  otherPosters ??= readAsset("pelican-levels.json").catch(error => {
-    otherPosters = null;
-    throw error;
-  });
-  otherPosters.then(images => show(images[work.sha256])).catch(() => {
-    if (state.work === work) state.box.dataset.message = t().tap;
-  });
+// Load at most one new document per paint. Keep nearby cards warm so reversing
+// a scroll or closing the viewer does not rebuild every SVG and restart its script.
+let scrolling = false, settle = 0, build = 0, visibleRate = 30;
+const pendingCards = new Set();
+function blocked() { return comparing || viewer.open || document.hidden; }
+function syncClock(card) {
+  const {frame} = card;
+  if (!frame?.classList.contains("ready")) return;
+  const rate = card.visible && !blocked() && !paused && !scrolling ? visibleRate : 0;
+  if (card.rate === rate) return;
+  card.rate = rate;
+  // Opaque sandbox origins require "*". Send only a numeric playback rate.
+  frame.contentWindow.postMessage({traceOnePreview: rate}, "*");
 }
-
-// Only a deliberate hover or keyboard focus starts a live thumbnail. A short
-// dwell prevents mounting a succession of documents as the pointer crosses cards.
-let active = null, dwell = 0;
-function stopPreview(state = active) {
-  if (!active || active !== state) return;
-  clearTimeout(dwell);
-  const frame = active.box.querySelector("iframe");
-  if (frame) {
-    release(frame);
-    frame.remove();
+function drawCard(card) {
+  if (card.current === card.work) return;
+  if (!card.frame) {
+    card.frame = $("card").content.querySelector("iframe").cloneNode();
+    card.frame.tabIndex = -1;
+    card.frame.setAttribute("aria-hidden", "true");
+    card.box.append(card.frame);
   }
-  active = null;
+  card.current = card.work;
+  mount(card.frame, card.work, label(card), card);
 }
-function preview(state) {
-  if (active === state || paused || viewer.open || comparing || document.hidden) return;
-  stopPreview();
-  active = state;
-  dwell = setTimeout(() => {
-    if (active !== state || viewer.open || comparing || document.hidden) return;
-    const frame = $("card").content.querySelector("iframe").cloneNode();
-    frame.tabIndex = -1;
-    frame.setAttribute("aria-hidden", "true");
-    state.box.append(frame);
-    mount(frame, state.work, label(state));
-  }, 220);
+function drain() {
+  build = 0;
+  if (blocked()) return;
+  const card = [...pendingCards].find(item => item.visible) ?? pendingCards.values().next().value;
+  if (!card) return;
+  pendingCards.delete(card);
+  if (card.near || card.visible) drawCard(card);
+  if (pendingCards.size) build = requestAnimationFrame(drain);
 }
-window.addEventListener("scroll", () => stopPreview(), {passive:true});
+function updateCards() {
+  visibleRate = cards.filter(c => c.visible).length > 3 ? 24 : 30;
+  for (const card of cards) {
+    syncClock(card);
+    if (card.near || card.visible) {
+      if (card.current !== card.work) pendingCards.add(card);
+    } else {
+      pendingCards.delete(card);
+    }
+  }
+  if (pendingCards.size && !build && !blocked()) build = requestAnimationFrame(drain);
+}
+const lookup = new WeakMap();
+const nearViewport = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const card = lookup.get(entry.target);
+    card.near = entry.isIntersecting;
+    clearTimeout(card.recycle);
+    if (!card.near) card.recycle = setTimeout(() => {
+      if (card.near || card.visible || !card.frame) return;
+      release(card.frame);
+      card.frame.remove();
+      card.frame = card.current = null;
+    }, 550);
+  }
+  updateCards();
+}, {rootMargin: "180px 0px"});
+const inView = new IntersectionObserver(entries => {
+  for (const entry of entries) lookup.get(entry.target).visible = entry.intersectionRatio >= 0.08;
+  updateCards();
+}, {rootMargin:"-138px 0px 0px", threshold:0.08});
+window.addEventListener("scroll", () => {
+  if (!scrolling) {
+    scrolling = true;
+    updateCards();
+  }
+  clearTimeout(settle);
+  settle = setTimeout(() => { scrolling = false; updateCards(); }, 100);
+}, {passive:true});
 function releasePair() {
   for (const p of players) release(p.el.querySelector("iframe"));
 }
 document.addEventListener("visibilitychange", () => {
-  stopPreview();
+  updateCards();
   if (document.hidden) {
     if (viewer.open) release(viewer.querySelector("iframe"));
     if (comparing) releasePair();
@@ -248,25 +274,25 @@ document.addEventListener("visibilitychange", () => {
   else if (comparing) updatePair("both");
 });
 function renderCard(state) {
-  const button = state.el.querySelector(".open-work");
-  button.setAttribute("aria-label", t().zoom + " " + label(state));
+  state.el.querySelector(".open-work").setAttribute("aria-label", t().zoom + " " + label(state));
   strength(state.el, state);
-  if (state.work !== state.shown) stopPreview(state);
-  posterFor(state);
+  if (state.frame && state.current !== state.work) {
+    if (blocked()) pendingCards.add(state);
+    else drawCard(state);
+  }
 }
 function newCard(group) {
   const el = $("tile").content.firstElementChild.cloneNode(true);
   const box = el.querySelector(".canvas");
-  const state = {el, box, poster: box.querySelector("img"), group, work: group.defaultWork};
+  const state = {el, box, group, work: group.defaultWork, visible:false, near:false};
   cards.push(state);
+  lookup.set(box, state);
   const open = el.querySelector(".open-work");
   open.querySelector("span").textContent = group.name;
   open.onclick = () => openViewer(state);
-  open.addEventListener("pointermove", e => { if (e.pointerType === "mouse") preview(state); });
-  open.addEventListener("pointerleave", () => stopPreview(state));
-  open.addEventListener("focus", () => { if (open.matches(":focus-visible")) preview(state); });
-  open.addEventListener("blur", () => stopPreview(state));
   sizing.observe(box);
+  nearViewport.observe(box);
+  inView.observe(box);
   return el;
 }
 function addMissing(name) {
@@ -285,8 +311,8 @@ function addMissing(name) {
 function motion() {
   $("motionText").textContent = paused ? t().show : t().hide;
   $("motion").querySelector("path").setAttribute("d", paused ? "M7 4l12 8-12 8z" : "M8 5v14M16 5v14");
-  $("tapHint").textContent = t().tap;
-  if (paused) stopPreview();
+  $("motion").setAttribute("aria-pressed", String(paused));
+  updateCards();
 }
 $("motion").onclick = () => { paused = !paused; motion(); };
 
@@ -360,7 +386,7 @@ function route() {
   $("compare").hidden = !comparing;
   if (comparing) updatePair("both");
   else if (wasComparing) releasePair();
-  stopPreview();
+  updateCards();
   const section = location.hash.slice(1);
   if (["codex", "gemini", "compare", "gallery"].includes(section)) $(section).scrollIntoView();
 }
@@ -398,7 +424,7 @@ function translate() {
     $(id + "Count").textContent = total;
     $(id).querySelector("header span").textContent = t().count(count, total);
   }
-  document.querySelectorAll("[data-message]").forEach(el => { el.textContent = t()[el.dataset.message]; });
+  document.querySelectorAll(".absent [data-message]").forEach(el => { el.textContent = t()[el.dataset.message]; });
   cards.forEach(renderCard);
   $("coverage").textContent = t().coverage(groups.length, groups.reduce((n, g) => n + g.works.length, 0));
   $("missing").textContent = catalog.missing.length ? t().missing + catalog.missing.join(" · ") : "";

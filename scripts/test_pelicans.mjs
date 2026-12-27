@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import {Script} from "node:vm";
 import {PUBLIC_SAMPLES} from "../dist/public-samples.js";
 import {ANTIGRAVITY_MODEL_NAMES} from "../dist/antigravity.js";
+import {clockSource} from "../dist/pelican-preview.js";
 import {EFFORTS, groupOriginals, pickEffort, stepEffort} from "../dist/pelican-models.js";
 
 const read = path => readFileSync(new URL("../dist/" + path, import.meta.url), "utf8");
@@ -41,33 +42,67 @@ assert.deepEqual(Object.keys(EFFORTS), levels);
 const models = groupOriginals(gallery);
 const originals = models.flatMap(g => g.works);
 const wall = JSON.parse(read("pelican-wall.json"));
-const levelsPreview = JSON.parse(read("pelican-levels.json"));
-const {posters, ...outline} = wall;
-const metadata = ({source, ...properties}) => properties;
-assert.deepEqual(outline, {
-  ...gallery,
-  items: gallery.items.map(metadata),
-  variants: gallery.variants.map(metadata),
-}, "Preview metadata should exactly match the original catalogue");
-assert.deepEqual(Object.keys(posters).sort(), models.map(g => g.defaultWork.sha256).sort());
-const expectedOther = originals.filter(w => !posters[w.sha256]).map(w => w.sha256);
-assert.deepEqual(Object.keys(levelsPreview).sort(), expectedOther.sort());
-const urls = Object.values({...posters, ...levelsPreview});
-assert.equal(new Set(urls).size, originals.length, "Each work needs its own cover");
-for (const url of urls) {
-  assert(url.startsWith("data:image/webp;base64,"));
-  const bytes = Buffer.from(url.split(",")[1], "base64");
-  assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
-  assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
-  assert.equal(bytes.readUInt32LE(4) + 8, bytes.length);
+const defaults = new Set(models.map(g => g.defaultWork.sha256));
+function previewEntry({source, ...properties}) {
+  return defaults.has(properties.sha256) ? {...properties, source} : properties;
 }
-assert(!read("pelican-wall.json").includes('"source":'));
+assert.deepEqual(wall, {
+  ...gallery,
+  items: gallery.items.map(previewEntry),
+  variants: gallery.variants.map(previewEntry),
+}, "Load the exact original for every default effort, and only metadata for all others");
 assert(read("pelican-wall.json").length < read("pelicans.json").length / 2);
+assert(!/poster|data:image\/webp|pelican-levels/i.test(page + read("pelican.js")));
 assert(page.includes('id="homeLabel">返回模型识别'));
-assert(page.includes('class="poster"'));
+assert(read("pelican-rider.svg").includes("prefers-reduced-motion"));
+
+// Exercise the sandbox clock independently of any generated model code.
+{
+  const listeners = {}, parent = {}, queue = new Map();
+  let id = 0, frames = 0, cssPaused = false, svgPaused = false;
+  const listen = (type, fn) => { listeners[type] = fn; };
+  const window = {
+    parent, addEventListener: listen,
+    requestAnimationFrame(fn) { queue.set(++id, fn); return id; },
+    cancelAnimationFrame(key) { queue.delete(key); },
+  };
+  const document = {
+    addEventListener: listen,
+    getAnimations: () => [{playState: "running", pause() { cssPaused = true; }, play() { cssPaused = false; }}],
+    querySelectorAll: () => [{pauseAnimations() { svgPaused = true; }, unpauseAnimations() { svgPaused = false; }}],
+  };
+  new Script(clockSource).runInNewContext({document, window, performance: {now: () => 0}});
+  const send = (rate, source = parent) => listeners.message({source, data: {traceOnePreview: rate}});
+  function animate() {
+    frames++;
+    window.requestAnimationFrame(animate);
+  }
+  window.requestAnimationFrame(animate);
+  window.cancelAnimationFrame(window.requestAnimationFrame(() => assert.fail("Cancelled callback ran")));
+  listeners.DOMContentLoaded();
+  assert.deepEqual([frames, queue.size, cssPaused, svgPaused], [1, 0, true, true]);
+  send(30, {});
+  send(120);
+  assert.equal(queue.size, 0, "Ignore messages from other frames and invalid rates");
+  for (const rate of [30, 24]) {
+    frames = 0;
+    send(rate);
+    assert(!cssPaused && !svgPaused);
+    for (let i = 0; i < 120; i++) {
+      assert.equal(queue.size, 1);
+      const [key, tick] = queue.entries().next().value;
+      queue.delete(key);
+      tick(1000 * i / 120);
+    }
+    assert.equal(frames, rate);
+    send(0);
+    assert.equal(queue.size, 0);
+    assert(cssPaused && svgPaused);
+  }
+}
 
 assert.equal(new Set(originals.map(w => w.sha256)).size, originals.length);
-const scripts = new Set();
+const scripts = new Set(["'sha256-" + hash(clockSource, "base64") + "'"]);
 for (const item of originals) {
   assert.equal(hash(item.source), item.sha256, item.id + " " + item.effort);
   assert(item.version && Number.isInteger(item.attempts) && item.attempts > 0);
