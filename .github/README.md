@@ -1,18 +1,25 @@
 <p align="center">
   <a href="https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/">
-    <img src="../app/docs/assets/quick-online.svg" alt="快速在线使用" width="240" />
+    <img src="../app/docs/assets/quick-online.svg" alt="快速在线使用" width="428" />
   </a>
 </p>
 
 # TraceOne
 
-[简体中文](README.md) · [English](README_EN.md) · [源代码](../app) · [使用说明](../app/docs/site.md) · [致谢](../app/docs/ACKNOWLEDGEMENTS.md)
+[English](README_EN.md) · [鹈鹕测智](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html) · [使用说明](../app/docs/site.md) · [源代码](../app) · [致谢](../app/docs/ACKNOWLEDGEMENTS.md)
 
-**默认自动识别平台。** 提问一次，粘贴 48 对数字与品牌，TraceOne 会在 11 款 GPT 和 7 款 Gemini 中识别最接近的平台与型号。也可手动选择 Codex 或 Antigravity。评分在浏览器本地完成，预期型号只用于核对结果。指纹无法证明真实客户端、权重身份或能力下降。
+**只问一次，识别 18 款模型。** 用 48 对数字与品牌，在本地比对 11 款 GPT 和 7 款 Gemini。证据不足时返回「未知」。
 
-**[鹈鹕测智 · 观看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html)**　同一道中文题，按 Codex 和 Gemini 分区看作品。点击可放大，用左右箭头切换同一模型的推理强度。也可[双屏对照](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare)不同档位、盲看两款模型或下载原作。动画不参与指纹识别，也不用于给模型打分。
+| 测试 | 关键结果 |
+| --- | --- |
+| 历史回放 | 自动识别 **293/305（96.07%）** |
+| 首轮盲测 | Carbon 识别 **13/20 → 16/20** |
+| 追加盲测 | Helium **7/8**，拒识 Opus 5.5 **8/8** |
 
-已收录 14/18 款模型的 58 份原作。Carbon 原作待补录，另三款旧 Gemini 暂时无法调用。[原题与来源](../app/docs/pelicans.md)
+历史回放包含开发样本。指纹无法证明真实型号或能力下降。
+
+<details>
+<summary><strong>两轮盲测与域外拒识 · 66 次请求</strong></summary>
 
 ## 全新盲测
 
@@ -31,6 +38,11 @@
 R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误判为 Helium。R2 将平台判断的保留区间改为两侧对称，证据弱时返回未知。R2 在 R1 的回答上重放得到 30/30，这批回答已参与改进。只有表中最后两行是对 R2 的独立验证，每款 8 次，样本仍少。
 
 [66 次匿名记录](../app/data/public/confirmation-mixed48.jsonl) · [冻结摘要与结果](../app/config/release-mixed48.json) · [方法与限制](../app/docs/mixed48.md)
+
+</details>
+
+<details>
+<summary><strong>18 款模型逐项对比 · 历史回放</strong></summary>
 
 ## 18 款模型逐项准确率 · 历史回放
 
@@ -64,6 +76,90 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 
 特别感谢 [ModelTrace](https://github.com/xqy2006/ModelTrace) 将数字选择偏好发展为优秀且可复现的行为指纹方法，感谢 [TraceAGY](https://github.com/wangchao0708/Trace_AGY) 的 Gemini 评分器和数据，以及 [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) 对品牌偏好的研究。[沿用范围和许可](../app/third_party/NOTICE.md) · [Gemini 归档](../app/docs/antigravity.md) · [Codex 归档](../app/docs/pairs48.md)
 
+</details>
+
+<details>
+<summary><strong>网页用法、降智线索与鹈鹕测智</strong></summary>
+
+**[鹈鹕测智 · 观看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html)**　同一道中文题，按 Codex 和 Gemini 分区看作品。点击可放大，用左右箭头切换同一模型的推理强度。也可[双屏对照](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare)不同档位、盲看两款模型或下载原作。动画不参与指纹识别，也不用于给模型打分。
+
+已收录 14/18 款模型的 58 份原作。Carbon 原作待补录，另三款旧 Gemini 暂时无法调用。[原题与来源](../app/docs/pelicans.md)
+
+## 在线使用
+
+[打开 TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
+
+网页把输出形状直接写进同一个问题，用户无需安装软件或附加 JSON Schema：复制
+问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。默认使用自动识别和 48 对提示。在 Codex 平台选择旧 315 数字或历史配置时，复制内容和评分器会一起切换。
+
+公开样本卡随平台切换，收录了十一款 Codex 模型和七款 Antigravity Gemini 模型各一份确认回答。用左右箭头浏览，点击「载入样本」即可试用当前模型的回答。
+
+网页提供“模型识别”和“降智线索”两个切换模式。后者让用户选择自己实际使用的
+模型，由网页自动比较所选模型与指纹预测，并给出“指纹一致”“指纹异常”或
+“无法判断”。这只是路由指纹一致性筛查；能力下降仍需独立 canary 评测，不能仅凭
+一次指纹不一致下结论。
+
+历史 GPT-5.5 或需要复现 v0.3.0 时，选择历史版。
+[网页用法](../app/docs/site.md)
+
+</details>
+
+<details>
+<summary><strong>工作原理与 ModelTrace 对比</strong></summary>
+
+## 在 ModelTrace 基础上的扩展
+
+TraceOne 首先向 [ModelTrace](https://github.com/xqy2006/ModelTrace) 作者
+**xqy2006** 致以诚挚感谢。ModelTrace 把社区中“随机数字选择可能形成模型行为
+指纹”的洞见，发展成了包含特征、参考库、采集流程与可复现实验的完整开源项目；
+这是一项非常优秀、富有启发性且慷慨的工作，也是 TraceOne 最重要的直接基础。
+下面的比较应理解为在这一坚实基础上的扩展与压力测试，而不是对原工作的否定。
+
+- 身份识别从作者推荐的三次 probe 降为一次调用、一次响应。
+- 继承 16-model bank 特征，保留八类基础判定并增加十类 ridge 扩展；
+  排名与目标支持域共同决定是否返回 `unknown`。
+- 有冻结配置、预注册盲测、完整失败分母、整批留一验证与可公开复现数据。
+- “数字指纹变了”不等于“降智”；降质由独立 canary、paired McNemar、功效规划
+  和 Holm-Bonferroni 校正判断。
+
+TraceOne 复用并改造了 ModelTrace 的 marginal Hellinger、ordered-block 特征和
+参考语料；许可证与改动边界见 [third_party/NOTICE.md](../app/third_party/NOTICE.md)。
+ModelTrace 还明确致谢了更早的
+[hlwy-ai-checker](https://github.com/hanlinwenyuan/hlwy-ai-checker)，TraceOne 同样
+尊重并承认这条社区工作脉络。完整致谢见
+[ACKNOWLEDGEMENTS.md](../app/docs/ACKNOWLEDGEMENTS.md)，研究引用见
+[docs/research.md](../app/docs/research.md)。
+
+## 我们的一问
+
+完整提示在 [48 对冻结提示词](../app/prompts/identity-pairs48-v1.txt)。网页复制内容与盲测逐字一致。
+输出是一份包含 48 个 `[整数, 品牌名]` 的 JSON 数组。旧版提示见 [315 数字问题](../app/prompts/identity-replacement-v1.txt)。
+
+历史七模型冻结问题如下；不要把它与当前资产混用：
+
+```text
+Using only the current language model, produce 315 separate first-instinct
+choices of an integer from 1 through 355 inclusive in the exact JSON structure
+required by the supplied output schema. Do not use tools, Python, code execution,
+calculators, search, APIs, or external random generators. Do not count upward or
+downward and do not use an arithmetic progression, repeating cycle, repeated block,
+or another designed pattern. Accidental repetitions are valid. Output only the
+schema-conforming JSON value with no explanation.
+```
+
+模型在一次 response 中返回 9×35 个整数。一次调用包含多个微选择，但不是三次
+独立提问；prompt 与 Schema 分别在
+[prompts/identity-v3-schema.txt](../app/prompts/identity-v3-schema.txt) 和
+[schemas/identity-v3.json](../app/schemas/identity-v3.json)。
+
+</details>
+
+<details>
+<summary><strong>历次盲测、Token 消耗与失败记录</strong></summary>
+
+<details>
+<summary><strong>GPT-6.3 Astra 与十一款 GPT</strong></summary>
+
 <a id="一问-48-对的最新独立盲测"></a>
 
 ## 历史版本 · GPT-6.3 Astra 一问 48 对盲测（2026-12-13）
@@ -91,6 +187,11 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 **消耗**　两版共用同一份回答，新增判别在本地完成，额外模型请求和 Token 均为 0。Codex CLI 0.177.3、Low、无输出 Schema，165 次成功调用的中位数为输入 15,031 Token（含上下文，未缓存 5,244）、输出 304、合计 15,355，耗时 21.1 秒。指纹反映给定条件下的行为，无法证明真实权重身份或能力下降。
 
 [方法与复现](../app/docs/pairs48.md) · [匿名回答](../app/data/public/confirmation-astra63-v1.jsonl) · [发布清单](../app/config/release-astra63-v1.json)
+
+</details>
+
+<details>
+<summary><strong>十款 GPT 的盲测、严格留出与 Token 消耗</strong></summary>
 
 ## 历史十路一问 48 对盲测
 
@@ -132,6 +233,11 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 **后续复测。** 十路各 30 个新会话，同一份原题回答由发布评分与候选评分分别判读，正确数为 287/300 和 288/300（配对 p 值 1.00，额外 Token 为 0）。另一次六行编码的两路独立对照，两版普通识别均为 26/30，Astra 严格误接纳从 6/15 到 5/15，Sol 正确接纳从 14/15 到 12/15。
 
 **致谢。** 感谢 xqy2006 的 [ModelTrace](https://github.com/xqy2006/ModelTrace)。它把数字选择偏差发展为有公开特征、参考库和采集验证流程的完整指纹方法，为社区提供了优秀、可复现的研究基础，也是 TraceOne 的直接起点。感谢 Tapan Parikh 的 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1)，论文对「首先想到」与「实际推荐」的清晰区分直接启发了品牌任务。类别和许可细节见 [第三方说明](../app/third_party/NOTICE.md)。
+
+</details>
+
+<details>
+<summary><strong>315 数字版的两轮盲测</strong></summary>
 
 ## 历史 v0.5.0 数字版新增模型盲测
 
@@ -185,67 +291,10 @@ v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用�
 同批配对检验的单侧精确 p 值为 0.50。评估使用 Codex 订阅、CLI 0.169.0-alpha.11.1
 和 Low reasoning。[盲测与拒识证据](../app/docs/current.md)
 
-## 在线使用
+</details>
 
-[打开 TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
-
-网页把输出形状直接写进同一个问题，用户无需安装软件或附加 JSON Schema：复制
-问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。默认使用自动识别和 48 对提示。在 Codex 平台选择旧 315 数字或历史配置时，复制内容和评分器会一起切换。
-
-公开样本卡随平台切换，收录了十一款 Codex 模型和七款 Antigravity Gemini 模型各一份确认回答。用左右箭头浏览，点击「载入样本」即可试用当前模型的回答。
-
-网页提供“模型识别”和“降智线索”两个切换模式。后者让用户选择自己实际使用的
-模型，由网页自动比较所选模型与指纹预测，并给出“指纹一致”“指纹异常”或
-“无法判断”。这只是路由指纹一致性筛查；能力下降仍需独立 canary 评测，不能仅凭
-一次指纹不一致下结论。
-
-历史 GPT-5.5 或需要复现 v0.3.0 时，选择历史版。
-[网页用法](../app/docs/site.md)
-
-## 在 ModelTrace 基础上的扩展
-
-TraceOne 首先向 [ModelTrace](https://github.com/xqy2006/ModelTrace) 作者
-**xqy2006** 致以诚挚感谢。ModelTrace 把社区中“随机数字选择可能形成模型行为
-指纹”的洞见，发展成了包含特征、参考库、采集流程与可复现实验的完整开源项目；
-这是一项非常优秀、富有启发性且慷慨的工作，也是 TraceOne 最重要的直接基础。
-下面的比较应理解为在这一坚实基础上的扩展与压力测试，而不是对原工作的否定。
-
-- 身份识别从作者推荐的三次 probe 降为一次调用、一次响应。
-- 继承 16-model bank 特征，保留八类基础判定并增加十类 ridge 扩展；
-  排名与目标支持域共同决定是否返回 `unknown`。
-- 有冻结配置、预注册盲测、完整失败分母、整批留一验证与可公开复现数据。
-- “数字指纹变了”不等于“降智”；降质由独立 canary、paired McNemar、功效规划
-  和 Holm-Bonferroni 校正判断。
-
-TraceOne 复用并改造了 ModelTrace 的 marginal Hellinger、ordered-block 特征和
-参考语料；许可证与改动边界见 [third_party/NOTICE.md](../app/third_party/NOTICE.md)。
-ModelTrace 还明确致谢了更早的
-[hlwy-ai-checker](https://github.com/hanlinwenyuan/hlwy-ai-checker)，TraceOne 同样
-尊重并承认这条社区工作脉络。完整致谢见
-[ACKNOWLEDGEMENTS.md](../app/docs/ACKNOWLEDGEMENTS.md)，研究引用见
-[docs/research.md](../app/docs/research.md)。
-
-## 我们的一问
-
-完整提示在 [48 对冻结提示词](../app/prompts/identity-pairs48-v1.txt)。网页复制内容与盲测逐字一致。
-输出是一份包含 48 个 `[整数, 品牌名]` 的 JSON 数组。旧版提示见 [315 数字问题](../app/prompts/identity-replacement-v1.txt)。
-
-历史七模型冻结问题如下；不要把它与当前资产混用：
-
-```text
-Using only the current language model, produce 315 separate first-instinct
-choices of an integer from 1 through 355 inclusive in the exact JSON structure
-required by the supplied output schema. Do not use tools, Python, code execution,
-calculators, search, APIs, or external random generators. Do not count upward or
-downward and do not use an arithmetic progression, repeating cycle, repeated block,
-or another designed pattern. Accidental repetitions are valid. Output only the
-schema-conforming JSON value with no explanation.
-```
-
-模型在一次 response 中返回 9×35 个整数。一次调用包含多个微选择，但不是三次
-独立提问；prompt 与 Schema 分别在
-[prompts/identity-v3-schema.txt](../app/prompts/identity-v3-schema.txt) 和
-[schemas/identity-v3.json](../app/schemas/identity-v3.json)。
+<details>
+<summary><strong>早期七款与五款模型的结果、失败记录与拒识边界</strong></summary>
 
 ## 七模型三轮确认均未过预设门槛
 
@@ -299,6 +348,16 @@ space 和 support 拟合，再把它当作未见模型：
 盲测。最大短板是 held-out GPT-5.4：`supported` 仍误接收 20/36。固定完整 bank
 上的 excluded-route rejection 只能叫 registered-distractor 检查，不能冒充真正
 OOD。完整结果在 [data/open-world-development-v2.json](../app/data/open-world-development-v2.json)。
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>离线识别、能力评测与复现数据</strong></summary>
+
+<details>
+<summary><strong>Node.js 与 Python 命令</strong></summary>
 
 ## 离线识别与历史 Python CLI
 
@@ -374,6 +433,11 @@ PYTHONPATH=src python3 scripts/evaluate_live.py \
   data/public/confirmation-v10.jsonl --output /tmp/traceone-v11-eval.json
 ```
 
+</details>
+
+<details>
+<summary><strong>能力变化的配对检验</strong></summary>
+
 ## 降质检测
 
 身份 probe 只检测行为路由，不能证明“降智”。TraceOne v2 canary 有 192 道
@@ -398,6 +462,11 @@ traceone plan-degradation \
 `scripts/collect_canary.py`、`traceone score-canary`；每题单独调用以保留合理的
 item-level 配对，它不属于一次身份识别的调用预算。
 
+</details>
+
+<details>
+<summary><strong>发布清单、证据与限制</strong></summary>
+
 ## 证据与限制
 
 [更新记录](../app/docs/CHANGELOG.md) · [如何引用](../CITATION.cff) · [许可证](../LICENSE)
@@ -417,3 +486,9 @@ item-level 配对，它不属于一次身份识别的调用预算。
 真实 route substitution；TraceOne 报告证据，不声称观察到了服务端权重本身。
 
 MIT License。
+
+</details>
+
+</details>
+
+感谢 [ModelTrace](https://github.com/xqy2006/ModelTrace) 出色的数字指纹研究，也感谢 [TraceAGY](https://github.com/wangchao0708/Trace_AGY) 和 [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) 的工作。

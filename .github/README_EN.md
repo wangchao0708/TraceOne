@@ -1,18 +1,25 @@
 <p align="center">
   <a href="https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/?lang=en">
-    <img src="../app/docs/assets/quick-online.svg" alt="Open TraceOne online" width="240" />
+    <img src="../app/docs/assets/quick-online.svg#en" alt="Open TraceOne online" width="428" />
   </a>
 </p>
 
 # TraceOne
 
-[简体中文](README.md) · [English](README_EN.md) · [Source](../app) · [Usage](../app/docs/site.en.md) · [Credits](../app/docs/ACKNOWLEDGEMENTS_EN.md)
+[简体中文](README.md) · [Gallery](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en) · [Guide](../app/docs/site.en.md) · [Source](../app)
 
-**Auto is the default.** Ask once for 48 number–brand pairs. TraceOne estimates the closest platform and model among 11 GPT and 7 Gemini profiles. You can still select Codex or Antigravity. Scoring stays in the browser, and the expected model only enters the subsequent consistency check. A fingerprint cannot verify the actual client, model weights or a loss of ability.
+**One prompt, 18 models.** Compare 48 number–brand pairs against 11 GPT and 7 Gemini profiles locally. Weak evidence returns `unknown`.
 
-**[Pelican comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)** groups animated SVGs by Codex and Gemini. Enlarge a work or use the arrows to change reasoning effort for the same model. [Compare two efforts](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#compare), try a blind pair or download the originals. This visual comparison is separate from the classifier and carries no intelligence score.
+| Test | Key results |
+| --- | --- |
+| Replay | Auto **293/305 (96.07%)** |
+| Blind test | Carbon **13/20 → 16/20** |
+| Follow-up | Helium **7/8**, Opus 5.5 rejected **8/8** |
 
-Gallery coverage is 14/18 models with 58 original animations. Carbon is pending. Three older Gemini models were unavailable. [Prompt and provenance](../app/docs/pelicans.md)
+Replay includes development data. Fingerprints cannot prove identity or capability loss.
+
+<details>
+<summary><strong>Blind tests and rejection · 66 calls</strong></summary>
 
 ## Independent blind tests
 
@@ -31,6 +38,11 @@ We froze the scoring rules before each round and used new Antigravity CLI sessio
 R1 rejected **27/30 Claude requests**, including one unparsable answer. Three Opus responses were attributed to Helium. R2 added symmetric abstention for uncertain platform decisions. It rejects 30/30 on the R1 answers in hindsight. Only the last two rows independently test this revision. Eight trials per route give limited evidence.
 
 [66 anonymized attempts](../app/data/public/confirmation-mixed48.jsonl) · [Frozen hashes and results](../app/config/release-mixed48.json) · [Method and limits](../app/docs/mixed48.md)
+
+</details>
+
+<details>
+<summary><strong>Replay results for all 18 models</strong></summary>
 
 ## Historical replay across 18 models
 
@@ -64,6 +76,83 @@ This replay uses each model’s most recent public confirmation batch before thi
 
 We thank [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent, reproducible number fingerprinting work, [TraceAGY](https://github.com/wangchao0708/Trace_AGY) for the Gemini scorer and data, and [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) for the brand preference research. [Reuse and licensing](../app/third_party/NOTICE.md) · [Gemini archive](../app/docs/antigravity.en.md) · [Codex archive](../app/docs/pairs48.md)
 
+</details>
+
+<details>
+<summary><strong>Web guide and pelican gallery</strong></summary>
+
+**[Pelican comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)** groups animated SVGs by Codex and Gemini. Enlarge a work or use the arrows to change reasoning effort for the same model. [Compare two efforts](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#compare), try a blind pair or download the originals. This visual comparison is separate from the classifier and carries no intelligence score.
+
+Gallery coverage is 14/18 models with 58 original animations. Carbon is pending. Three older Gemini models were unavailable. [Prompt and provenance](../app/docs/pelicans.md)
+
+## Use it online
+
+[Open TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
+
+The web question embeds the output shape in the same prompt, so users need no
+installation or separate JSON Schema: copy the question, ask the model, and paste the
+complete answer. The default 48-pair profile and both historical profiles run locally in the browser.
+Selecting a historical Codex profile changes its question and classifier together.
+
+The carousel follows the platform selection and includes one public confirmation response per model, eleven on Codex and seven on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
+
+The page switches between “Identify model” and “Degradation signal.” In the latter,
+users choose the model they are actually using; the page automatically compares that
+selection with the fingerprint prediction and returns “Fingerprint consistent,”
+“Fingerprint anomaly,” or “Unable to determine.” This is only a route-fingerprint
+consistency screen. Capability loss still requires the separate canary evaluation and
+cannot be concluded from one fingerprint mismatch alone.
+
+Auto is selected initially. Choose Codex to access older profiles. Use the historical profile for GPT-5.5
+or to reproduce v0.3.0. [Web workflow](../app/docs/site.en.md)
+
+</details>
+
+<details>
+<summary><strong>Method and ModelTrace comparison</strong></summary>
+
+## Extensions built on ModelTrace
+
+TraceOne begins with sincere thanks to **xqy2006**, the author of
+[ModelTrace](https://github.com/xqy2006/ModelTrace). ModelTrace turned the community
+insight that random-number choices can carry behavioral fingerprints into a complete,
+reproducible open-source project with features, a reference bank, collection tooling,
+and careful experiments. It is an excellent, insightful, and generous contribution,
+and the most important direct foundation of TraceOne. The comparison below should be
+read as an extension and stress test of that strong foundation, never as a dismissal
+of the original work.
+
+- Identity attribution uses one call and one response instead of the author's
+  recommended three probes.
+- It is not a bare closed-set argmax. The 16-model bank features, eight-class baseline plus a ten-class ridge extension, and target-support envelope can return `unknown`.
+- Frozen configurations, preregistered confirmations, complete failure
+  denominators, whole-collection holdouts, and publishable data are included.
+- Fingerprint drift is not called degradation. Capability regression uses a
+  separate canary, paired McNemar tests, power planning, and Holm correction.
+
+TraceOne reuses and adapts ModelTrace's marginal Hellinger and ordered-block features
+and reference corpus. See [third_party/NOTICE.md](../app/third_party/NOTICE.md) for the
+license and modification boundary. ModelTrace also credits the earlier
+[hlwy-ai-checker](https://github.com/hanlinwenyuan/hlwy-ai-checker); TraceOne respects
+and acknowledges that community lineage as well. See
+[ACKNOWLEDGEMENTS_EN.md](../app/docs/ACKNOWLEDGEMENTS_EN.md) for full acknowledgements and
+[docs/research.en.md](../app/docs/research.en.md) for research references.
+
+## The single question
+
+The [exact frozen 48-pair question](../app/prompts/identity-pairs48-v1.txt) matches what the
+website copies and what the blind test used. The answer is one JSON array of 48
+`[integer, brand name]` pairs. The older [315-number question](../app/prompts/identity-replacement-v1.txt)
+and [historical schema-based question](../app/prompts/identity-v3-schema.txt) remain available.
+
+</details>
+
+<details>
+<summary><strong>Earlier tests and token usage</strong></summary>
+
+<details>
+<summary><strong>GPT-6.3 Astra and the 11-model test</strong></summary>
+
 ## Earlier release · GPT-6.3 Astra blind test, 2026-12-13
 
 **GPT-6.3 Astra scored 15/15** and met the pre-set 14/15 minimum. We froze the prompt, model and decision rules before collecting 15 fresh sessions per requested route. Across the eleven routes there were **161/165 correct (97.6%)**, 4 wrong labels, 0 unknowns and 0 failed calls. Every attempt counts.
@@ -89,6 +178,11 @@ We thank [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent, 
 **Cost.** Both scorers used the same answer, adding zero model calls or tokens. Medians over 165 successful calls on Codex CLI 0.177.3, Low, without an output schema were 15,031 input tokens including context (5,244 uncached), 304 output, 15,355 total and 21.1 seconds. Fingerprints measure behavior under these conditions and cannot establish model identity or a loss of capability.
 
 [Method](../app/docs/pairs48.md) · [Anonymized replay](../app/data/public/confirmation-astra63-v1.jsonl) · [Release manifest](../app/config/release-astra63-v1.json)
+
+</details>
+
+<details>
+<summary><strong>Ten GPT models, strict holdouts and token costs</strong></summary>
 
 ## Earlier ten-route 48-pair blind test
 
@@ -137,6 +231,11 @@ references, and evaluation workflows, and directly made TraceOne possible. We th
 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1).
 The paper's clear separation of first-recalled and recommended brands directly inspired our brand tasks.
 [Adaptations and attribution](../app/third_party/NOTICE.md)
+
+</details>
+
+<details>
+<summary><strong>Two blind tests of the 315-number prompt</strong></summary>
 
 ## Historical v0.5.0 315-number confirmation for new routes
 
@@ -196,60 +295,10 @@ brace. Each route met the preset 14/15 floor. The exact one-sided paired p-value
 The evaluation used Codex subscription, CLI 0.169.0-alpha.11.1, and Low reasoning.
 [Confirmation and rejection evidence](../app/docs/current.en.md)
 
-## Use it online
+</details>
 
-[Open TraceOne Web](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site)
-
-The web question embeds the output shape in the same prompt, so users need no
-installation or separate JSON Schema: copy the question, ask the model, and paste the
-complete answer. The default 48-pair profile and both historical profiles run locally in the browser.
-Selecting a historical Codex profile changes its question and classifier together.
-
-The carousel follows the platform selection and includes one public confirmation response per model, eleven on Codex and seven on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
-
-The page switches between “Identify model” and “Degradation signal.” In the latter,
-users choose the model they are actually using; the page automatically compares that
-selection with the fingerprint prediction and returns “Fingerprint consistent,”
-“Fingerprint anomaly,” or “Unable to determine.” This is only a route-fingerprint
-consistency screen. Capability loss still requires the separate canary evaluation and
-cannot be concluded from one fingerprint mismatch alone.
-
-Auto is selected initially. Choose Codex to access older profiles. Use the historical profile for GPT-5.5
-or to reproduce v0.3.0. [Web workflow](../app/docs/site.en.md)
-
-## Extensions built on ModelTrace
-
-TraceOne begins with sincere thanks to **xqy2006**, the author of
-[ModelTrace](https://github.com/xqy2006/ModelTrace). ModelTrace turned the community
-insight that random-number choices can carry behavioral fingerprints into a complete,
-reproducible open-source project with features, a reference bank, collection tooling,
-and careful experiments. It is an excellent, insightful, and generous contribution,
-and the most important direct foundation of TraceOne. The comparison below should be
-read as an extension and stress test of that strong foundation, never as a dismissal
-of the original work.
-
-- Identity attribution uses one call and one response instead of the author's
-  recommended three probes.
-- It is not a bare closed-set argmax. The 16-model bank features, eight-class baseline plus a ten-class ridge extension, and target-support envelope can return `unknown`.
-- Frozen configurations, preregistered confirmations, complete failure
-  denominators, whole-collection holdouts, and publishable data are included.
-- Fingerprint drift is not called degradation. Capability regression uses a
-  separate canary, paired McNemar tests, power planning, and Holm correction.
-
-TraceOne reuses and adapts ModelTrace's marginal Hellinger and ordered-block features
-and reference corpus. See [third_party/NOTICE.md](../app/third_party/NOTICE.md) for the
-license and modification boundary. ModelTrace also credits the earlier
-[hlwy-ai-checker](https://github.com/hanlinwenyuan/hlwy-ai-checker); TraceOne respects
-and acknowledges that community lineage as well. See
-[ACKNOWLEDGEMENTS_EN.md](../app/docs/ACKNOWLEDGEMENTS_EN.md) for full acknowledgements and
-[docs/research.en.md](../app/docs/research.en.md) for research references.
-
-## The single question
-
-The [exact frozen 48-pair question](../app/prompts/identity-pairs48-v1.txt) matches what the
-website copies and what the blind test used. The answer is one JSON array of 48
-`[integer, brand name]` pairs. The older [315-number question](../app/prompts/identity-replacement-v1.txt)
-and [historical schema-based question](../app/prompts/identity-v3-schema.txt) remain available.
+<details>
+<summary><strong>Early seven- and five-model tests, failures and rejection limits</strong></summary>
 
 ## All three seven-model confirmations failed their prespecified gate
 
@@ -310,6 +359,16 @@ an independent provider. The largest weakness is held-out GPT-5.4: `supported`
 still accepts 20/36. Rejection of labels already present in a full bank is only a
 registered-distractor check, not true OOD evidence. See
 [data/open-world-development-v2.json](../app/data/open-world-development-v2.json).
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>Offline scoring and replication</strong></summary>
+
+<details>
+<summary><strong>Node.js and Python commands</strong></summary>
 
 ## Identify offline and use the historical Python CLI
 
@@ -385,6 +444,11 @@ PYTHONPATH=src python3 scripts/evaluate_live.py \
   data/public/confirmation-v10.jsonl --output /tmp/traceone-v11-eval.json
 ```
 
+</details>
+
+<details>
+<summary><strong>Paired tests for capability changes</strong></summary>
+
 ## Degradation detection
 
 The identity probe detects route behavior; it cannot prove capability degradation.
@@ -412,6 +476,11 @@ and are not an observed degradation rate. `scripts/collect_canary.py` and
 separate call to preserve item-level pairing; this is outside the one-call identity
 budget.
 
+</details>
+
+<details>
+<summary><strong>Release manifests, evidence and limitations</strong></summary>
+
 ## Evidence and limitations
 
 [Changelog](../app/docs/CHANGELOG.md) · [Citation](../CITATION.cff) · [License](../LICENSE)
@@ -432,3 +501,9 @@ a detector error, natural variation, or real route substitution. TraceOne report
 observable evidence; it does not claim to observe server weights.
 
 MIT License.
+
+</details>
+
+</details>
+
+Our thanks to [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent fingerprinting research, [TraceAGY](https://github.com/wangchao0708/Trace_AGY) and [Tapan Parikh](https://arxiv.org/abs/2610.28272v1). [Full credits](../app/docs/ACKNOWLEDGEMENTS_EN.md)
