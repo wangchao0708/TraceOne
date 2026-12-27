@@ -1,6 +1,6 @@
 # 自动识别与验证 / Auto mode and evaluation
 
-[中文结果](../README.md) · [English results](../README_EN.md) · [试用 / Try it](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/)
+[中文结果](../../.github/README.md) · [English results](../../.github/README_EN.md) · [试用 / Try it](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/)
 
 ## 从回答到判定
 
@@ -29,7 +29,7 @@ The original five-route Carbon exclusion accepted 17/20 archived Carbon response
 
 ## 复算 / Replay
 
-Run from the repository root with Node.js 22. The last two commands select a platform explicitly. The optional Python script rebuilds only the Codex support data from public development references.
+From the repository root, run `cd app` first. Use Node.js 22. The last two commands select a platform explicitly. The optional Python script rebuilds only the Codex support data from public development references.
 
 ```sh
 node scripts/test_mixed48.mjs

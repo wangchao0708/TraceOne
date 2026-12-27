@@ -22,10 +22,16 @@ def main() -> None:
     parser.add_argument("config", type=Path)
     parser.add_argument("--revision", help="verify a historical config and assets at this Git commit")
     args = parser.parse_args()
+    # Historical release commits stored paths at the root, newer ones under app/.
+    prefix = ""
+    if args.revision and subprocess.check_output([
+        "git", "-C", str(PROJECT.parent), "ls-tree", "--name-only", args.revision, "--", PROJECT.name
+    ]).strip():
+        prefix = PROJECT.name + "/"
     def read_asset(path: str | Path) -> bytes:
         relative = (PROJECT / path).resolve().relative_to(PROJECT).as_posix()
         if args.revision:
-            return subprocess.check_output(["git", "-C", str(PROJECT), "show", f"{args.revision}:{relative}"])
+            return subprocess.check_output(["git", "-C", str(PROJECT), "show", f"{args.revision}:{prefix}{relative}"])
         return (PROJECT / relative).read_bytes()
 
     config = json.loads(read_asset(args.config))

@@ -31,6 +31,12 @@ def main() -> None:
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--revision", help="verify historical assets at this git revision")
     args = parser.parse_args()
+    # Historical release commits stored paths at the root, newer ones under app/.
+    prefix = ""
+    if args.revision and subprocess.check_output([
+        "git", "-C", str(PROJECT.parent), "ls-tree", "--name-only", args.revision, "--", PROJECT.name
+    ]).strip():
+        prefix = PROJECT.name + "/"
     payload = json.loads(args.manifest.read_text(encoding="utf-8"))
     checks = []
     for location, relative, expected in entries(payload):
@@ -40,7 +46,7 @@ def main() -> None:
         except ValueError as error:
             raise ValueError(f"manifest path escapes project: {relative}") from error
         if args.revision:
-            blob = f"{args.revision}:{path.relative_to(PROJECT).as_posix()}"
+            blob = f"{args.revision}:{prefix}{path.relative_to(PROJECT).as_posix()}"
             content = subprocess.check_output(["git", "-C", str(PROJECT), "show", blob])
         else:
             content = path.read_bytes()

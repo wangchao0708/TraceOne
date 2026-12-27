@@ -1,18 +1,18 @@
-# TraceOne
-
-[简体中文](README.md) | [English](README_EN.md)
-
 <p align="center">
-  <a href="https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/">
-    <img src="docs/assets/quick-online.svg" alt="快速在线使用" width="280" />
+  <a href="https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/?lang=en">
+    <img src="../app/docs/assets/quick-online.svg" alt="Open TraceOne online" width="240" />
   </a>
 </p>
+
+# TraceOne
+
+[简体中文](README.md) · [English](README_EN.md) · [Source](../app) · [Usage](../app/docs/site.en.md) · [Credits](../app/docs/ACKNOWLEDGEMENTS_EN.md)
 
 **Auto is the default.** Ask once for 48 number–brand pairs. TraceOne estimates the closest platform and model among 11 GPT and 7 Gemini profiles. You can still select Codex or Antigravity. Scoring stays in the browser, and the expected model only enters the subsequent consistency check. A fingerprint cannot verify the actual client, model weights or a loss of ability.
 
 **[Pelican comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)** groups animated SVGs by Codex and Gemini. Enlarge a work or use the arrows to change reasoning effort for the same model. [Compare two efforts](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#compare), try a blind pair or download the originals. This visual comparison is separate from the classifier and carries no intelligence score.
 
-Gallery coverage is 14/18 models with 58 original animations. Carbon is pending. Three older Gemini models were unavailable. [Prompt and provenance](docs/pelicans.md)
+Gallery coverage is 14/18 models with 58 original animations. Carbon is pending. Three older Gemini models were unavailable. [Prompt and provenance](../app/docs/pelicans.md)
 
 ## Independent blind tests
 
@@ -30,7 +30,7 @@ We froze the scoring rules before each round and used new Antigravity CLI sessio
 
 R1 rejected **27/30 Claude requests**, including one unparsable answer. Three Opus responses were attributed to Helium. R2 added symmetric abstention for uncertain platform decisions. It rejects 30/30 on the R1 answers in hindsight. Only the last two rows independently test this revision. Eight trials per route give limited evidence.
 
-[66 anonymized attempts](data/public/confirmation-mixed48.jsonl) · [Frozen hashes and results](config/release-mixed48.json) · [Method and limits](docs/mixed48.md)
+[66 anonymized attempts](../app/data/public/confirmation-mixed48.jsonl) · [Frozen hashes and results](../app/config/release-mixed48.json) · [Method and limits](../app/docs/mixed48.md)
 
 ## Historical replay across 18 models
 
@@ -62,7 +62,7 @@ This replay uses each model’s most recent public confirmation batch before thi
 
 **Unknown siblings remain difficult.** After excluding Carbon and refitting the six remaining Gemini profiles, the system still accepted 20/20 of the recent archived Carbon responses as another model. Do not extrapolate from Claude rejection to all unknown routes.
 
-We thank [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent, reproducible number fingerprinting work, [TraceAGY](https://github.com/wangchao0708/Trace_AGY) for the Gemini scorer and data, and [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) for the brand preference research. [Reuse and licensing](third_party/NOTICE.md) · [Gemini archive](docs/antigravity.en.md) · [Codex archive](docs/pairs48.md)
+We thank [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent, reproducible number fingerprinting work, [TraceAGY](https://github.com/wangchao0708/Trace_AGY) for the Gemini scorer and data, and [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) for the brand preference research. [Reuse and licensing](../app/third_party/NOTICE.md) · [Gemini archive](../app/docs/antigravity.en.md) · [Codex archive](../app/docs/pairs48.md)
 
 ## Earlier release · GPT-6.3 Astra blind test, 2026-12-13
 
@@ -88,7 +88,7 @@ We thank [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent, 
 
 **Cost.** Both scorers used the same answer, adding zero model calls or tokens. Medians over 165 successful calls on Codex CLI 0.177.3, Low, without an output schema were 15,031 input tokens including context (5,244 uncached), 304 output, 15,355 total and 21.1 seconds. Fingerprints measure behavior under these conditions and cannot establish model identity or a loss of capability.
 
-[Method](docs/pairs48.md) · [Anonymized replay](data/public/confirmation-astra63-v1.jsonl) · [Release manifest](config/release-astra63-v1.json)
+[Method](../app/docs/pairs48.md) · [Anonymized replay](../app/data/public/confirmation-astra63-v1.jsonl) · [Release manifest](../app/config/release-astra63-v1.json)
 
 ## Earlier ten-route 48-pair blind test
 
@@ -127,7 +127,7 @@ The full ten-route classifier and strict holdout use separate scoring paths. The
 The paired comparison shares prompts, responses, and request usage. The table compares two acquisition batches.
 Input includes Codex context and cached tokens. The result measures behavior under the tested prompt and reasoning setting.
 A fingerprint result alone cannot establish served weights or a loss of capability.
-[Method and replay](docs/pairs48.md) · [Anonymized responses](data/public/confirmation-pairs48-v1.jsonl) · [Frozen manifest](config/release-pairs48-v1.json)
+[Method and replay](../app/docs/pairs48.md) · [Anonymized responses](../app/data/public/confirmation-pairs48-v1.jsonl) · [Frozen manifest](../app/config/release-pairs48-v1.json)
 
 **Follow-up checks.** On 30 new sessions per route, the published and candidate scorers scored 287/300 and 288/300 on the same answers (paired p-value 1.00, zero extra tokens). In a separate two-route test of a six-row coding prompt, both versions scored 26/30 for identification. Strict holdout false accepts for Astra went from 6/15 to 5/15, while correct accepts for Sol went from 14/15 to 12/15.
 
@@ -136,7 +136,7 @@ generously shared work turned numerical selection bias into a reproducible finge
 references, and evaluation workflows, and directly made TraceOne possible. We thank Tapan Parikh for
 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1).
 The paper's clear separation of first-recalled and recommended brands directly inspired our brand tasks.
-[Adaptations and attribution](third_party/NOTICE.md)
+[Adaptations and attribution](../app/third_party/NOTICE.md)
 
 ## Historical v0.5.0 315-number confirmation for new routes
 
@@ -170,7 +170,7 @@ The batch used Codex subscription, CLI 0.171.0-alpha.13, Low reasoning, no separ
 no paid API, and no quota reset. Requested routes do not independently attest served weights.
 Other runtimes or reasoning levels need fresh validation. Fifteen samples per route are a
 small-batch point estimate, not a stable accuracy guarantee or evidence of capability loss.
-[Method, failed trials, and rejection limits](docs/current.en.md) · [150 anonymous responses](data/public/confirmation-gpt62-v1.jsonl) · [Release manifest](config/release-v0.5.0.json)
+[Method, failed trials, and rejection limits](../app/docs/current.en.md) · [150 anonymous responses](../app/data/public/confirmation-gpt62-v1.jsonl) · [Release manifest](../app/config/release-v0.5.0.json)
 
 ## v0.4.1 per-model blind confirmation
 
@@ -194,7 +194,7 @@ misclassifications and `unknown` responses.
 The only change was a correctly identified GPT-5.6 Luna response missing its closing
 brace. Each route met the preset 14/15 floor. The exact one-sided paired p-value was 0.50.
 The evaluation used Codex subscription, CLI 0.169.0-alpha.11.1, and Low reasoning.
-[Confirmation and rejection evidence](docs/current.en.md)
+[Confirmation and rejection evidence](../app/docs/current.en.md)
 
 ## Use it online
 
@@ -215,7 +215,7 @@ consistency screen. Capability loss still requires the separate canary evaluatio
 cannot be concluded from one fingerprint mismatch alone.
 
 Auto is selected initially. Choose Codex to access older profiles. Use the historical profile for GPT-5.5
-or to reproduce v0.3.0. [Web workflow](docs/site.en.md)
+or to reproduce v0.3.0. [Web workflow](../app/docs/site.en.md)
 
 ## Extensions built on ModelTrace
 
@@ -237,19 +237,19 @@ of the original work.
   separate canary, paired McNemar tests, power planning, and Holm correction.
 
 TraceOne reuses and adapts ModelTrace's marginal Hellinger and ordered-block features
-and reference corpus. See [third_party/NOTICE.md](third_party/NOTICE.md) for the
+and reference corpus. See [third_party/NOTICE.md](../app/third_party/NOTICE.md) for the
 license and modification boundary. ModelTrace also credits the earlier
 [hlwy-ai-checker](https://github.com/hanlinwenyuan/hlwy-ai-checker); TraceOne respects
 and acknowledges that community lineage as well. See
-[ACKNOWLEDGEMENTS_EN.md](ACKNOWLEDGEMENTS_EN.md) for full acknowledgements and
-[docs/research.en.md](docs/research.en.md) for research references.
+[ACKNOWLEDGEMENTS_EN.md](../app/docs/ACKNOWLEDGEMENTS_EN.md) for full acknowledgements and
+[docs/research.en.md](../app/docs/research.en.md) for research references.
 
 ## The single question
 
-The [exact frozen 48-pair question](prompts/identity-pairs48-v1.txt) matches what the
+The [exact frozen 48-pair question](../app/prompts/identity-pairs48-v1.txt) matches what the
 website copies and what the blind test used. The answer is one JSON array of 48
-`[integer, brand name]` pairs. The older [315-number question](prompts/identity-replacement-v1.txt)
-and [historical schema-based question](prompts/identity-v3-schema.txt) remain available.
+`[integer, brand name]` pairs. The older [315-number question](../app/prompts/identity-replacement-v1.txt)
+and [historical schema-based question](../app/prompts/identity-v3-schema.txt) remain available.
 
 ## All three seven-model confirmations failed their prespecified gate
 
@@ -259,7 +259,7 @@ TraceOne one-call matched 101/105, but GPT-6 Astra and Luna were each 13/15,
 below the preregistered 14/15 per-route threshold. The same-response ModelTrace
 one-call result was also 101/105; its three-call arm was 35/35. This failed
 batch remains visible and cannot support a comprehensive superiority claim.
-See [docs/results.en.md](docs/results.en.md).
+See [docs/results.en.md](../app/docs/results.en.md).
 
 The subsequently frozen `release-candidate-v10` matched 98/105 on independent
 `confirmation-v9`: GPT-5.6 Sol was 13/15 and GPT-6 Sol 12/15, again below the
@@ -271,7 +271,7 @@ The historical 315-choice v11 adds raw number-frequency features. On its fresh
 prespecified ≥14/15 per-route gate. On the same responses, ModelTrace one-call
 matched 104/105 and disjoint three-call decisions matched 35/35. Seven-route
 support is usable experimentally, not a verified comprehensive advantage over
-upstream. See [docs/results.en.md](docs/results.en.md) for the complete failures.
+upstream. See [docs/results.en.md](../app/docs/results.en.md) for the complete failures.
 
 ## Historical 0.1.0 five-model confirmation
 
@@ -290,8 +290,8 @@ comparator, but that is not a statistically significant advantage or a formal
 non-inferiority result. Precisely, each per-model point estimate was no lower in this
 batch, Sol gained one item, and one-call and three-call accuracy point estimates
 matched. Wilson intervals and every
-decision are in [data/confirmation-v7-evaluation.json](data/confirmation-v7-evaluation.json)
-and [data/confirmation-v7-head-to-head.json](data/confirmation-v7-head-to-head.json).
+decision are in [data/confirmation-v7-evaluation.json](../app/data/confirmation-v7-evaluation.json)
+and [data/confirmation-v7-head-to-head.json](../app/data/confirmation-v7-head-to-head.json).
 
 Labels are Codex `requested_model` values, not independent attestation of served
 weights.
@@ -309,11 +309,11 @@ This is tuned development evidence using upstream samples, not a blind test from
 an independent provider. The largest weakness is held-out GPT-5.4: `supported`
 still accepts 20/36. Rejection of labels already present in a full bank is only a
 registered-distractor check, not true OOD evidence. See
-[data/open-world-development-v2.json](data/open-world-development-v2.json).
+[data/open-world-development-v2.json](../app/data/open-world-development-v2.json).
 
 ## Identify offline and use the historical Python CLI
 
-Use Node.js 22 for offline scoring. Auto and the manual profiles use the website classifiers.
+From the repository root, enter `app/` with `cd app`. Run the examples below from that directory. Use Node.js 22 for offline scoring. Auto and the manual profiles use the website classifiers.
 
 ```sh
 # Auto
@@ -336,8 +336,9 @@ Requires Python 3.11 or newer.
 
 ```text
 python3 -m venv .venv
-.venv/bin/pip install -e .
-.venv/bin/python -m unittest discover -s tests -v
+source .venv/bin/activate
+python -m pip install -e ..
+python -m unittest discover -s tests -v
 ```
 
 Print the packaged frozen prompt:
@@ -413,15 +414,17 @@ budget.
 
 ## Evidence and limitations
 
-- Release manifest: [config/release-v0.1.0.json](config/release-v0.1.0.json)
-- Protocol: [docs/protocol.en.md](docs/protocol.en.md)
-- Results and failure history: [docs/results.en.md](docs/results.en.md)
-- Research and negative results: [docs/research.en.md](docs/research.en.md)
-- Sanitized public data: [data/public](data/public)
-- Public-data, privacy, and integrity checks: [docs/protocol.en.md](docs/protocol.en.md)
-- Upstream work and full acknowledgements: [ACKNOWLEDGEMENTS_EN.md](ACKNOWLEDGEMENTS_EN.md)
-- Contributors and AI-assistance boundary: [CONTRIBUTORS.md](CONTRIBUTORS.md)
-- Web implementation and validation: [docs/site.en.md](docs/site.en.md)
+[Changelog](../app/docs/CHANGELOG.md) · [Citation](../CITATION.cff) · [License](../LICENSE)
+
+- Release manifest: [config/release-v0.1.0.json](../app/config/release-v0.1.0.json)
+- Protocol: [docs/protocol.en.md](../app/docs/protocol.en.md)
+- Results and failure history: [docs/results.en.md](../app/docs/results.en.md)
+- Research and negative results: [docs/research.en.md](../app/docs/research.en.md)
+- Sanitized public data: [data/public](../app/data/public)
+- Public-data, privacy, and integrity checks: [docs/protocol.en.md](../app/docs/protocol.en.md)
+- Upstream work and full acknowledgements: [ACKNOWLEDGEMENTS_EN.md](../app/docs/ACKNOWLEDGEMENTS_EN.md)
+- Contributors and AI-assistance boundary: [CONTRIBUTORS.md](../app/docs/CONTRIBUTORS.md)
+- Web implementation and validation: [docs/site.en.md](../app/docs/site.en.md)
 
 Fingerprints can drift with the system prompt, runtime, reasoning effort, wrapper,
 and service updates. Without routing logs or trusted attestation, a mismatch may be

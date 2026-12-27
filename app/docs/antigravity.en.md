@@ -55,7 +55,7 @@ None of the 120 final confirmation responses shared an entire normalized sequenc
 
 ## Offline replay
 
-Run these commands at the repository root with Node.js 22 or newer. The first replays the confirmation and rejection data. The second identifies a locally saved Gemini response.
+From the repository root, run `cd app` first. Use Node.js 22 or newer. The first replays the confirmation and rejection data. The second identifies a locally saved Gemini response.
 
 ```sh
 node scripts/test_antigravity.mjs
@@ -65,7 +65,7 @@ node scripts/identify_antigravity.mjs answer.json
 To refit locally, use Python 3.12, NumPy 1.26.4, scikit-learn 1.4.2 and a trusted local checkout of [TraceAGY at d5de777](https://github.com/wangchao0708/Trace_AGY/tree/d5de777dc017bb74a41ca6baf47b4da3095617c9). This runs its training code. Use a fresh output path. Floating-point results may differ across systems.
 
 ```sh
-python scripts/refit_antigravity.py --traceagy ../Trace_AGY --output gemini-refit.json
+python scripts/refit_antigravity.py --traceagy ../../Trace_AGY --output gemini-refit.json
 ```
 
 We thank TraceAGY for publishing its six-route Gemini reference bank, fitted parameters and individual confirmation responses, which made it possible to check every verdict during this integration. Numerical fingerprinting builds on xqy2006’s ModelTrace. The brand tasks draw on Tapan Parikh’s work on naming and recommendation preferences. [TraceAGY](https://github.com/wangchao0708/Trace_AGY) · [ModelTrace](https://github.com/xqy2006/ModelTrace) · [Parikh’s paper](https://arxiv.org/abs/2610.28272v1) · [Licensing and attribution](../third_party/NOTICE.md)

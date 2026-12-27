@@ -55,7 +55,7 @@
 
 ## 离线复现
 
-在仓库根目录用 Node.js 22 或更高版本运行。第一条重放确认与拒识数据，第二条识别保存在本地的 Gemini 回答。
+请先在仓库根目录执行 `cd app`，再用 Node.js 22 或更高版本运行。第一条重放确认与拒识数据，第二条识别保存在本地的 Gemini 回答。
 
 ```sh
 node scripts/test_antigravity.mjs
@@ -65,7 +65,7 @@ node scripts/identify_antigravity.mjs answer.json
 本地重新拟合使用 Python 3.12、NumPy 1.26.4、scikit-learn 1.4.2 和可信的 [TraceAGY 固定版本 d5de777](https://github.com/wangchao0708/Trace_AGY/tree/d5de777dc017bb74a41ca6baf47b4da3095617c9)。下方命令会运行该版本的训练代码，输出到新文件。不同环境的浮点数可能略有差异。
 
 ```sh
-python scripts/refit_antigravity.py --traceagy ../Trace_AGY --output gemini-refit.json
+python scripts/refit_antigravity.py --traceagy ../../Trace_AGY --output gemini-refit.json
 ```
 
 感谢 TraceAGY 公开六路 Gemini 的专用参考库、训练参数和逐条确认数据，使本次移植可以核对每一条判定。数字指纹沿用 xqy2006 的 ModelTrace，品牌任务借鉴 Tapan Parikh 对命名与推荐偏好的研究。[TraceAGY](https://github.com/wangchao0708/Trace_AGY) · [ModelTrace](https://github.com/xqy2006/ModelTrace) · [Parikh 的论文](https://arxiv.org/abs/2610.28272v1) · [许可与归属](../third_party/NOTICE.md)

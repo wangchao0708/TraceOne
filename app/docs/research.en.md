@@ -22,7 +22,7 @@ reproducible features, bank, and corpus, then adds a single-call protocol, curre
 Codex enrollment, open-set rejection, frozen confirmation, and a separate degradation
 test. Comparative numbers describe differences under this repository's protocol and
 do not diminish the originality or value of the upstream work. See
-[ACKNOWLEDGEMENTS_EN.md](../ACKNOWLEDGEMENTS_EN.md) and
+[ACKNOWLEDGEMENTS_EN.md](ACKNOWLEDGEMENTS_EN.md) and
 [third_party/NOTICE.md](../third_party/NOTICE.md) for the full acknowledgement and
 reuse boundary.
 

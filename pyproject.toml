@@ -7,7 +7,7 @@ name = "traceone"
 version = "0.5.0"
 description = "Single-call behavioral route attribution and degradation auditing for Codex models"
 license = {file = "LICENSE"}
-readme = "README.md"
+readme = ".github/README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<3"]
 
@@ -15,10 +15,10 @@ dependencies = ["numpy>=1.26,<3"]
 traceone = "traceone.cli:main"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = {"" = "app/src"}
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["app/src"]
 
 [tool.setuptools.package-data]
 traceone = [

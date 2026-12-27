@@ -114,6 +114,8 @@ eight-class fitting, and web disclosures while retaining the accepted seven-clas
 
 Reproduction is offline and does not launch new model calls:
 
+From the repository root, run `cd app` before using the commands below.
+
 ```text
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python3 scripts/evaluate_gpt61_development.py
 ```

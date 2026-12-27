@@ -90,6 +90,8 @@ ridge（alpha=1、gamma=1）。
 
 复现无需 API，也不会触发新采样：
 
+下列命令从 `app/` 目录运行。请先在仓库根目录执行 `cd app`。
+
 ```text
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python3 scripts/evaluate_gpt61_development.py
 ```

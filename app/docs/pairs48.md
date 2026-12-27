@@ -28,6 +28,8 @@ The browser loads the core parameters and the [6.3 extension](../dist/data/astra
 
 The final version scored 146/150 versus 142/150 for the predecessor on the same fresh responses. Another experiment earlier in development reached 142/150 with Sol strict recall of 12/15. In the final batch, the original strict rule falsely accepted Astra 6/15 and correctly accepted Sol 15/15. The final reserve raised those counts to 7/15 and 15/15 respectively. The pair check had zero net benefit in the final full-catalog batch. The same-batch full-catalog gain came from recovering four additional answers overall. These observations apply to Codex Low reasoning and the frozen protocol.
 
+从仓库根目录执行 `cd app` 后再运行下列命令。 / Run the commands below from `app/`.
+
 ```sh
 node scripts/test_pairs48.mjs
 node scripts/identify_pairs48.mjs answer.json

@@ -18,7 +18,7 @@ TraceOne 的贡献建立在这条优秀工作脉络上：保留并明确归因�
 bank 与语料，再补充 single-call 协议、当前 Codex enrollment、open-set rejection、
 冻结盲测和独立降质检验。任何对照数字都只描述本文协议下的差异，不削弱原工作
 的首创性与价值。完整致谢和复用边界见
-[ACKNOWLEDGEMENTS.md](../ACKNOWLEDGEMENTS.md) 与
+[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) 与
 [third_party/NOTICE.md](../third_party/NOTICE.md)。
 
 ## 近期工作如何影响设计

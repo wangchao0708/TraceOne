@@ -27,7 +27,7 @@ GPT-5.5 使用“历史版”，对应 `--method optimized`。
 发布成功不改变未通过研究门槛的结论。也可运行相同网页源码：
 
 ```text
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory app/dist
 ```
 
 在同一机器打开http://127.0.0.1:8000。仅绑定loopback，不对外发布；Ctrl+C停止。

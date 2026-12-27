@@ -36,6 +36,8 @@ The catalog stores Low originals in `items` and additional settings in `variants
 
 After changing an original or the preview script, run `node scripts/sync_pelican_previews.mjs` to rebuild the default selection and script hashes. The gallery starts with the default works and an index of other efforts in `pelican-wall.json`. It loads `pelicans.json` on the first request for a different effort. The preview clock limits animation frame callbacks to 30 per second, or 24 with more than three visible works. Enlarged and side-by-side views keep the original timing.
 
+从仓库根目录执行 `cd app` 后再运行下列命令。 / Run the commands below from `app/`.
+
 ```sh
 node scripts/test_pelicans.mjs
 ```

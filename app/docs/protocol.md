@@ -164,6 +164,8 @@ enrollment、最终确认混用。原问题与改进问题的数据分别拟合�
 
 冻结历史版本须在其原始 Git 提交上校验，不能修改旧 digest 来迁就新代码：
 
+下列命令从 `app/` 目录运行。请先在仓库根目录执行 `cd app`。
+
 ```text
 python3 scripts/verify_frozen.py config/release-candidate-v11.json --revision 8d70a3b
 ```

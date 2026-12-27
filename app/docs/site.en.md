@@ -24,7 +24,7 @@ commit `f9ab16d`, the repository's 315-choice question and frozen classifier.
 Deployment does not change the failed research gate. Run the same source locally:
 
 ```text
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory app/dist
 ```
 
 Open http://127.0.0.1:8000 on the same machine. Loopback only, not public hosting;

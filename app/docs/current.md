@@ -8,7 +8,7 @@
 当前默认配置新增 GPT-6.2 Sol 与 Astra。沿用原问题、一次调用和 315 个请求数字。
 150 条新盲测合计 129/150，新增两类各 15/15、14/15，新增门槛通过。
 原八路同批 100/120，整体十路逐类门槛未过；6.1 Sol 为 1/15，当前无法可靠识别。
-[完整逐模型表](../README.md#v050-新增模型盲测) · [匿名回放](../data/public/confirmation-gpt62-v1.jsonl) · [发布清单](../config/release-v0.5.0.json)
+[完整逐模型表](../../.github/README.md#历史-v050-数字版新增模型盲测) · [匿名回放](../data/public/confirmation-gpt62-v1.jsonl) · [发布清单](../config/release-v0.5.0.json)
 
 ### 在 ModelTrace 基础上的方法变化
 
@@ -26,6 +26,8 @@ v0.4.1 的八类判定作为基础，在其输出为 Astra 或 6.1 Sol 的有限
 
 公开内容包含运行参数、完整匿名确认回放及汇总证据，不包含原始私有采集日志。
 可复算发布判定与跨语言结果；原始训练流程的完全重采集需使用自己的 Codex 账户。
+
+下列命令从 `app/` 目录运行。请先在仓库根目录执行 `cd app`。
 
 ```text
 python3 scripts/verify_release.py config/release-v0.5.0.json
@@ -68,7 +70,7 @@ node scripts/test_gpt62_classifier.mjs
 对这批均匀样本和另外 252 条匹配长度的 ModelTrace 参考片段，分别施加三种语法损坏，
 两版的每组接纳数均为 0。这些相关变体和参考样本用于压力测试，真实域外 API 的拒识率仍待验证。
 
-[逐模型结果](../README.md#v041-逐模型盲测) · [公开回放样本](../data/public/confirmation-bounded-repairs-v1.jsonl) · [冻结清单](../config/release-v0.4.1.json)
+[逐模型结果](../../.github/README.md#v041-逐模型盲测) · [公开回放样本](../data/public/confirmation-bounded-repairs-v1.jsonl) · [冻结清单](../config/release-v0.4.1.json)
 
 ## v0.4.0 历史确认
 

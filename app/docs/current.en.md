@@ -9,7 +9,7 @@ The default profile adds GPT-6.2 Sol and Astra while retaining the original ques
 315 requested integers. Fresh confirmation matched 129/150; the two new routes scored
 15/15 and 14/15. The new-route gate passed. The original eight scored 100/120;
 the all-ten-route gate failed, with 6.1 Sol at 1/15 and unreliable under current conditions.
-[Per-route results](../README_EN.md#v050-blind-confirmation-for-new-routes) · [Anonymous replay](../data/public/confirmation-gpt62-v1.jsonl) · [Manifest](../config/release-v0.5.0.json)
+[Per-route results](../../.github/README_EN.md#historical-v050-315-number-confirmation-for-new-routes) · [Anonymous replay](../data/public/confirmation-gpt62-v1.jsonl) · [Manifest](../config/release-v0.5.0.json)
 
 ### Extension of ModelTrace
 
@@ -32,6 +32,8 @@ This does not guarantee rejection of all out-of-domain models.
 Published artifacts include runtime parameters, the complete anonymous confirmation replay,
 and aggregate evidence. Raw private collection logs are excluded. Release decisions and
 cross-language results can be replayed; fully recollecting training data requires your own Codex account.
+
+From the repository root, run `cd app` before using the commands below.
 
 ```text
 python3 scripts/verify_release.py config/release-v0.5.0.json
@@ -87,7 +89,7 @@ applied to those uniform samples and 252 matched-length ModelTrace slices.
 These related variants and reference samples measure stress-test behavior.
 Real outside-API rejection remains unvalidated.
 
-[Per-model results](../README_EN.md#v041-per-model-blind-confirmation) · [Public replay samples](../data/public/confirmation-bounded-repairs-v1.jsonl) · [Frozen manifest](../config/release-v0.4.1.json)
+[Per-model results](../../.github/README_EN.md#v041-per-model-blind-confirmation) · [Public replay samples](../data/public/confirmation-bounded-repairs-v1.jsonl) · [Frozen manifest](../config/release-v0.4.1.json)
 
 ## v0.4.0 historical confirmation
 

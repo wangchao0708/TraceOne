@@ -190,6 +190,8 @@ confirmation, and Python/JavaScript parity are complete.
 Verify historical freezes at their original Git commits rather than changing old
 digests to match new code:
 
+From the repository root, run `cd app` before using the commands below.
+
 ```text
 python3 scripts/verify_frozen.py config/release-candidate-v11.json --revision 8d70a3b
 ```

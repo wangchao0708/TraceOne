@@ -1,18 +1,18 @@
-# TraceOne
-
-[简体中文](README.md) | [English](README_EN.md)
-
 <p align="center">
   <a href="https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/">
-    <img src="docs/assets/quick-online.svg" alt="快速在线使用" width="280" />
+    <img src="../app/docs/assets/quick-online.svg" alt="快速在线使用" width="240" />
   </a>
 </p>
+
+# TraceOne
+
+[简体中文](README.md) · [English](README_EN.md) · [源代码](../app) · [使用说明](../app/docs/site.md) · [致谢](../app/docs/ACKNOWLEDGEMENTS.md)
 
 **默认自动识别平台。** 提问一次，粘贴 48 对数字与品牌，TraceOne 会在 11 款 GPT 和 7 款 Gemini 中识别最接近的平台与型号。也可手动选择 Codex 或 Antigravity。评分在浏览器本地完成，预期型号只用于核对结果。指纹无法证明真实客户端、权重身份或能力下降。
 
 **[鹈鹕测智 · 观看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html)**　同一道中文题，按 Codex 和 Gemini 分区看作品。点击可放大，用左右箭头切换同一模型的推理强度。也可[双屏对照](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare)不同档位、盲看两款模型或下载原作。动画不参与指纹识别，也不用于给模型打分。
 
-已收录 14/18 款模型的 58 份原作。Carbon 原作待补录，另三款旧 Gemini 暂时无法调用。[原题与来源](docs/pelicans.md)
+已收录 14/18 款模型的 58 份原作。Carbon 原作待补录，另三款旧 Gemini 暂时无法调用。[原题与来源](../app/docs/pelicans.md)
 
 ## 全新盲测
 
@@ -30,7 +30,7 @@
 
 R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误判为 Helium。R2 将平台判断的保留区间改为两侧对称，证据弱时返回未知。R2 在 R1 的回答上重放得到 30/30，这批回答已参与改进。只有表中最后两行是对 R2 的独立验证，每款 8 次，样本仍少。
 
-[66 次匿名记录](data/public/confirmation-mixed48.jsonl) · [冻结摘要与结果](config/release-mixed48.json) · [方法与限制](docs/mixed48.md)
+[66 次匿名记录](../app/data/public/confirmation-mixed48.jsonl) · [冻结摘要与结果](../app/config/release-mixed48.json) · [方法与限制](../app/docs/mixed48.md)
 
 ## 18 款模型逐项准确率 · 历史回放
 
@@ -62,7 +62,7 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 
 **未收录的同系列型号仍容易误判。** 从训练和参考库中移除 Carbon，用其余六款 Gemini 重新拟合后，最近一批历史 Carbon 回答仍有 20/20 被误接纳为其他型号。Claude 的拒识率无法代表所有未知型号。
 
-特别感谢 [ModelTrace](https://github.com/xqy2006/ModelTrace) 将数字选择偏好发展为优秀且可复现的行为指纹方法，感谢 [TraceAGY](https://github.com/wangchao0708/Trace_AGY) 的 Gemini 评分器和数据，以及 [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) 对品牌偏好的研究。[沿用范围和许可](third_party/NOTICE.md) · [Gemini 归档](docs/antigravity.md) · [Codex 归档](docs/pairs48.md)
+特别感谢 [ModelTrace](https://github.com/xqy2006/ModelTrace) 将数字选择偏好发展为优秀且可复现的行为指纹方法，感谢 [TraceAGY](https://github.com/wangchao0708/Trace_AGY) 的 Gemini 评分器和数据，以及 [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) 对品牌偏好的研究。[沿用范围和许可](../app/third_party/NOTICE.md) · [Gemini 归档](../app/docs/antigravity.md) · [Codex 归档](../app/docs/pairs48.md)
 
 <a id="一问-48-对的最新独立盲测"></a>
 
@@ -90,7 +90,7 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 
 **消耗**　两版共用同一份回答，新增判别在本地完成，额外模型请求和 Token 均为 0。Codex CLI 0.177.3、Low、无输出 Schema，165 次成功调用的中位数为输入 15,031 Token（含上下文，未缓存 5,244）、输出 304、合计 15,355，耗时 21.1 秒。指纹反映给定条件下的行为，无法证明真实权重身份或能力下降。
 
-[方法与复现](docs/pairs48.md) · [匿名回答](data/public/confirmation-astra63-v1.jsonl) · [发布清单](config/release-astra63-v1.json)
+[方法与复现](../app/docs/pairs48.md) · [匿名回答](../app/data/public/confirmation-astra63-v1.jsonl) · [发布清单](../app/config/release-astra63-v1.json)
 
 ## 历史十路一问 48 对盲测
 
@@ -127,11 +127,11 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 
 同批两套评分共享同一条题目和同一份回答，因此请求用量相同。表格比较的是两个采样批次，输入含 Codex 上下文与缓存。
 结果体现特定提示和推理档位下的统计行为，不能单凭指纹推断实际服务权重或模型能力下降。
-[完整方法与复现](docs/pairs48.md) · [匿名回放](data/public/confirmation-pairs48-v1.jsonl) · [冻结清单](config/release-pairs48-v1.json)
+[完整方法与复现](../app/docs/pairs48.md) · [匿名回放](../app/data/public/confirmation-pairs48-v1.jsonl) · [冻结清单](../app/config/release-pairs48-v1.json)
 
 **后续复测。** 十路各 30 个新会话，同一份原题回答由发布评分与候选评分分别判读，正确数为 287/300 和 288/300（配对 p 值 1.00，额外 Token 为 0）。另一次六行编码的两路独立对照，两版普通识别均为 26/30，Astra 严格误接纳从 6/15 到 5/15，Sol 正确接纳从 14/15 到 12/15。
 
-**致谢。** 感谢 xqy2006 的 [ModelTrace](https://github.com/xqy2006/ModelTrace)。它把数字选择偏差发展为有公开特征、参考库和采集验证流程的完整指纹方法，为社区提供了优秀、可复现的研究基础，也是 TraceOne 的直接起点。感谢 Tapan Parikh 的 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1)，论文对「首先想到」与「实际推荐」的清晰区分直接启发了品牌任务。类别和许可细节见 [第三方说明](third_party/NOTICE.md)。
+**致谢。** 感谢 xqy2006 的 [ModelTrace](https://github.com/xqy2006/ModelTrace)。它把数字选择偏差发展为有公开特征、参考库和采集验证流程的完整指纹方法，为社区提供了优秀、可复现的研究基础，也是 TraceOne 的直接起点。感谢 Tapan Parikh 的 [How Language Models Learn Taste: Brand Preference in LLMs](https://arxiv.org/abs/2610.28272v1)，论文对「首先想到」与「实际推荐」的清晰区分直接启发了品牌任务。类别和许可细节见 [第三方说明](../app/third_party/NOTICE.md)。
 
 ## 历史 v0.5.0 数字版新增模型盲测
 
@@ -161,7 +161,7 @@ v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用�
 此次使用 Codex 订阅、CLI 0.171.0-alpha.13、Low reasoning，无附加 Schema、付费 API 或额度重置。
 请求路由并不独立证明实际服务权重；跨版本或不同推理档位需要重新验证。每款只有 15 条，
 点估计不构成稳定准确率保证，也不能据此认定模型降智。
-[方法、失败试验与拒识边界](docs/current.md) · [150 条匿名回放](data/public/confirmation-gpt62-v1.jsonl) · [发布清单](config/release-v0.5.0.json)
+[方法、失败试验与拒识边界](../app/docs/current.md) · [150 条匿名回放](../app/data/public/confirmation-gpt62-v1.jsonl) · [发布清单](../app/config/release-v0.5.0.json)
 
 ## v0.4.1 逐模型盲测
 
@@ -183,7 +183,7 @@ v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用�
 
 唯一变化是正确识别了一条缺少右花括号的 GPT-5.6 Luna 回答。每款均达到预设的 14/15，
 同批配对检验的单侧精确 p 值为 0.50。评估使用 Codex 订阅、CLI 0.169.0-alpha.11.1
-和 Low reasoning。[盲测与拒识证据](docs/current.md)
+和 Low reasoning。[盲测与拒识证据](../app/docs/current.md)
 
 ## 在线使用
 
@@ -200,7 +200,7 @@ v0.4.1 在同批回答上为 100/150（66.7%）。错判、`unknown` 和调用�
 一次指纹不一致下结论。
 
 历史 GPT-5.5 或需要复现 v0.3.0 时，选择历史版。
-[网页用法](docs/site.md)
+[网页用法](../app/docs/site.md)
 
 ## 在 ModelTrace 基础上的扩展
 
@@ -218,17 +218,17 @@ TraceOne 首先向 [ModelTrace](https://github.com/xqy2006/ModelTrace) 作者
   和 Holm-Bonferroni 校正判断。
 
 TraceOne 复用并改造了 ModelTrace 的 marginal Hellinger、ordered-block 特征和
-参考语料；许可证与改动边界见 [third_party/NOTICE.md](third_party/NOTICE.md)。
+参考语料；许可证与改动边界见 [third_party/NOTICE.md](../app/third_party/NOTICE.md)。
 ModelTrace 还明确致谢了更早的
 [hlwy-ai-checker](https://github.com/hanlinwenyuan/hlwy-ai-checker)，TraceOne 同样
 尊重并承认这条社区工作脉络。完整致谢见
-[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，研究引用见
-[docs/research.md](docs/research.md)。
+[ACKNOWLEDGEMENTS.md](../app/docs/ACKNOWLEDGEMENTS.md)，研究引用见
+[docs/research.md](../app/docs/research.md)。
 
 ## 我们的一问
 
-完整提示在 [48 对冻结提示词](prompts/identity-pairs48-v1.txt)。网页复制内容与盲测逐字一致。
-输出是一份包含 48 个 `[整数, 品牌名]` 的 JSON 数组。旧版提示见 [315 数字问题](prompts/identity-replacement-v1.txt)。
+完整提示在 [48 对冻结提示词](../app/prompts/identity-pairs48-v1.txt)。网页复制内容与盲测逐字一致。
+输出是一份包含 48 个 `[整数, 品牌名]` 的 JSON 数组。旧版提示见 [315 数字问题](../app/prompts/identity-replacement-v1.txt)。
 
 历史七模型冻结问题如下；不要把它与当前资产混用：
 
@@ -244,8 +244,8 @@ schema-conforming JSON value with no explanation.
 
 模型在一次 response 中返回 9×35 个整数。一次调用包含多个微选择，但不是三次
 独立提问；prompt 与 Schema 分别在
-[prompts/identity-v3-schema.txt](prompts/identity-v3-schema.txt) 和
-[schemas/identity-v3.json](schemas/identity-v3.json)。
+[prompts/identity-v3-schema.txt](../app/prompts/identity-v3-schema.txt) 和
+[schemas/identity-v3.json](../app/schemas/identity-v3.json)。
 
 ## 七模型三轮确认均未过预设门槛
 
@@ -254,7 +254,7 @@ schema-conforming JSON value with no explanation.
 101/105，但 GPT-6 Astra 与 GPT-6 Luna 各只有 13/15，未过每类至少 14/15 的
 预登记门槛。ModelTrace 同响应一问也是 101/105，三问是 35/35。
 本批结果保留为失败证据，不能据此宣称七款均优于上游；详见
-[docs/results.md](docs/results.md)。
+[docs/results.md](../app/docs/results.md)。
 
 随后冻结的 `release-candidate-v10` 在独立 `confirmation-v9` 上是 98/105；
 GPT-5.6 Sol 为 13/15，GPT-6 Sol 为 12/15，仍未过同一门槛。
@@ -264,7 +264,7 @@ ModelTrace 同响应一问为 96/105，非重叠三问 35/35。
 103/105（98.1%）；GPT-6 Sol 为 13/15，仍未达到每类 ≥14/15 的预设门槛。
 同响应 ModelTrace 一问为 104/105，互不重叠三问为 35/35。因此七模型支持
 可以试用，但不能宣称全面超过上游。完整失败样本见
-[docs/results.md](docs/results.md)。
+[docs/results.md](../app/docs/results.md)。
 
 ## 0.1.0 的五模型冻结盲测结果
 
@@ -281,8 +281,8 @@ TraceOne 一问形成 75 个独立决定，三问 arm 形成 25 个 triplet 决�
 或正式 non-inferiority。准确表述是：本批五类的点估计均未低于一问对照，其中 Sol
 多对一条；TraceOne 一问与三问 arm 的 accuracy 点估计相同。
 95% Wilson 区间及逐样本决策见
-[data/confirmation-v7-evaluation.json](data/confirmation-v7-evaluation.json) 和
-[data/confirmation-v7-head-to-head.json](data/confirmation-v7-head-to-head.json)。
+[data/confirmation-v7-evaluation.json](../app/data/confirmation-v7-evaluation.json) 和
+[data/confirmation-v7-head-to-head.json](../app/data/confirmation-v7-head-to-head.json)。
 
 标签是 Codex `requested_model`，不是服务端实际权重的独立证明。
 
@@ -298,9 +298,11 @@ space 和 support 拟合，再把它当作未见模型：
 这是调过超参数的 development 结果，未见样本来自上游语料，不是独立 provider
 盲测。最大短板是 held-out GPT-5.4：`supported` 仍误接收 20/36。固定完整 bank
 上的 excluded-route rejection 只能叫 registered-distractor 检查，不能冒充真正
-OOD。完整结果在 [data/open-world-development-v2.json](data/open-world-development-v2.json)。
+OOD。完整结果在 [data/open-world-development-v2.json](../app/data/open-world-development-v2.json)。
 
 ## 离线识别与历史 Python CLI
+
+从仓库根目录执行 `cd app`，下方命令均在 `app/` 里运行。
 
 用 Node.js 22 离线识别，默认自动选择平台。手动模式使用与网页相同的评分器。
 
@@ -323,8 +325,9 @@ node scripts/test_antigravity.mjs
 
 ```text
 python3 -m venv .venv
-.venv/bin/pip install -e .
-.venv/bin/python -m unittest discover -s tests -v
+source .venv/bin/activate
+python -m pip install -e ..
+python -m unittest discover -s tests -v
 ```
 
 打印冻结 prompt：
@@ -397,15 +400,17 @@ item-level 配对，它不属于一次身份识别的调用预算。
 
 ## 证据与限制
 
-- 最终 manifest：[config/release-v0.1.0.json](config/release-v0.1.0.json)
-- 评测协议：[docs/protocol.md](docs/protocol.md)
-- 完整结果与失败史：[docs/results.md](docs/results.md)
-- 研究来源与负结果：[docs/research.md](docs/research.md)
-- 去本地 task ID/stderr 的公开数据：[data/public](data/public)
-- 公开数据、隐私边界与完整性检查：[docs/protocol.md](docs/protocol.md)
-- 上游工作与完整致谢：[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)
-- 项目贡献者与 AI 辅助边界：[CONTRIBUTORS.md](CONTRIBUTORS.md)
-- 在线版实现与验证：[docs/site.md](docs/site.md)
+[更新记录](../app/docs/CHANGELOG.md) · [如何引用](../CITATION.cff) · [许可证](../LICENSE)
+
+- 最终 manifest：[config/release-v0.1.0.json](../app/config/release-v0.1.0.json)
+- 评测协议：[docs/protocol.md](../app/docs/protocol.md)
+- 完整结果与失败史：[docs/results.md](../app/docs/results.md)
+- 研究来源与负结果：[docs/research.md](../app/docs/research.md)
+- 去本地 task ID/stderr 的公开数据：[data/public](../app/data/public)
+- 公开数据、隐私边界与完整性检查：[docs/protocol.md](../app/docs/protocol.md)
+- 上游工作与完整致谢：[ACKNOWLEDGEMENTS.md](../app/docs/ACKNOWLEDGEMENTS.md)
+- 项目贡献者与 AI 辅助边界：[CONTRIBUTORS.md](../app/docs/CONTRIBUTORS.md)
+- 在线版实现与验证：[docs/site.md](../app/docs/site.md)
 
 行为指纹会随 system prompt、runtime、reasoning effort、wrapper 和服务端更新漂移。
 没有 routing log 或可信 attestation 时，单次 mismatch 可能是分类错误、自然波动或
