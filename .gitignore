@@ -5,4 +5,11 @@ __pycache__/
 build/
 *.egg-info/
 .DS_Store
+
+# Raw responses and paired test outputs from the README examples
 **/data/live/
+/app/answer.json
+/app/codex-answer.json
+/app/gemini-answer.json
+/app/baseline-outcomes.json
+/app/current-outcomes.json
