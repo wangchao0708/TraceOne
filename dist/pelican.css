@@ -6,6 +6,19 @@ h1,.family h2,.open-work,.absent h3 { font-family:Georgia,"Songti SC","STSong",s
 a { text-decoration:none; }
 button { background:none; color:inherit; border:0; padding:0; }
 .nav-links [aria-current] { color:var(--accent); font-weight:650; }
+#home .nav-icon svg { width:28px; height:28px; stroke-width:1.95; }
+#home { font-size:1.0625rem; }
+@media(max-width:550px) {
+  #here { display:none; }
+  #home { font-size:1rem; gap:8px; padding-right:15px; }
+}
+@media(max-width:405px) {
+  #home { padding-right:10px; font-size:.9375rem; }
+  #home .nav-icon svg { width:24px; height:24px; }
+  .site-nav:lang(en) { column-gap:6px; padding-inline:10px; }
+  #home:lang(en) .nav-icon { display:none; }
+  #home:lang(en) { padding-inline:10px; font-size:.84375rem; }
+}
 svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
 .controls,.model-row,.caption,.prompt,.notes-row,.compare-head,.toc,.jump,.jump a,.family header,
 .open-work,.strength,.switcher,.viewer-actions,#motion { display:flex; align-items:center; }
@@ -34,7 +47,7 @@ svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8;
 .edition { color:var(--accent); font:650 .8125rem/1.5 var(--mono); letter-spacing:.12em; margin-bottom:9px; }
 h1 { font-size:clamp(2.3rem,4.4vw,3.75rem); letter-spacing:.035em; line-height:1.13; }
 #intro { text-wrap:balance; color:#c3d5d2; margin:10px 0 0; font-size:clamp(1rem,1.38vw,1.125rem); line-height:1.55; }
-.illustration { position:absolute; inset:0 0 0 auto; width:55%; mask-image:linear-gradient(90deg,transparent,#000 24%); }
+.illustration { content-visibility:auto; position:absolute; inset:0 0 0 auto; width:55%; mask-image:linear-gradient(90deg,transparent,#000 24%); }
 .illustration img { display:block; width:100%; height:100%; object-fit:cover; object-position:52% 50%; }
 .hero-prompt { margin-top:18px; display:flex; align-items:center; gap:18px; }
 #original { margin:0; text-wrap:balance; font-size:1rem; line-height:1.65; color:var(--ink); user-select:text; overflow-wrap:anywhere; }
@@ -80,7 +93,7 @@ h1 { font-size:clamp(2.3rem,4.4vw,3.75rem); letter-spacing:.035em; line-height:1
   .hero:lang(en) h1 { font-size:1.2rem; }
 }
 
-.toc { padding:15px 0; position:sticky; top:64px; z-index:5; background:var(--page); border-bottom:1px solid var(--line); }
+.toc { padding:15px 0; position:sticky; top:68px; z-index:5; background:var(--page); border-bottom:1px solid var(--line); }
 .jump { gap:24px; font-size:1rem; }
 .jump a { color:var(--ink); gap:8px; font-weight:650; }
 .jump a:hover,.jump b,#motion:hover,.open-work:hover,.tile:focus-within .open-work { color:var(--accent); }
@@ -88,6 +101,9 @@ h1 { font-size:clamp(2.3rem,4.4vw,3.75rem); letter-spacing:.035em; line-height:1
 .jump a:last-child b { color:#91cfff; }
 #motion { gap:6px; padding:8px 4px; color:var(--muted); font-size:.875rem; }
 #motion svg { width:16px; stroke-width:3; }
+#tapHint { display:none; color:var(--muted); font-size:.875rem; }
+@media (any-hover:none) { #motion { display:none; } #tapHint { display:inline; } }
+@media(max-width:480px) { .toc { top:64px; } }
 #status { margin-top:26px; }
 .family { margin-top:26px; scroll-margin-top:64px; }
 .family + .family { margin-top:45px; }
@@ -102,15 +118,17 @@ h1 { font-size:clamp(2.3rem,4.4vw,3.75rem); letter-spacing:.035em; line-height:1
 .canvas iframe { display:block; border:0; position:absolute; inset:0; width:var(--frame-width); height:calc(var(--frame-width) * 11 / 16); transform:scale(var(--scale,0)); transform-origin:0 0; background:white; }
 .tile .canvas { border-radius:8px; outline:1px solid #87b2ac20; transition:box-shadow .2s; }
 .tile iframe { pointer-events:none; }
+.canvas iframe:not(.ready) { opacity:0; }
+.canvas[data-message]::after { content:attr(data-message); position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); }
+.poster { display:block; width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+.poster:not([src]) { visibility:hidden; }
 .open-work,.absent h3 { width:100%; min-height:48px; padding:12px 1px 6px; line-height:1.3; text-align:left; font-weight:650; font-size:1.25rem; }
 .open-work::before { content:""; position:absolute; inset:0; border-radius:8px; }
 .open-work svg { color:var(--muted); }
 .tile:has(.open-work:hover) .canvas { box-shadow:0 0 0 2px var(--accent),0 10px 30px #0309095c; }
 .absent { color:var(--muted); }
-.absent .canvas,.quiet .tile:not(.absent) .canvas { display:grid; place-items:center; background:repeating-linear-gradient(135deg,transparent 0 9px,#8198960c 9px 11px),var(--panel); }
+.absent .canvas { display:grid; place-items:center; background:repeating-linear-gradient(135deg,transparent 0 9px,#8198960c 9px 11px),var(--panel); }
 .absent .canvas span { font-size:.875rem; border:1px dashed #52616b; background:var(--inset); padding:6px 12px; border-radius:8px; }
-.quiet .tile:not(.absent) .canvas::before { content:""; width:38px; height:38px; border-radius:50%; border:1px solid var(--muted); grid-area:1/1; }
-.quiet .tile:not(.absent) .canvas::after { content:""; grid-area:1/1; transform:translateX(1.5px); border:7px solid transparent; border-left:10px solid var(--accent); border-right:0; }
 .strength { position:relative; min-height:40px; gap:8px; color:var(--muted); font-size:.875rem; }
 .switcher { gap:1px; border:1px solid var(--line); border-radius:22px; padding:1px; background:var(--inset); }
 .switcher button { display:grid; place-items:center; width:38px; height:36px; border-radius:19px; color:var(--accent); }
@@ -144,7 +162,7 @@ h1 { font-size:clamp(2.3rem,4.4vw,3.75rem); letter-spacing:.035em; line-height:1
 .notes-row summary { cursor:pointer; color:var(--accent); }
 .notes-row details p { text-align:left; margin-top:8px; }
 dialog { padding:0; color:var(--ink); max-width:96vw; max-height:96dvh; overflow:auto; }
-dialog::backdrop { background:#050a0ed9; backdrop-filter:blur(6px); }
+dialog::backdrop { background:#050a0ef0; }
 #viewer { width:min(95vw,calc((96dvh - 162px)*1.4545),1280px); }
 #viewer h2 { font-size:clamp(1.125rem,2vw,1.5rem); line-height:1.3; }
 #origin { font-size:.875rem; color:var(--muted); }

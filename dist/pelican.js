@@ -3,7 +3,7 @@ import { EFFORTS, groupOriginals, stepEffort, pickEffort } from "./pelican-model
 const $ = id => document.getElementById(id);
 const copy = {
   zh: {
-    home: "模型识别", here: "鹈鹕测智", language: "EN", title: "鹈鹕测智", edition: "TRACEONE　/　SVG 画廊",
+    homeLabel: "返回模型识别", here: "鹈鹕测智", language: "EN", title: "鹈鹕测智", edition: "TRACEONE　/　SVG 画廊",
     intro: "同一道题，看看谁的鹈鹕骑得最自然。", compareTitle: "双屏对照",
     prev: "上一款", next: "下一款", restart: "重播", save: "下载原作", back: "全部作品",
     replayText: "同时重播", blind: "盲看一组", reveal: "揭晓型号", shuffleText: "换一组",
@@ -12,13 +12,14 @@ const copy = {
     hint: "留意脚蹼与踏板、车轮与路面是否同步。单份动画无法代表模型的整体能力。",
     info: "同一道中文题，每个档位展示一份原始 HTML。推理强度是生成时请求的设置。盲看从两款不同模型各抽取一份 Low 原作，揭晓前隐藏型号与档位。",
     missing: "暂无原作的型号：", pending: "待补录", absent: "暂无原作", effort: "推理强度",
-    lower: "上一个推理档位", higher: "下一个推理档位", show: "播放预览", hide: "关闭预览",
+    lower: "上一个推理档位", higher: "下一个推理档位", show: "开启悬停播放", hide: "关闭悬停播放",
+    tap: "点图播放", retry: "加载失败，请重试", loading: "正在载入动画…",
     coverage: (n, total) => n + " 款模型 · " + total + " 份原作 · 查看说明",
     count: (n, total) => n + " / " + total + " 款已收录",
     loadError: "作品加载失败，请刷新页面重试。",
   },
   en: {
-    home: "Model check", here: "Pelican ride", language: "中文", title: "Pelican ride", edition: "TRACEONE　/　SVG GALLERY",
+    homeLabel: "Back to model check", here: "Pelican ride", language: "中文", title: "Pelican ride", edition: "TRACEONE　/　SVG GALLERY",
     intro: "One prompt. Whose pelican pedals best?", compareTitle: "Side by side",
     prev: "Previous", next: "Next", restart: "Replay", save: "Download", back: "All works",
     replayText: "Replay both", blind: "Blind pair", reveal: "Reveal models", shuffleText: "Shuffle",
@@ -27,7 +28,8 @@ const copy = {
     hint: "Watch the feet, pedals and wheels. A single animation cannot establish a model’s overall ability.",
     info: "One Chinese prompt, one original HTML file per setting. Effort is the requested setting. Blind mode picks two different models at Low and hides their names and efforts until reveal.",
     missing: "No original available for ", pending: "Pending", absent: "Unavailable", effort: "Reasoning effort",
-    lower: "Previous effort", higher: "Next effort", show: "Play previews", hide: "Hide previews",
+    lower: "Previous effort", higher: "Next effort", show: "Enable hover", hide: "Disable hover",
+    tap: "Tap to play", retry: "Failed to load. Retry", loading: "Loading animation…",
     coverage: (n, total) => n + " models · " + total + " originals · Details",
     count: (n, total) => n + " / " + total + " available",
     loadError: "Unable to load artwork. Refresh the page to try again.",
@@ -41,17 +43,64 @@ const cards = [], players = [];
 const viewer = $("viewer");
 const childPolicy = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; form-action \'none\'; base-uri \'none\'">';
 
-function mount(frame, work, title) {
+// Separate stills from full HTML so browsing or scrolling runs no artwork.
+async function readAsset(file) {
+  const response = await fetch("./" + file);
+  if (!response.ok) throw Error("Missing " + file);
+  return response.json();
+}
+let originals, otherPosters;
+function sourceFor(work) {
+  originals ??= readAsset("pelicans.json").then(data =>
+    new Map([...data.items, ...data.variants].map(item => [item.sha256, item.source]))
+  ).catch(error => { originals = null; throw error; });
+  return originals.then(sources => {
+    const html = sources.get(work.sha256);
+    if (!html) throw Error("Unknown original");
+    return html;
+  });
+}
+const pending = new WeakMap();
+function release(frame) {
+  pending.delete(frame);
+  frame.onload = null;
+  frame.removeAttribute("srcdoc");
+  frame.removeAttribute("title");
+  frame.parentElement?.removeAttribute("data-message");
+  frame.classList.remove("ready");
+}
+async function mount(frame, work, title) {
+  const ticket = {};
+  release(frame);
+  pending.set(frame, ticket);
+  if (!frame.closest(".tile")) frame.parentElement.dataset.message = t().loading;
+  let html;
+  try {
+    html = await sourceFor(work);
+  } catch {
+    if (pending.get(frame) !== ticket) return;
+    if (frame.closest(".tile")) stopPreview();
+    else frame.parentElement.dataset.message = t().retry;
+    return;
+  }
+  if (!frame.isConnected || pending.get(frame) !== ticket) return;
+  frame.onload = () => {
+    if (pending.get(frame) !== ticket) return;
+    frame.classList.add("ready");
+    frame.parentElement.removeAttribute("data-message");
+  };
   frame.title = title;
-  const html = work.source;
   // Inject the restrictive policy only in the opaque, sandboxed display copy.
   const doctype = html.match(/^\s*<!doctype[^>]*>/i)?.[0] ?? "";
   frame.srcdoc = doctype + childPolicy + html.slice(doctype.length);
 }
-function download(work) {
+async function download(work) {
+  let source;
+  try { source = await sourceFor(work); }
+  catch { window.alert(t().retry); return; }
   const link = document.createElement("a");
   link.download = [work.id, work.effort, "pelican.html"].join("-");
-  link.href = URL.createObjectURL(new Blob([work.source], {type: "text/html;charset=utf-8"}));
+  link.href = URL.createObjectURL(new Blob([source], {type: "text/html;charset=utf-8"}));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
@@ -101,7 +150,8 @@ function renderViewer() {
 function openViewer(state) {
   expanded = state;
   viewer.showModal();
-  refreshPreviews();
+  stopPreview();
+  if (comparing) releasePair();
   renderViewer();
 }
 function moveViewer(delta) {
@@ -128,51 +178,95 @@ viewer.addEventListener("click", e => {
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
 });
 viewer.addEventListener("close", () => {
-  viewer.querySelector("iframe").removeAttribute("srcdoc");
-  viewer.querySelector("iframe").removeAttribute("title");
-  refreshPreviews();
+  release(viewer.querySelector("iframe"));
+  if (comparing && !document.hidden) updatePair("both");
 });
 
-// Release offscreen frames so the entire catalogue never animates at once.
-function refreshCard(state) {
-  const {box, visible, work} = state;
-  if (!visible || comparing || paused || viewer.open || document.hidden) {
-    box.replaceChildren();
-    return;
-  }
-  if (box.firstChild && state.displayed === work) return;
-  const frame = $("card").content.querySelector("iframe").cloneNode();
-  frame.tabIndex = -1;
-  frame.setAttribute("aria-hidden", "true");
-  mount(frame, work, label(state));
-  box.replaceChildren(frame);
-  state.displayed = work;
+function posterFor(state) {
+  const {work, poster} = state;
+  if (state.shown === work) return;
+  const show = url => {
+    if (state.work !== work) return;
+    if (!url) {
+      state.box.dataset.message = t().tap;
+      return;
+    }
+    state.box.removeAttribute("data-message");
+    poster.src = url;
+    state.shown = work;
+  };
+  const cover = catalog.posters[work.sha256];
+  if (cover) return show(cover);
+  poster.removeAttribute("src");
+  state.box.dataset.message = t().loading;
+  state.shown = null;
+  otherPosters ??= readAsset("pelican-levels.json").catch(error => {
+    otherPosters = null;
+    throw error;
+  });
+  otherPosters.then(images => show(images[work.sha256])).catch(() => {
+    if (state.work === work) state.box.dataset.message = t().tap;
+  });
 }
-function refreshPreviews() { cards.forEach(refreshCard); }
-const visibility = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    const state = cards.find(c => c.box === entry.target);
-    state.visible = entry.isIntersecting;
-    refreshCard(state);
+
+// Only a deliberate hover or keyboard focus starts a live thumbnail. A short
+// dwell prevents mounting a succession of documents as the pointer crosses cards.
+let active = null, dwell = 0;
+function stopPreview(state = active) {
+  if (!active || active !== state) return;
+  clearTimeout(dwell);
+  const frame = active.box.querySelector("iframe");
+  if (frame) {
+    release(frame);
+    frame.remove();
   }
-}, {rootMargin: "90px"});
-document.addEventListener("visibilitychange", refreshPreviews);
+  active = null;
+}
+function preview(state) {
+  if (active === state || paused || viewer.open || comparing || document.hidden) return;
+  stopPreview();
+  active = state;
+  dwell = setTimeout(() => {
+    if (active !== state || viewer.open || comparing || document.hidden) return;
+    const frame = $("card").content.querySelector("iframe").cloneNode();
+    frame.tabIndex = -1;
+    frame.setAttribute("aria-hidden", "true");
+    state.box.append(frame);
+    mount(frame, state.work, label(state));
+  }, 220);
+}
+window.addEventListener("scroll", () => stopPreview(), {passive:true});
+function releasePair() {
+  for (const p of players) release(p.el.querySelector("iframe"));
+}
+document.addEventListener("visibilitychange", () => {
+  stopPreview();
+  if (document.hidden) {
+    if (viewer.open) release(viewer.querySelector("iframe"));
+    if (comparing) releasePair();
+  } else if (viewer.open) renderViewer();
+  else if (comparing) updatePair("both");
+});
 function renderCard(state) {
   const button = state.el.querySelector(".open-work");
   button.setAttribute("aria-label", t().zoom + " " + label(state));
   strength(state.el, state);
-  refreshCard(state);
+  if (state.work !== state.shown) stopPreview(state);
+  posterFor(state);
 }
 function newCard(group) {
   const el = $("tile").content.firstElementChild.cloneNode(true);
   const box = el.querySelector(".canvas");
-  const state = {el, box, group, work: group.defaultWork, visible: false};
+  const state = {el, box, poster: box.querySelector("img"), group, work: group.defaultWork};
   cards.push(state);
   const open = el.querySelector(".open-work");
   open.querySelector("span").textContent = group.name;
   open.onclick = () => openViewer(state);
+  open.addEventListener("pointermove", e => { if (e.pointerType === "mouse") preview(state); });
+  open.addEventListener("pointerleave", () => stopPreview(state));
+  open.addEventListener("focus", () => { if (open.matches(":focus-visible")) preview(state); });
+  open.addEventListener("blur", () => stopPreview(state));
   sizing.observe(box);
-  visibility.observe(box);
   return el;
 }
 function addMissing(name) {
@@ -191,8 +285,8 @@ function addMissing(name) {
 function motion() {
   $("motionText").textContent = paused ? t().show : t().hide;
   $("motion").querySelector("path").setAttribute("d", paused ? "M7 4l12 8-12 8z" : "M8 5v14M16 5v14");
-  document.body.classList.toggle("quiet", paused);
-  refreshPreviews();
+  $("tapHint").textContent = t().tap;
+  if (paused) stopPreview();
 }
 $("motion").onclick = () => { paused = !paused; motion(); };
 
@@ -219,7 +313,7 @@ function renderPlayer(state, other, reload) {
   link.textContent = t().save;
   const frame = el.querySelector("iframe");
   frame.title = side + " · " + (blind ? t().hidden : label(state));
-  if (reload) mount(frame, work, frame.title);
+  if (reload && comparing && !viewer.open && !document.hidden) mount(frame, work, frame.title);
 }
 function updatePair(changed = null) {
   players.forEach((state, i) => renderPlayer(state, players[1-i], changed === state || changed === "both"));
@@ -265,10 +359,8 @@ function route() {
   $("gallery").hidden = $("wall").hidden = comparing;
   $("compare").hidden = !comparing;
   if (comparing) updatePair("both");
-  else if (wasComparing) {
-    for (const p of players) p.el.querySelector("iframe").removeAttribute("srcdoc");
-  }
-  refreshPreviews();
+  else if (wasComparing) releasePair();
+  stopPreview();
   const section = location.hash.slice(1);
   if (["codex", "gemini", "compare", "gallery"].includes(section)) $(section).scrollIntoView();
 }
@@ -292,7 +384,7 @@ function translate() {
   document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
   document.title = t().title + " · TraceOne";
   for (const id of [
-    "home", "here", "language", "title", "edition", "intro", "compareTitle",
+    "homeLabel", "here", "language", "title", "edition", "intro", "compareTitle",
     "prev", "next", "restart", "save", "back", "replayText", "shuffleText",
     "questionTitle", "copy", "close", "hint", "info",
   ]) $(id).textContent = t()[id];
@@ -321,9 +413,7 @@ $("language").onclick = () => {
 };
 translate();
 try {
-  const response = await fetch("./pelicans.json");
-  if (!response.ok) throw Error("Missing gallery");
-  catalog = await response.json();
+  catalog = await readAsset("pelican-wall.json");
   groups = groupOriginals(catalog);
   for (const group of groups) {
     const family = group.client === "Codex" ? "codex" : "gemini";

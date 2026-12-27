@@ -16,9 +16,14 @@
   <header class="site-nav">
     <a class="wordmark" id="brand" href="./"><span class="mark" aria-hidden="true"></span>TraceOne</a>
     <nav class="nav-links">
-      <a id="home" href="./">模型识别</a>
       <a id="here" aria-current="page" href="#gallery">鹈鹕测智</a>
       <button type="button" class="language-button" id="language">EN</button>
+      <a id="home" class="feature-link" href="./">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M5 10a13 13 0 0 1 22-1m-24 9c0-2 .3-3.5.8-5M7 24c3-5-1-12 6-15 5-2 11 1 11 7 0 4 .5 7 3 9M11 27c4-7-1-14 5-14 5 0 1 9 7 15M16 18c0 5 0 7-1 11m12-16c1 2 .1 5 2 7"/></svg>
+        </span>
+        <span id="homeLabel">返回模型识别</span>
+      </a>
     </nav>
   </header>
   <main class="workbench">
@@ -40,6 +45,7 @@
     <div id="wall" hidden>
       <div class="toc">
         <nav class="jump"><a href="#codex">Codex <b id="codexCount"></b></a><a href="#gemini">Gemini <b id="geminiCount"></b></a></nav>
+        <span id="tapHint"></span>
         <button id="motion" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span id="motionText"></span></button>
       </div>
       <section class="family" id="codex">
@@ -53,7 +59,7 @@
     </div>
     <template id="tile">
       <article class="tile">
-        <div class="canvas"></div>
+        <div class="canvas"><img class="poster" width="448" height="308" alt="" decoding="async" loading="lazy" /></div>
         <button class="open-work" type="button">
           <span></span>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>

@@ -237,43 +237,71 @@ footer { max-width: 1180px; margin: 0 auto; padding: 30px 24px 42px; border-top:
 }
 
 
-#pelicanNav {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 43px;
-  padding: 2px 18px 2px 9px;
-  background: linear-gradient(110deg, #b5f783, #78e8d1, #b5f783);
-  background-size: 220% 100%;
-  color: #10252b;
-  border: 1px solid #a3ffca;
-  border-radius: 12px;
-  box-shadow: 0 0 20px #7eefbf32;
-  font-weight: 650;
-  font-size: 1rem;
-  transition: transform .2s;
+/* One prominent, reciprocal destination in each header. */
+.site-nav:has(.feature-link) { padding-block:9px; }
+.site-nav .feature-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  isolation:isolate;
+  flex:none;
+  min-height:50px;
+  gap:11px;
+  padding:4px 22px 4px 5px;
+  color:#072b29;
+  border:1px solid #ceffe3;
+  background:linear-gradient(108deg,#75f0d4 5%,#91f5c8 55%,#d1fb8d);
+  border-radius:15px;
+  box-shadow:0 0 0 3px #70efc019,0 5px 21px #43edbd2b;
+  font-size:1.125rem;
+  font-weight:760;
+  line-height:1.18;
+  letter-spacing:.015em;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:transform .18s,box-shadow .18s;
 }
-#pelicanNav:hover { transform: translateY(-2px); color: #081b24; text-decoration: none; }
-@keyframes tide { 50% { background-position: 100% 50%; } }
-@keyframes lean { 50% { transform: translateX(2px) rotate(-4deg); } }
-@media (prefers-reduced-motion: no-preference) {
-  #pelicanNav { animation: tide 6s ease-in-out infinite; }
-  #pelicanNav img { transform-origin: 55% 86%; animation: lean 2s ease-in-out infinite; }
+.feature-link .nav-icon {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:40px;
+  border-radius:11px;
+  background:#102f37;
+  color:#abfbd7;
 }
-@media (max-width: 720px) {
-  .site-nav:has(#pelicanNav) .nav-links { flex-basis: 100%; justify-content: space-between; gap: 8px; }
-  .site-nav:has(#pelicanNav) .platform-control { margin-inline-start: auto; }
-  html:has(#pelicanNav) { scroll-padding-top: 135px; }
+#pelicanNav .nav-icon { width:54px; }
+#pelicanNav img { width:48px; height:38px; }
+.site-nav .feature-link:hover,.site-nav .feature-link:focus-visible {
+  color:#052624;
+  transform:translateY(-2px);
+  box-shadow:0 0 0 3px #70efc035,0 6px 25px #35edaf48;
 }
-@media (max-width: 405px) {
-  #pelicanNav { padding-right: 11px; gap: 5px; }
-  #pelicanNav img { width: 39px; }
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes lean { 50% { transform:translateX(2px) rotate(-4deg); } }
+  #pelicanNav:hover img { transform-origin:55% 86%; animation:lean 1s ease-in-out infinite; }
 }
-@media (max-width: 360px) {
-  .site-nav:has(#pelicanNav) { padding-inline: 12px; column-gap: 6px; }
-  .site-nav:has(#pelicanNav) .wordmark { font-size: 1rem; gap: 6px; }
-  .site-nav:has(#pelicanNav) .platform-control select { font-size: .8125rem; max-width: 53vw; }
-  .site-nav:has(#pelicanNav) .nav-links { font-size: .8125rem; }
-  html[lang="zh-CN"] .intro h1 { font-size: 9.6vw; }
-  .intro-copy { text-wrap: balance; }
+@media (max-width: 765px) {
+  .site-nav:has(#pelicanNav) .nav-links { flex-basis:100%; justify-content:space-between; gap:10px; }
+  .site-nav:has(#pelicanNav) .platform-control { margin-inline-start:auto; }
+  #pelicanNav { order:-1; min-width:min(46%,212px); }
+  html:has(#pelicanNav) { scroll-padding-top:135px; }
+}
+@media (max-width: 480px) {
+  .site-nav .feature-link { gap:8px; padding-right:14px; min-height:46px; font-size:1.0625rem; }
+  .feature-link .nav-icon { height:36px; width:36px; }
+  #pelicanNav .nav-icon { width:46px; }
+  #pelicanNav img { width:43px; height:34px; }
+  .site-nav:has(#pelicanNav) .nav-links { gap:7px; }
+}
+@media (max-width: 385px) {
+  .site-nav:has(#pelicanNav) { padding-inline:12px; column-gap:6px; }
+  .site-nav:has(#pelicanNav) .wordmark { font-size:1rem; gap:6px; }
+  .site-nav:has(#pelicanNav) .platform-control select { font-size:.8125rem; max-width:53vw; }
+  .site-nav:has(#pelicanNav) .nav-links { font-size:.8125rem; }
+  .site-nav .feature-link { padding-right:10px; font-size:1rem; }
+  .site-nav .language-button { padding-left:0; }
+  html[lang="zh-CN"] .intro h1 { font-size:9.6vw; }
+  .intro-copy { text-wrap:balance; }
 }

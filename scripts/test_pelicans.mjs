@@ -40,6 +40,32 @@ const levels = ["low", "medium", "high", "xhigh", "max"];
 assert.deepEqual(Object.keys(EFFORTS), levels);
 const models = groupOriginals(gallery);
 const originals = models.flatMap(g => g.works);
+const wall = JSON.parse(read("pelican-wall.json"));
+const levelsPreview = JSON.parse(read("pelican-levels.json"));
+const {posters, ...outline} = wall;
+const metadata = ({source, ...properties}) => properties;
+assert.deepEqual(outline, {
+  ...gallery,
+  items: gallery.items.map(metadata),
+  variants: gallery.variants.map(metadata),
+}, "Preview metadata should exactly match the original catalogue");
+assert.deepEqual(Object.keys(posters).sort(), models.map(g => g.defaultWork.sha256).sort());
+const expectedOther = originals.filter(w => !posters[w.sha256]).map(w => w.sha256);
+assert.deepEqual(Object.keys(levelsPreview).sort(), expectedOther.sort());
+const urls = Object.values({...posters, ...levelsPreview});
+assert.equal(new Set(urls).size, originals.length, "Each work needs its own cover");
+for (const url of urls) {
+  assert(url.startsWith("data:image/webp;base64,"));
+  const bytes = Buffer.from(url.split(",")[1], "base64");
+  assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+  assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  assert.equal(bytes.readUInt32LE(4) + 8, bytes.length);
+}
+assert(!read("pelican-wall.json").includes('"source":'));
+assert(read("pelican-wall.json").length < read("pelicans.json").length / 2);
+assert(page.includes('id="homeLabel">返回模型识别'));
+assert(page.includes('class="poster"'));
+
 assert.equal(new Set(originals.map(w => w.sha256)).size, originals.length);
 const scripts = new Set();
 for (const item of originals) {
