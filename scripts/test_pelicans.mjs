@@ -17,6 +17,13 @@ assert.equal(gallery.items.length + gallery.missing.length, routes.size);
 assert(read("index.html").includes('href="./pelican.html"'));
 assert(read("index.html").includes('src="./pelican-rider.svg"'));
 assert(read("pelican-rider.svg").includes("@keyframes"));
+assert(page.includes('src="./pelican-coast.svg"'));
+assert(read("pelican-coast.svg").includes("prefers-reduced-motion"));
+const banner = page.match(/<section class="hero" id="gallery">([\s\S]+?)<\/section>/)[1];
+assert(!banner.includes('href="#compare"'));
+assert(!page.includes('id="promptButton"'));
+assert.equal(banner.match(/<p id="original"[^>]*>([^<]+)<\/p>/)[1], gallery.prompt);
+assert(banner.includes('id="copyOriginal"'));
 for (const id of ["codex", "gemini", "effort", "compare", "tile", "viewer"]) assert(page.includes('id="' + id + '"'));
 assert.equal((page.match(/sandbox="allow-scripts"/g) ?? []).length, 2);
 assert(!page.includes("allow-same-origin"));
@@ -50,6 +57,8 @@ for (const item of originals) {
 assert.deepEqual(new Set(page.match(/'sha256-[A-Za-z0-9+/=]+'/g)), scripts);
 for (const group of models) {
   const list = group.works;
+  assert.equal(group.defaultWork.effort, group.client === "Codex" ? "high" : "low");
+  assert.equal(list[0].effort, "low"); // Blinded pairs use the common baseline.
   const names = list.map(w => w.effort);
   assert.deepEqual(names, group.client === "Codex" ? levels : ["low"], group.name);
   for (const current of list) {

@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const copy = {
   zh: {
     home: "模型识别", here: "鹈鹕测智", language: "EN", title: "鹈鹕测智", edition: "TRACEONE　/　SVG 画廊",
-    intro: "同一道题，看看谁的鹈鹕骑得最自然。", compareText: "双屏对照", promptText: "查看原题",
+    intro: "同一道题，看看谁的鹈鹕骑得最自然。", compareTitle: "双屏对照",
     prev: "上一款", next: "下一款", restart: "重播", save: "下载原作", back: "全部作品",
     replayText: "同时重播", blind: "盲看一组", reveal: "揭晓型号", shuffleText: "换一组",
     hidden: "隐藏型号", waiting: "揭晓后可下载原作", select: "选择模型", zoom: "放大查看",
@@ -19,7 +19,7 @@ const copy = {
   },
   en: {
     home: "Model check", here: "Pelican ride", language: "中文", title: "Pelican ride", edition: "TRACEONE　/　SVG GALLERY",
-    intro: "One prompt. Whose pelican pedals best?", compareText: "Side by side", promptText: "See prompt",
+    intro: "One prompt. Whose pelican pedals best?", compareTitle: "Side by side",
     prev: "Previous", next: "Next", restart: "Replay", save: "Download", back: "All works",
     replayText: "Replay both", blind: "Blind pair", reveal: "Reveal models", shuffleText: "Shuffle",
     hidden: "Model hidden", waiting: "Reveal to download", select: "Select a model", zoom: "Enlarge",
@@ -122,27 +122,21 @@ viewer.addEventListener("keydown", event => {
   } else moveViewer(direction);
 });
 $("close").onclick = () => viewer.close();
-$("dismiss").onclick = () => $("prompt").close();
-$("promptButton").onclick = () => { $("prompt").showModal(); refreshPreviews(); };
-for (const dialog of [viewer, $("prompt")]) {
-  dialog.addEventListener("click", e => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-  });
-  dialog.addEventListener("close", () => {
-    if (dialog === viewer) {
-      viewer.querySelector("iframe").removeAttribute("srcdoc");
-      viewer.querySelector("iframe").removeAttribute("title");
-    }
-    refreshPreviews();
-  });
-}
+viewer.addEventListener("click", e => {
+  if (e.target !== viewer) return;
+  const r = viewer.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
+});
+viewer.addEventListener("close", () => {
+  viewer.querySelector("iframe").removeAttribute("srcdoc");
+  viewer.querySelector("iframe").removeAttribute("title");
+  refreshPreviews();
+});
 
 // Release offscreen frames so the entire catalogue never animates at once.
 function refreshCard(state) {
   const {box, visible, work} = state;
-  if (!visible || comparing || paused || viewer.open || $("prompt").open || document.hidden) {
+  if (!visible || comparing || paused || viewer.open || document.hidden) {
     box.replaceChildren();
     return;
   }
@@ -172,7 +166,7 @@ function renderCard(state) {
 function newCard(group) {
   const el = $("tile").content.firstElementChild.cloneNode(true);
   const box = el.querySelector(".canvas");
-  const state = {el, box, group, work: group.works[0], visible: false};
+  const state = {el, box, group, work: group.defaultWork, visible: false};
   cards.push(state);
   const open = el.querySelector(".open-work");
   open.querySelector("span").textContent = group.name;
@@ -234,13 +228,13 @@ function updatePair(changed = null) {
 }
 function player(i, group) {
   const el = $("card").content.firstElementChild.cloneNode(true);
-  const state = {el, group, work: group.works[0], side: i ? "B" : "A"};
+  const state = {el, group, work: group.defaultWork, side: i ? "B" : "A"};
   el.querySelector(".letter").textContent = state.side;
   const select = el.querySelector("select");
   for (const model of groups) select.add(new Option(model.name, model.id));
   select.onchange = () => {
     state.group = groups[select.selectedIndex];
-    state.work = pickEffort(state.group, state.work.effort, players[1-i].work);
+    state.work = pickEffort(state.group, state.group.defaultWork.effort, players[1-i].work);
     updatePair(state);
   };
   el.querySelector(".zoom").onclick = () => openViewer(state);
@@ -255,7 +249,7 @@ function shuffle() {
   const current = players.map(p => p.group);
   do { a = draw(); b = draw(); }
   while (a === b || (groups.length > 2 && current.includes(a) && current.includes(b)));
-  players.forEach((p, i) => { p.group = i ? b : a; p.work = p.group.works[0]; });
+  players.forEach((p, i) => { p.group = i ? b : a; p.work = blind ? p.group.works[0] : p.group.defaultWork; });
   updatePair("both");
 }
 $("blind").onclick = () => { blind = !blind; if (blind) shuffle(); else updatePair(); };
@@ -266,7 +260,6 @@ function route() {
   if (!catalog) return;
   // Back/forward navigation should not leave a fullscreen work covering another view.
   if (viewer.open) viewer.close();
-  if ($("prompt").open) $("prompt").close();
   const wasComparing = comparing;
   comparing = location.hash === "#compare";
   $("gallery").hidden = $("wall").hidden = comparing;
@@ -283,7 +276,7 @@ window.addEventListener("hashchange", route);
 for (const [id, target] of [["copy", "question"], ["copyOriginal", "original"]]) {
   $(id).onclick = async () => {
     try {
-      await navigator.clipboard.writeText(catalog.prompt);
+      await navigator.clipboard.writeText($(target).textContent);
       $(id).textContent = t().done;
     } catch {
       const range = document.createRange();
@@ -299,13 +292,10 @@ function translate() {
   document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
   document.title = t().title + " · TraceOne";
   for (const id of [
-    "home", "here", "language", "title", "edition", "intro", "compareText", "promptText",
+    "home", "here", "language", "title", "edition", "intro", "compareTitle",
     "prev", "next", "restart", "save", "back", "replayText", "shuffleText",
     "questionTitle", "copy", "close", "hint", "info",
   ]) $(id).textContent = t()[id];
-  $("compareTitle").textContent = t().compareText;
-  $("dismiss").textContent = t().close;
-  $("topic").textContent = t().questionTitle;
   $("copyOriginal").textContent = t().copy;
   $("brand").href = $("home").href = language === "zh" ? "./" : "./?lang=en";
   motion();
@@ -342,12 +332,12 @@ try {
   for (const name of catalog.missing) addMissing(name);
   player(0, groups[0]);
   player(1, groups.find(g => g.client === "Antigravity") ?? groups[1]);
-  $("question").textContent = $("original").textContent = catalog.prompt;
+  $("question").textContent = catalog.prompt;
   $("status").hidden = true;
   sizing.observe(viewer.querySelector(".canvas"));
   translate();
   route();
-  for (const id of ["copy", "blind", "shuffle", "replay", "promptButton"]) $(id).disabled = false;
+  for (const id of ["copy", "blind", "shuffle", "replay"]) $(id).disabled = false;
 } catch (err) {
   $("status").textContent = t().loadError;
   console.error(err);

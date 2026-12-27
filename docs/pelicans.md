@@ -6,9 +6,9 @@
 
 ## 看什么
 
-同一道题生成了 58 份可展示的动画，覆盖 14/18 款模型。点开一幅作品，可以观察脚蹼有没有踩在踏板上、车轮和路面是否同步、翅膀和车架的遮挡关系是否合理。
+同一道题生成了 58 份可展示的动画，覆盖 14/18 款模型。作品墙顶部直接展示原题，可一键复制。点开一幅作品，可以观察脚蹼有没有踩在踏板上、车轮和路面是否同步、翅膀和车架的遮挡关系是否合理。
 
-- Codex 的 11 款模型默认显示 Low。用左右箭头在 Low、Medium、High、XHigh、Max 之间循环切换。每款每档各一份，合计 55 份。未调用 Ultra。
+- Codex 的 11 款模型默认显示 High。用左右箭头在 Low、Medium、High、XHigh、Max 之间循环切换。每款每档各一份，合计 55 份。未调用 Ultra。
 - Gemini 收录 3 款的 Low 原作。暂缺 Gemini 4 Argon、Gemini 4 Carbon、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite。
 - 双屏可以选同一款模型的两个不同档位，或对比不同模型。「盲看一组」随机抽取两款不同模型的 Low 原作，揭晓时保持播放进度。「同时重播」会重新加载两份页面。
 
@@ -22,9 +22,9 @@
 
 ## English
 
-The gallery contains 58 originals from 14 of 18 models. Every work uses the Chinese prompt above, in a separate empty directory. The label records the requested reasoning effort. It does not establish how much reasoning actually occurred.
+The gallery contains 58 originals from 14 of 18 models. Every work uses the Chinese prompt above, in a separate empty directory. Copy the prompt directly from the gallery banner. The label records the requested reasoning effort. It does not establish how much reasoning actually occurred.
 
-The 11 Codex models start at Low. Use the arrows to cycle through Low, Medium, High, XHigh and Max. There is one example per model per setting. Ultra was excluded. We have Low originals from 3 Gemini models. Carbon encountered a permission failure, a quota limit and a timeout. Three earlier Gemini models were unavailable. GPT-6 Astra at Medium was retried because the first file referenced an external font. The first GPT-6.2 Astra run at Max timed out without a complete session record and was repeated.
+The 11 Codex models start at High. Use the arrows to cycle through Low, Medium, High, XHigh and Max. There is one example per model per setting. Ultra was excluded. We have Low originals from 3 Gemini models. Carbon encountered a permission failure, a quota limit and a timeout. Three earlier Gemini models were unavailable. GPT-6 Astra at Medium was retried because the first file referenced an external font. The first GPT-6.2 Astra run at Max timed out without a complete session record and was repeated.
 
 Choose two different efforts of a single model for a side-by-side comparison. Blind mode draws two different models at Low, hiding both names and efforts until reveal. The examples preserve visual mistakes. Client instructions, tools and sampling can affect the result. One sample cannot measure general ability or establish degradation.
 

@@ -17,6 +17,7 @@ export function groupOriginals({items, variants = []}) {
   const order = Object.keys(EFFORTS);
   for (const group of groups.values()) {
     group.works.sort((a, b) => order.indexOf(a.effort) - order.indexOf(b.effort));
+    group.defaultWork = pickEffort(group, group.client === "Codex" ? "high" : "low");
   }
   return [...groups.values()];
 }

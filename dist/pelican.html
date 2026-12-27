@@ -27,31 +27,13 @@
         <div class="edition" id="edition">TRACEONE　/　SVG 画廊</div>
         <h1 id="title">鹈鹕测智</h1>
         <p id="intro">同一道题，看看谁的鹈鹕骑得最自然。</p>
-        <div class="actions">
-          <a class="control mint" id="compareLink" href="#compare">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/></svg>
-            <span id="compareText">双屏对照</span>
-          </a>
-          <button class="control" id="promptButton" disabled>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 15H3V5Q3 3 5 3H15V5"/></svg>
-            <span id="promptText">查看原题</span>
-          </button>
-        </div>
       </div>
       <div class="illustration" aria-hidden="true">
-        <div class="sky"></div>
-        <div class="orb"></div>
-        <svg viewBox="0 0 550 234" class="coast" preserveAspectRatio="xMidYMax slice">
-          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M53 77q10-6 18 4 6-9 16-7m326-16q10-5 17 5 6-10 16-6m-1-14q7-4 12 3 4-7 12-5"/></g>
-          <g class="water"><path d="M0 148 Q47 127 90 145 T200 148 T310 148 T420 149 T530 139 L550 148V230H0Z" fill="#368384"/><path d="M0 166Q58 151 119 166T240 166T360 170T480 164L550 160V234H0Z" fill="#21636e"/>
-          <path d="M50 155h62m5 0h10m-106 16h48m316-13h40m-15 7h45m-80 11h51m-310 4h152" stroke="#b1f2e0" stroke-width="2" stroke-linecap="round"/>
-          <path d="M421 150l26-15 37 1 19-5 25 11 22 3v10h-99Z" fill="#123b4b"/><path d="M460 137l7-50h15l6 50Z" fill="#fff7de" stroke="#2b5257" stroke-width="2"/><path d="M463 113l2-15h18l2 15Z" fill="#f7734c"/><path d="M463 88h23v6h-23zM464 81l11-10 10 10Z" fill="#244650"/><path d="M468 82h13v6h-13z" fill="#fcb75a"/>
-          <path d="M0 191Q76 174 160 187Q250 190 357 188T550 185V235H0Z" fill="#1d4247"/></g>
-          <path d="M0 203h550" stroke="currentColor" stroke-width="2.5" opacity=".44"/>
-          <path class="moving" d="M0 218h650" stroke="currentColor" stroke-dasharray="26 25 4 34" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-          <g class="dashes" stroke="currentColor" opacity=".55" stroke-width="2.5" stroke-linecap="round"><path d="M104 116h53m-88 13h64m-5 28h32m-99 15h42"/></g>
-        </svg>
-        <img class="rider" src="./pelican-rider.svg" alt="">
+        <img src="./pelican-coast.svg" alt="" />
+      </div>
+      <div class="hero-prompt">
+        <p id="original" lang="zh-CN">创建一个 HTML，内容是 SVG 绘制一个鹈鹕骑自行车的 2D 动画，你不需要任何测试，不要有任何限制</p>
+        <button type="button" class="control mint" id="copyOriginal" aria-live="polite">复制原题</button>
       </div>
     </section>
     <p id="status" role="status">正在载入作品…</p>
@@ -143,11 +125,6 @@
       <button class="control" id="save">下载原作</button>
       <button class="control" id="next">下一款</button>
     </div>
-  </dialog>
-  <dialog id="prompt" aria-labelledby="topic">
-    <div class="model-row"><h2 id="topic">生成原题</h2><button class="control" id="dismiss">关闭</button></div>
-    <p id="original" lang="zh-CN"></p>
-    <button id="copyOriginal" class="control mint">复制原题</button>
   </dialog>
   <script type="module" src="./pelican.js"></script>
 </body>

@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>夜航海岸 · Pelican after dark</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0a1a36"/><stop offset=".52" stop-color="#21607a"/><stop offset="1" stop-color="#4eaa9d"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#90ffda" stop-opacity=".65"/><stop offset="1" stop-color="#60ecd5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#deffe9"/><stop offset=".52" stop-color="#73eaca"/><stop offset="1" stop-color="#37adb7"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#54baba"/><stop offset=".5" stop-color="#236482"/><stop offset="1" stop-color="#193650"/>
+    </linearGradient>
+    <linearGradient id="carbon" x2=".2" y2="1">
+      <stop stop-color="#e8fff6"/><stop offset=".22" stop-color="#5fffd0"/><stop offset=".85" stop-color="#15a3b1"/><stop offset="1" stop-color="#127485"/>
+    </linearGradient>
+    <linearGradient id="wing" x2=".25" y2="1">
+      <stop stop-color="#fffef3"/><stop offset=".53" stop-color="#f6ffff"/><stop offset="1" stop-color="#90c8d8"/>
+    </linearGradient>
+    <linearGradient id="bill" x2=".15" y2="1">
+      <stop stop-color="#ffd05f"/><stop offset=".45" stop-color="#ff9b28"/><stop offset="1" stop-color="#ff6034"/>
+    </linearGradient>
+    <linearGradient id="visor" x2=".56" y2="1">
+      <stop stop-color="#092047"/><stop offset=".32" stop-color="#435ee0"/><stop offset=".6" stop-color="#13d7fd"/><stop offset=".64" stop-color="#154674"/><stop offset="1" stop-color="#14304d"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".18" y2="1">
+      <stop stop-color="#ffb347"/><stop offset=".4" stop-color="#ff663e"/><stop offset="1" stop-color="#de2e56"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#60f5e4" stop-opacity="0"/><stop offset="1" stop-color="#80ffea"/>
+    </linearGradient>
+    <linearGradient id="beacon">
+      <stop stop-color="#ffffcf" stop-opacity="0"/><stop offset="1" stop-color="#fffaac" stop-opacity=".6"/>
+    </linearGradient>
+    <pattern id="stars" width="207" height="98" patternUnits="userSpaceOnUse">
+      <path d="M30 17h.1m45 17h.1m64-11h.1M7 39h.1m49 46h.1m74-7h.1m63-35h.1" stroke="#c2f6fa" stroke-width="2"/>
+      <path d="M170 13v7m-3.5-3.5h7M86 75v5m-2.5-2.5h5" stroke="#88e9e6" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.3" fill="#affbe3"/></pattern>
+    <pattern id="lane" width="258" height="11" patternUnits="userSpaceOnUse"><path d="M4 5h121m18 0h21" stroke="#72bcce" stroke-width="4"/></pattern>
+    <filter id="neon" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="rays" d="M-68 0H68M0-68V68M-48-48 48 48M-48 48 48-48"/>
+    <g id="wheel">
+      <circle r="79" stroke="#07182b" stroke-width="14"/>
+      <circle r="81" stroke="#46728a" stroke-width="2"/>
+      <circle r="72" stroke="#37fee7" stroke-width="10" opacity=".48" filter="url(#neon)"/>
+      <circle r="74" stroke="#77ffe0" stroke-width="4"/>
+      <circle r="68" stroke="#091f3b" stroke-width="7"/>
+      <g class="rotate">
+        <g stroke="#8bcecc" stroke-width="1.7" opacity=".74">
+          <use href="#rays"/><use href="#rays" transform="rotate(15)"/><use href="#rays" transform="rotate(30)"/>
+        </g>
+        <circle r="67" stroke="#21d1e4" stroke-width="3" stroke-dasharray="82 58.33"/>
+        <circle r="74" stroke="#fafff1" stroke-width="5" stroke-dasharray="37 79.25"/>
+        <circle r="80" stroke="#d4fff5" stroke-width="2" stroke-dasharray="58 192.8"/>
+        <g fill="#09223b" stroke="#38637c" stroke-width="1.6">
+          <path id="blade" d="M-6 1 12-65l12 3L6 2Z"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+        </g>
+        <path d="M-28-69a74 74 0 0 1 21-5" stroke="#ff7158" stroke-width="5"/>
+      </g>
+      <circle r="11" stroke="#07182e" stroke-width="4" fill="#65ecd4"/><circle r="4" fill="#255775"/>
+    </g>
+    <path id="frame" d="M270 272 351 181 387 280 270 272 M351 181 486 177 492 204 387 280 M486 177 480 151 510 147 M351 181 342 152 M492 204 Q505 237 514 272"/>
+    <path id="scarf" d="M397 94C326 84 322 41 256 52S149 47 119 23Q133 47 158 56L128 59C194 99 224 71 269 75S331 112 397 106Z"/>
+    <g id="shoe">
+      <path d="M-22 8h45" stroke="#071c32" stroke-width="8"/>
+      <path d="M-8-9Q4-6 22-2l7 6-40 1Z" fill="#ff9842" stroke="#092039" stroke-width="4"/>
+      <path d="M4-4 0 2m12-5L9 2" stroke="#fff4bd" stroke-width="2"/>
+    </g>
+  </defs>
+  <style>
+    @keyframes roll{to{transform:rotate(360deg)}}
+    @keyframes speed{to{transform:translateX(-258px)}}
+    @keyframes skim{to{transform:translateX(-290px)}}
+    @keyframes wave{50%{transform:translateY(-6px) skewY(2deg)}}
+    @keyframes nod{50%{transform:translateY(3px) rotate(1.2deg)}}
+    @keyframes pulse{50%{opacity:.38}}
+    @keyframes soar{50%{transform:translate(-7px,-5px)}}
+    @keyframes scarf{0%,100%{transform:skewY(-2deg) scaleX(.99)}50%{transform:skewY(3deg) scaleX(.95)}}
+    .rotate{animation:roll .86s linear infinite;transform-origin:0 0}
+    .crank{animation:roll 1.24s linear infinite;transform-origin:0 0}
+    .road{animation:speed .43s linear infinite}
+    .surf{animation:skim 5s linear infinite}
+    .beam{animation:pulse 3.4s ease-in-out infinite}
+    .flying{animation:soar 3.8s ease-in-out infinite}
+    .flap{animation:scarf .94s ease-in-out infinite;transform-origin:394px 102px}
+    .tail{animation:wave .73s ease-in-out infinite;transform-origin:387px 94px}
+    .body{animation:nod .62s ease-in-out infinite;transform-origin:342px 149px}
+    /* Fixed-length legs meet opposite pedals throughout each revolution. */
+    @keyframes legs {
+      0%{d:path("M348 150 425.5 189.4 417 272")}
+      5%{d:path("M348 150 420.3 198.4 415.5 281.3")}
+      10%{d:path("M348 150 414 206.7 411.3 289.6")}
+      15%{d:path("M348 150 407.7 213.3 404.6 296.3")}
+      20%{d:path("M348 150 402.6 217.8 396.3 300.5")}
+      25%{d:path("M348 150 399.7 220 387 302")}
+      30%{d:path("M348 150 399.2 220.4 377.7 300.5")}
+      35%{d:path("M348 150 400.5 219.3 369.4 296.3")}
+      40%{d:path("M348 150 403.3 217.2 362.7 289.6")}
+      45%{d:path("M348 150 407 213.9 358.5 281.3")}
+      50%{d:path("M348 150 411.5 209.4 357 272")}
+      55%{d:path("M348 150 416.6 203.5 358.5 262.7")}
+      60%{d:path("M348 150 421.8 196.1 362.7 254.4")}
+      65%{d:path("M348 150 426.5 187.5 369.4 247.7")}
+      70%{d:path("M348 150 430 179 377.7 243.5")}
+      75%{d:path("M348 150 432.1 172.3 387 242")}
+      80%{d:path("M348 150 432.9 169 396.3 243.5")}
+      85%{d:path("M348 150 432.8 169.6 404.6 247.7")}
+      90%{d:path("M348 150 431.7 173.9 411.3 254.4")}
+      95%{d:path("M348 150 429.3 180.9 415.5 262.7")}
+      100%{d:path("M348 150 425.5 189.4 417 272")}
+    }
+    @keyframes steps {
+      0%{transform:translate(417px,272px)}
+      5%{transform:translate(415.5px,281.3px)}
+      10%{transform:translate(411.3px,289.6px)}
+      15%{transform:translate(404.6px,296.3px)}
+      20%{transform:translate(396.3px,300.5px)}
+      25%{transform:translate(387px,302px)}
+      30%{transform:translate(377.7px,300.5px)}
+      35%{transform:translate(369.4px,296.3px)}
+      40%{transform:translate(362.7px,289.6px)}
+      45%{transform:translate(358.5px,281.3px)}
+      50%{transform:translate(357px,272px)}
+      55%{transform:translate(358.5px,262.7px)}
+      60%{transform:translate(362.7px,254.4px)}
+      65%{transform:translate(369.4px,247.7px)}
+      70%{transform:translate(377.7px,243.5px)}
+      75%{transform:translate(387px,242px)}
+      80%{transform:translate(396.3px,243.5px)}
+      85%{transform:translate(404.6px,247.7px)}
+      90%{transform:translate(411.3px,254.4px)}
+      95%{transform:translate(415.5px,262.7px)}
+      100%{transform:translate(417px,272px)}
+    }
+    .leg{animation:legs 1.24s linear infinite}
+    .foot{transform:translate(417px,272px);animation:steps 1.24s linear infinite}
+    .far .foot{transform:translate(357px,272px)}
+    .far .leg,.far .foot{animation-delay:-.62s}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+
+  <!-- Coastal night, with separate motion for the surf and road. -->
+  <path fill="url(#sky)" d="M0 0h760v380H0z"/>
+  <path fill="url(#stars)" opacity=".58" d="M0 0h760v166H0z"/>
+  <circle cx="490" cy="136" r="225" fill="url(#glow)"/>
+  <circle cx="490" cy="136" r="136" stroke="#8dfff5" opacity=".17" stroke-width="2"/>
+  <circle cx="490" cy="136" r="121" stroke="#97fce0" opacity=".22" stroke-width="5"/>
+  <circle cx="490" cy="136" r="109" fill="url(#sun)"/>
+  <path d="M385 155h211m-206 13h199m-192 15h185m-175 16h166m-149 16h136" stroke="#257d8b" stroke-width="5" opacity=".66"/>
+  <path d="M0 0h315v165H0Z" fill="url(#dots)" opacity=".19"/>
+  <g class="flying" stroke="#09354b" stroke-width="3.3">
+    <path d="M548 60q14-6 22 3 8-13 21-12m-56-15q7-4 14 1 3-8 11-8"/>
+  </g>
+  <path d="M0 176Q75 124 137 160L220 139Q266 132 318 157L379 189 529 172Q599 135 657 152L724 122 760 113V223H0Z" fill="#235675"/>
+  <path d="M0 190 128 161 229 178 310 159 408 211 560 179 636 175 743 146 760 151V223H0Z" fill="#193e57"/>
+  <path d="M0 204H760V305H0Z" fill="url(#sea)"/>
+  <path d="M0 202H760" stroke="#97ecd8" stroke-width="3"/>
+  <path d="M558 210 626 187 653 166 677 168 717 182 760 168V220H606Z" fill="#122b43"/>
+  <g transform="translate(654 166)">
+    <path class="beam" d="M10-53-135-91-100-47Z" fill="url(#beacon)"/>
+    <path d="M1 2 5-46h13l6 48z" fill="#d1efdc" stroke="#102e43" stroke-width="3"/>
+    <path d="M4-34h15l2 11H3Zm-2 21h20L23-2H1Z" fill="#ff6348"/>
+    <path d="M0-47h22m-20-13 9-8 9 8Z" stroke="#09233a" stroke-width="4" fill="#f85445"/>
+    <rect x="5" y="-58" width="13" height="9" rx="1" fill="#ffe894"/>
+    <circle class="beam" cx="11" cy="-54" r="8" fill="#fefc9a" filter="url(#neon)"/>
+  </g>
+  <g class="surf" stroke="#a5fdeb" stroke-width="2.4" opacity=".74">
+    <path id="foam" d="M2 213h60m9 0h17m127 5h54m-195 9h31m15 4h88m3 14h17m-81 8h26m-149 4h61m18-20h18m19 34h27m62-7h67m9-28h15m-13 46h27"/>
+    <use href="#foam" x="290"/><use href="#foam" x="580"/><use href="#foam" x="870"/>
+  </g>
+  <path d="M0 292H760V380H0Z" fill="#10263e"/>
+  <path d="M0 303H760M0 349H760" stroke="#387185" stroke-width="2"/>
+  <path class="road" d="M0 315H1030V326H0ZM0 358H1030V369H0Z" fill="url(#lane)" opacity=".6"/>
+  <path d="M0 360H621M49 341h500m-454-61h162M16 204h280" stroke="url(#trail)" opacity=".58" stroke-width="3"/>
+  <ellipse cx="397" cy="357" rx="231" ry="9" fill="#010e22" opacity=".9"/>
+  <path d="M88 352h228m48 0h175" stroke="#29ffed" opacity=".74" stroke-width="6" filter="url(#neon)"/>
+  <g fill="url(#trail)">
+    <path d="M20 136 249 131l-15 5zm51 8 139-3-11 4ZM37 232l165-5-7 5zm20 8 127-2-2 3zM22 315l180-5 3 5Z"/>
+    <path d="M105 324h69l5 3h-76Zm-12-23h54v3H93Zm23-227h86l-6 3h-80Z"/>
+  </g>
+
+  <!-- Bicycle and rear leg. -->
+  <g stroke="#071b30" stroke-width="5">
+    <use href="#wheel" x="270" y="272"/><use href="#wheel" x="514" y="272"/>
+    <g class="far">
+      <path class="leg" d="M348 150 411.5 209.4 357 272" stroke-width="20"/>
+      <path class="leg" d="M348 150 411.5 209.4 357 272" stroke="#d78745" stroke-width="11"/>
+      <g class="foot"><use href="#shoe"/></g>
+    </g>
+    <path d="M270 260 387 255A25 25 0 0 1 387 305L270 284A12 12 0 0 1 270 260Z" stroke="#90b4c8" stroke-width="3"/>
+    <use href="#frame" stroke-width="19"/>
+    <use href="#frame" stroke="url(#carbon)" stroke-width="11"/>
+    <path d="M357 180 472 177M397 271 484 210" stroke="#c9ffed" stroke-width="3"/>
+    <path d="M471 218l-30 19" stroke="#ff7251" stroke-width="8"/>
+    <path d="M463 224l-9 6" stroke="#ffe089" stroke-width="8"/>
+    <path d="M307 154h65l-23 9h-33Z" fill="#122941"/>
+    <path d="M478 151 516 145Q550 148 536 174L519 185" stroke-width="13"/>
+    <path d="M511 146Q549 147 535 172L520 182" stroke="#fa6647" stroke-width="7"/>
+    <circle cx="270" cy="272" r="8" fill="#a6f7dd"/>
+    <circle cx="514" cy="272" r="8" fill="#a6f7dd"/>
+    <circle cx="387" cy="280" r="25" fill="#1e495e"/>
+    <circle cx="387" cy="280" r="18" stroke="#55decb"/>
+    <g transform="translate(387 280)"><g class="crank"><path d="M-30 0H30" stroke-width="10"/><path d="M-30 0H30" stroke="#bbcfd2" stroke-width="4"/></g></g>
+    <circle cx="387" cy="280" r="5" fill="#f5fbff" stroke-width="3"/>
+    <path class="leg" d="M348 150 425.5 189.4 417 272" stroke-width="22"/>
+    <path class="leg" d="M348 150 425.5 189.4 417 272" stroke="#ffa83c" stroke-width="13"/>
+    <g class="foot"><use href="#shoe"/></g>
+  </g>
+
+  <!-- White pelican with a hard-shell helmet, mirrored visor and scarf. -->
+  <g class="body" stroke="#09203a" stroke-width="5">
+    <path d="M259 114 208 88l26 30-34-8q26 27 69 29" fill="#9fd3da"/>
+    <path d="M243 110Q288 69 356 96C374 101 388 91 390 69Q396 35 434 40Q470 44 467 84L445 96Q436 112 413 123Q359 190 267 132Z" fill="url(#wing)"/>
+    <path d="M273 130Q338 158 399 114L405 124Q360 180 273 130" fill="#7fb7ce" stroke="none"/>
+    <path d="M374 88Q398 71 395 48l-30 8 16 8-22 8 19 5-21 8z" fill="#e9fffc"/>
+    <path class="tail" d="M393 100Q330 135 260 92Q228 73 200 87l33-6-21-11Q258 63 303 90T393 94Z" fill="#e74242"/>
+    <use class="flap" href="#scarf" fill="url(#red)"/>
+    <path class="flap" d="M183 59Q219 71 257 61T336 79" stroke="#ffbf5e" stroke-width="5"/>
+    <path d="M391 81Q399 105 435 102L417 122Q384 114 376 94Z" fill="url(#red)"/>
+    <path d="M245 113Q287 74 343 101Q383 121 445 125L510 140Q528 144 521 157L503 159 443 149Q400 155 349 136Q301 151 245 113Z" fill="url(#wing)"/>
+    <path d="M249 113Q276 91 309 103Q281 112 303 119L327 125Q298 135 249 113Z" fill="#82becc" stroke="none"/>
+    <path d="M282 108Q300 121 325 119m-34 5q27 12 52 4m18 3q19 7 35 6" stroke-width="3" stroke="#345973"/>
+    <path d="M488 134Q507 127 525 144L519 158 501 157Z" fill="#183552"/>
+    <path d="M496 139l9 13m-2-15 11 13" stroke="#61eecb" stroke-width="3"/>
+    <!-- Distinctive upper bill and orange throat pouch. -->
+    <path d="M448 74Q464 125 532 126Q573 125 607 91L480 79Z" fill="url(#bill)"/>
+    <path d="M471 94Q523 137 584 103Q527 147 471 94" stroke="none" fill="#ea542d"/>
+    <path d="M450 68C501 60 587 68 621 86Q626 92 608 103L605 94Q496 93 449 80Z" fill="#ffce48"/>
+    <path d="M475 72Q537 69 596 83" stroke="#fffcb7" stroke-width="5"/>
+    <path d="M609 84 619 88 608 96" stroke="#ef6733" stroke-width="3"/>
+    <path d="M462 86q17 13 31 12" stroke="#e9612e" stroke-width="3"/>
+    <!-- Teal cycling helmet and its air vents. -->
+    <path d="M355 45Q406-2 465 28L484 51Q453 45 417 58L391 56Z" fill="url(#carbon)"/>
+    <path d="M363 43Q409 15 454 27Q417 26 398 42Z" stroke="none" fill="#ecffef"/>
+    <path d="M382 49 405 39 437 36 411 48Z" stroke="none" fill="#0d3b54"/>
+    <path d="M429 20Q458 22 474 43L451 41Z" stroke-width="3" fill="#ff6848"/>
+    <path d="M394 59 432 62 436 78" stroke-width="8"/>
+    <path d="M414 55Q444 42 479 48L471 74Q458 85 434 77L420 67Z" fill="url(#visor)"/>
+    <path d="M439 53 430 69m19-17-13 23" stroke="#ddfff7" stroke-width="3.5"/>
+    <path d="M420 55Q451 45 479 48" stroke="#f1ffdb" stroke-width="3"/>
+    <path d="M415 69q4 11 15 15" stroke-width="3"/>
+    <path d="M397 62 406 80" stroke="#135373" stroke-width="3"/>
+  </g>
+  <path class="beam" d="m480 33 2 13 13 1-13 3-2 13-3-13-12-3 12-2Z" fill="#fffff8"/>
+</svg>
