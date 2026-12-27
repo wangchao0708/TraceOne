@@ -10,11 +10,11 @@
 
 **One prompt, 18 models.** Compare 48 number–brand pairs against 11 GPT and 7 Gemini profiles locally. Weak evidence returns `unknown`.
 
-| Test | Key results |
+| Test | Results |
 | --- | --- |
 | Replay | Auto **293/305 (96.07%)** |
-| Blind test | Carbon **13/20 → 16/20** |
-| Follow-up | Helium **7/8**, Opus 5.5 rejected **8/8** |
+| Blind 1 | Carbon **13/20 → 16/20** |
+| Blind 2 | Helium identified **7/8**<br>Opus 5.5 rejected **8/8** |
 
 Replay includes development data. Fingerprints cannot prove identity or capability loss.
 
