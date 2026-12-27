@@ -11,6 +11,11 @@ readme = ".github/README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<3"]
 
+[project.urls]
+Homepage = "https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/"
+Repository = "https://github.com/wangchao0708/TraceOne"
+Documentation = "https://github.com/wangchao0708/TraceOne/blob/main/app/docs/site.en.md"
+
 [project.scripts]
 traceone = "traceone.cli:main"
 
