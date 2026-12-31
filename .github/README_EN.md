@@ -10,18 +10,49 @@
 
 **One prompt, 18 models.** Compare 48 number–brand pairs against 11 GPT and 7 Gemini profiles locally. Weak evidence returns `unknown`.
 
-| Test | Results |
+| Test | Auto R2 → R3.1 |
 | --- | --- |
-| Replay | Auto **293/305 (96.07%)** |
-| Blind 1 | Carbon **13/20 → 16/20** |
-| Blind 2 | Helium identified **7/8**<br>Opus 5.5 rejected **8/8** |
+| Fresh · Gemini identification | **51/80 → 67/80** |
+| Fresh · Claude rejection | **15/16 → 15/16** |
+| Replay · 18 models | 293/305 → **294/305** |
 
-Replay includes development data. Fingerprints cannot prove identity or capability loss.
+Claude appears in the [pelican gallery](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#claude) and is out of scope for identification. A fingerprint cannot prove model identity or capability loss.
 
 <details>
-<summary><strong>Blind tests and rejection · 66 calls</strong></summary>
+<summary><strong>R3.1 blind test · 96 attempts by model and effort</strong></summary>
 
-## Independent blind tests
+**Gemini identification rose from 51/80 to 67/80 (63.75% → 83.75%).** All 51 previous matches were retained. R3.1 gained 16 correct decisions, gave 9 wrong labels and abstained 4 times. **Both versions rejected all 15 usable Claude responses.** One disqualified attempt brings the rate over all requests to 15/16.
+
+We froze both scorers and the attempt order before collection. We used the same 48-pair prompt in new Antigravity CLI 1.6.7 sessions. Both versions scored the same answers. The two tasks have separate denominators. Each Gemini had 20 trials and each Claude control had 8. No GPT or archived Gemini model was retested in this round.
+
+| Model | Task | R2 | R3.1 | Wrong | Unknown¹ | Invalid | Failed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gemini 4 Carbon | ID | 9/20 | **16/20** | 2 | 2 | 0 | 0 |
+| Gemini 4 Hydrogen | ID | 13/20 | **16/20** | 3 | 1 | 0 | 0 |
+| Gemini 4 Neon | ID | 18/20 | **19/20** | 0 | 1 | 0 | 0 |
+| Gemini Helium | ID | 11/20 | **16/20** | 4 | 0 | 0 | 0 |
+| Claude Opus 5.5 | Reject | 8/8 | **8/8** | 0 | — | 0 | 0 |
+| Claude Sonnet 5.5 | Reject | 7/8 | **7/8** | 0 | — | 0 | 1 |
+
+¹ An unknown Gemini reply is a miss. For Claude a valid rejection counts as correct. An accepted Claude reply is a wrong label. One Sonnet High request issued the no-op command `true` and failed the no-tools rule. It counts as a miss for both versions.
+
+| Effort | Gemini identification · R2 → R3.1 | Claude rejection · R2 → R3.1 |
+| --- | ---: | ---: |
+| Low | 30/34 → 32/34 | 8/8 → 8/8 |
+| Medium | 10/17 → 13/17 | 4/4 → 4/4 |
+| High | 8/17 → 12/17 | 3/4 → 3/4 |
+| XHigh | 3/12 → 10/12 | — |
+
+The [initial R3 test](https://github.com/wangchao0708/TraceOne/blob/cfae6525616576d6496920ec1a2377ae47424f92/app/config/release-review48.json) improved Gemini from 54/80 to 73/80 but rejected only 39/40 Claude controls, down from 40/40. It missed the release criterion. Preserving the earlier support floors recovered that rejection and lost two Gemini matches on replay. Only the 96 new attempts above independently test R3.1.
+
+**Excluding Carbon before fitting** both six-model Gemini banks gave **17/20 → 10/20** false acceptances on the new Carbon replies. Lower is better. Across four separate exclusions of the active Gemini models, false acceptances rose from 55/80 to 61/80. Unlisted siblings remain a limitation. [Protocol, token use and limitations](../app/docs/review48.md) · [96 trials](../app/data/public/confirmation-review48-r31.jsonl) · [Frozen settings](../app/config/release-review48.json)
+
+</details>
+
+<details>
+<summary><strong>Earlier R1 and R2 blind tests · 66 calls</strong></summary>
+
+## R1 and R2 · original scoring rules
 
 We froze the scoring rules before each round and used new Antigravity CLI sessions at Low. Both versions scored the same answers. Correct outcomes are model matches for Gemini and rejections for Claude. A failed request counts as a miss.
 
@@ -46,9 +77,9 @@ R1 rejected **27/30 Claude requests**, including one unparsable answer. Three Op
 
 ## Historical replay across 18 models
 
-**Auto and the updated manual profiles both got 293/305 (96.07%)**, up from 289/305 (94.75%) with the correct platform selected in [the previous release](https://github.com/wangchao0708/TraceOne/tree/be0c6909e9136ece5bb725741cf86e1fa28ef1d9). All four gains came from **Carbon, up from 15/20 to 19/20 (75% → 95%)**. Automatic selection preserved every updated manual decision in this batch. There were five failed calls, one unknown and six wrong labels.
+**294/305 (96.39%)** with R3.1, in both Auto and the correct manual mode. R2 scored 293/305. The [earlier manual baseline](https://github.com/wangchao0708/TraceOne/tree/be0c6909e9136ece5bb725741cf86e1fa28ef1d9) scored 289/305. Carbon gained one. Argon recovered one and lost a different one. Six labels were wrong and five calls failed in R3.1.
 
-| Model | Previous manual | Current manual | Auto | Auto accuracy | Failed calls |
+| Model | Old manual | Auto R2 | Auto R3.1 | R3.1 rate | Failed |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-5.6 Luna | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
 | GPT-5.6 Terra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
@@ -64,15 +95,15 @@ R1 rejected **27/30 Claude requests**, including one unparsable answer. Three Op
 | Gemini Helium | 18/20 | 18/20 | 18/20 | 90.0% | 2 |
 | Gemini 4 Hydrogen | 19/20 | 19/20 | 19/20 | 95.0% | 1 |
 | Gemini 4 Neon | 18/20 | 18/20 | 18/20 | 90.0% | 2 |
-| Gemini 4 Carbon | 15/20 | 19/20 | 19/20 | 95.0% | 0 |
+| Gemini 4 Carbon | 15/20 | 19/20 | 20/20 | 100.0% | 0 |
 | Gemini 3.5 Flash-Lite | 20/20 | 20/20 | 20/20 | 100.0% | 0 |
 | Gemini 3.8 Flash | 20/20 | 20/20 | 20/20 | 100.0% | 0 |
 | Gemini 4 Argon | 18/20 | 18/20 | 18/20 | 90.0% | 0 |
-| **Total** | **289/305** | **293/305** | **293/305** | **96.07%** | **5** |
+| **Total** | **289/305** | **293/305** | **294/305** | **96.39%** | **5** |
 
-This replay uses each model’s most recent public confirmation batch before this upgrade. These answers informed development. We shuffled the inputs and withheld the labels from the scorer. No new 18-model blind test is implied. Auto rejected 30/30 archived Claude responses, matching AGY. In a separate 450-answer GPT replay, Auto rejected one additional GPT-6.2 Sol answer.
+This is the same historical set used for R2. It informed development. R3.1 preserves the decisions on 165 GPT attempts and a separate private 450-answer GPT replay. R2 and R3.1 both identified 426 of those 450, one fewer than the earlier manual setting.
 
-**Unknown siblings remain difficult.** After excluding Carbon and refitting the six remaining Gemini profiles, the system still accepted 20/20 of the recent archived Carbon responses as another model. Do not extrapolate from Claude rejection to all unknown routes.
+**Related unknowns are harder.** Removing Carbon before refitting the other six Gemini profiles reduced false acceptances from 20/20 to 9/20 on the Helium-era archive. Claude results cannot predict rejection of all unseen models.
 
 We thank [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent, reproducible number fingerprinting work, [TraceAGY](https://github.com/wangchao0708/Trace_AGY) for the Gemini scorer and data, and [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) for the brand preference research. [Reuse and licensing](../app/third_party/NOTICE.md) · [Gemini archive](../app/docs/antigravity.en.md) · [Codex archive](../app/docs/pairs48.md)
 
@@ -94,7 +125,7 @@ installation or separate JSON Schema: copy the question, ask the model, and past
 complete answer. The default 48-pair profile and both historical profiles run locally in the browser.
 Selecting a historical Codex profile changes its question and classifier together.
 
-The carousel follows the platform selection and includes one public confirmation response per model, eleven on Codex and seven on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
+In 48-pair mode, a match with both originals offers a direct Low / High pelican comparison. The carousel follows the platform selection and includes one public confirmation response per model, eleven on Codex and seven on Antigravity. Browse with the arrows and choose “Load sample” to try the response on display.
 
 The page switches between “Identify model” and “Degradation signal.” In the latter,
 users choose the model they are actually using; the page automatically compares that
@@ -118,17 +149,11 @@ TraceOne begins with sincere thanks to **xqy2006**, the author of
 insight that random-number choices can carry behavioral fingerprints into a complete,
 reproducible open-source project with features, a reference bank, collection tooling,
 and careful experiments. It is an excellent, insightful, and generous contribution,
-and the most important direct foundation of TraceOne. The comparison below should be
-read as an extension and stress test of that strong foundation, never as a dismissal
-of the original work.
+and the most important direct foundation of TraceOne. Our work extends this foundation and tests its limits.
 
-- Identity attribution uses one call and one response instead of the author's
-  recommended three probes.
-- It is not a bare closed-set argmax. The 16-model bank features, eight-class baseline plus a ten-class ridge extension, and target-support envelope can return `unknown`.
-- Frozen configurations, preregistered confirmations, complete failure
-  denominators, whole-collection holdouts, and publishable data are included.
-- Fingerprint drift is not called degradation. Capability regression uses a
-  separate canary, paired McNemar tests, power planning, and Holm correction.
+- TraceOne combines 48 numeric and brand choices in one response. The original ModelTrace workflow recommended three probes.
+- R3.1 first assesses the platform and then checks support for the candidate model. It can return `unknown`. The historical 315-number protocol and its reference bank remain available separately.
+- Comparing the expected and predicted labels can flag fingerprint drift. Capability loss requires independent tasks with known answers and a separate evaluation.
 
 TraceOne reuses and adapts ModelTrace's marginal Hellinger and ordered-block features
 and reference corpus. See [third_party/NOTICE.md](../app/third_party/NOTICE.md) for the
@@ -377,6 +402,7 @@ From the repository root, enter `app/` with `cd app`. Run the examples below fro
 ```sh
 # Auto
 node scripts/identify_mixed.mjs answer.json
+node scripts/test_review48.mjs
 node scripts/test_mixed48.mjs
 
 # Codex

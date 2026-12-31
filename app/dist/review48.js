@@ -1,14 +1,28 @@
-/** R3. A shared Gemini check in Auto and manual Antigravity.
+/** R3.1. A shared Gemini check in Auto and manual Antigravity.
  * The manual path cannot select or load a Codex classifier. */
 import {preparePairs48} from "./antigravity-pairs48.js";
 import {PAIRS48_PROMPT} from "./pairs48-prompt.js";
 import {identifyCodexOnline as rankCodexOnline} from "./pairs48.js";
 import {automaticEvidence, selectPlatform, refineGemini, combine} from "./mixed48.js";
 
-export function prepareReview(data) {
+// Keep the support thresholds of the last published reference as floors.
+// Pass the matching R2 refit for model exclusions and null only for R3 replay.
+// No extra network request is needed for the standard seven-model bank.
+const published = {legacy: {guard: {threshold: .18}}, expanded: {guard: {threshold: .31}}};
+export function prepareReview(data, prior = published) {
+  if (prior === published && data.routes.length !== 7) throw Error("Missing paired R2 refit");
+  if (prior?.routes && prior.routes.join() !== data.routes.join()) throw Error("Different model lists");
   const {points: refs, labels, routes, dual} = data.legacy.rank;
   const rank = {...data.expanded.rank, refs, labels, routes, dual};
-  return preparePairs48({...data, expanded: {...data.expanded, rank}});
+  const guard = key => {
+    const original = data[key].guard;
+    if (!prior) return original;
+    return {...original, threshold: Math.max(original.threshold, prior[key].guard.threshold)};
+  };
+  return preparePairs48({...data,
+    legacy: {...data.legacy, guard: guard("legacy")},
+    expanded: {...data.expanded, rank, guard: guard("expanded")},
+  });
 }
 
 const z = (loss, [mean, sd]) => (loss - mean) / sd;

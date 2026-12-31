@@ -18,13 +18,15 @@ import {predict, predictR2} from "./scripts/identify_mixed.mjs";
 import {preparePairs48} from "./dist/antigravity-pairs48.js";
 import {prepareReview} from "./dist/review48.js";
 const {checks, excluded} = JSON.parse(readFileSync(0, "utf8"));
-const [r2,r3] = excluded.map((path, i) => {
+const [oldFile,newFile] = excluded.map(path => {
   const data = JSON.parse(readFileSync(path, "utf8"));
   if (data.routes.length !== 6 || data.routes.some(x => x.includes("carbon")) ||
       data.legacy.rank.labels.some(x => x.includes("carbon")) ||
       data.contrast || data.profiles?.["gemini-4-carbon-low"]) throw Error("Carbon was not excluded");
-  return i ? prepareReview(data) : preparePairs48(data);
+  return data;
 });
+const r2 = oldFile && preparePairs48(oldFile);
+const r3 = newFile && prepareReview(newFile, oldFile);
 const totals = {};
 for (const {batch, answer} of checks) {
   const total = totals[batch] ??= {n:0, previousAccepted:0, accepted:0};
@@ -69,7 +71,7 @@ def synthetic():
 
 def carbon():
     for name in ("confirmation-pairs48-gemini-v1", "confirmation-helium-v1",
-                 "confirmation-mixed48", "replay-review48", "confirmation-review48"):
+                 "confirmation-mixed48", "replay-review48", "confirmation-review48", "confirmation-review48-r31"):
         for row in rows(name):
             if row["requested"].startswith("gemini-4-carbon-") and not row.get("failure"):
                 yield dict(batch=name, answer=row["response"])

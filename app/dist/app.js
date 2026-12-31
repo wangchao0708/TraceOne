@@ -5,12 +5,12 @@ import {
   targetRelativeWeights,
 } from "./traceone.js";
 import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
-import { identifyCodexOnline } from "./pairs48.js";
 import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
+import { fingerprintPair } from "./pelican-models.js?v=9118d8f467d5";
 import { PUBLIC_SAMPLES } from "./public-samples.js";
 import { ANTIGRAVITY_MODEL_NAMES, ANTIGRAVITY_SAMPLES } from "./antigravity.js";
 
-import { identifyMixedOnline, identifyGeminiOnline } from "./mixed48.js";
+import { identifyCodexOnline, identifyMixedOnline, identifyAntigravityOnline } from "./review48.js";
 
 const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
@@ -79,7 +79,7 @@ const copy = {
     aboutNav: "关于",
     pageTitle: "一次提问<br />看见模型的行为指纹",
     introCopy: "分析在你的浏览器中完成，不会上传回答。",
-    routeNotice: "Codex Low · 一问 48 对。11 款模型盲测 161/165（97.6%），GPT-6.3 Astra 15/15。",
+    routeNotice: "Codex · 一问 48 对。11 款 GPT 的历史 Low 样本回放为 161/165（97.6%）。",
     modelSimilarityNote: "OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。",
     modelSimilaritySource: "官方说明",
     astraOverlapWarning: "GPT-6 Astra 与 GPT-6.1 Sol 的行为分布有重叠，这两类结果需要谨慎解释。",
@@ -146,11 +146,15 @@ const copy = {
     pairsRanking: "结合数字和品牌行为排序，支持证据不足时保留未知。",
     pairsFormat: "有效数字与品牌对",
     pairsSupport: "支持分数 / 阈值",
+    weak_partial: "回答缺少一项，剩余证据不足。请在新会话中重新提问。",
+    number_mismatch: "数字分布偏离参考样本。请粘贴模型的完整原答，避免替换数字或使用随机数工具。",
+    outside_archive: "数字和品牌选择与早期参考样本差异较大，目前无法确认型号。",
     pairsInvalid: "未能读取可分析的 48 对 JSON。请粘贴原始完整回答。",
     pairsUnsupported: "本回答的指纹证据不足，无法可靠识别。",
     pairsPartial: "回答有格式偏差。判定只使用可读取的数字和品牌。",
     pairsEmpty: "粘贴完整回答后，这里会显示指纹判断与格式信息。",
     relativeOnly: "相对权重，仅用于可视化",
+    geminiWarning: "结果只表示与参考样本相似。未收录的 Gemini 也可能被认成相近型号，单次指纹无法证明身份或能力变化。",
     warning: "行为指纹会随系统提示、推理强度、运行时和服务端更新漂移。结论表示统计相似性，不证明实际服务权重。",
     degradationWarning: "这里检测的是行为指纹是否与所选模型一致。不一致可提示路由变化或指纹漂移，但不能单独证明能力下降。",
     reset: "重新检测",
@@ -189,7 +193,7 @@ const copy = {
     aboutNav: "About",
     pageTitle: "One question<br />See the model's behavioral trace",
     introCopy: "Analysis stays in your browser; the response is never uploaded.",
-    routeNotice: "Codex Low · One question, 48 pairs. Blind test across 11 routes, 161/165 (97.6%). GPT-6.3 Astra 15/15.",
+    routeNotice: "Codex · One prompt, 48 pairs. Historical Low replay across 11 GPT models, 161/165 (97.6%).",
     modelSimilarityNote: "OpenAI states that GPT-6.1 Sol and GPT-6 Astra share data and training types and the same safeguards stack; this is a possible background factor for similar fingerprints, not evidence that it caused the overlap.",
     modelSimilaritySource: "Official source",
     astraOverlapWarning: "GPT-6 Astra and GPT-6.1 Sol have overlapping behavioral distributions; interpret these results cautiously.",
@@ -256,11 +260,15 @@ const copy = {
     pairsRanking: "Rank routes from number and brand behavior and report unknown if support is insufficient.",
     pairsFormat: "Usable number and brand pairs",
     pairsSupport: "Support score / threshold",
+    weak_partial: "One pair is missing and the remaining evidence is weak. Try a new session.",
+    number_mismatch: "The numbers fall outside the reference patterns. Use the complete reply without changing numbers or using a random number generator.",
+    outside_archive: "Both numbers and brands differ from the archived examples. The model cannot be confirmed.",
     pairsInvalid: "A usable 48-pair JSON response could not be read. Paste the complete original answer.",
     pairsUnsupported: "This response does not offer enough evidence to identify a model.",
     pairsPartial: "This answer has a format deviation. The result only uses readable numbers and brands.",
     pairsEmpty: "Paste the complete answer to see the fingerprint verdict and format details.",
     relativeOnly: "Relative weight, visualization only",
+    geminiWarning: "An unlisted Gemini can resemble a registered model. One fingerprint cannot establish identity or a change in capability.",
     warning: "Behavioral fingerprints can drift with system prompts, reasoning effort, runtime, and server updates. This is statistical similarity, not proof of served weights.",
     degradationWarning: "This checks whether the behavioral fingerprint matches the selected model. A mismatch can flag rerouting or drift, but cannot by itself prove a capability loss.",
     reset: "Check another",
@@ -285,8 +293,8 @@ const antigravityCopy = {
     ...copy.zh,
     copyTitle: "发送给 Antigravity 中的 Gemini 模型",
     degradationCopyTitle: "发送给你在 Antigravity 使用的模型",
-    routeNotice: "支持 7 款 Gemini。4 款 Low 档的同批历史回放，旧版正确 70/80，当前版正确 74/80，均含 5 次调用失败。其余 3 款保留历史参考。",
-    modelSimilarityNote: "历史回放中，30 条 Claude 样本全部返回未知。原项目报告的 Carbon 留出试验中，20 条未登记的 Carbon 回答有 17 条被误接纳。同族近邻和思考档位变化仍会影响判断。",
+    routeNotice: "支持 7 款 Gemini。Helium、Neon、Hydrogen 和 Carbon 已加入多档位样本，另外 3 款仅有历史样本。",
+    modelSimilarityNote: "Claude 只用于测试拒识，未加入识别库。Carbon 与 Argon 等近似型号仍可能混淆。单次指纹无法证明真实型号或能力下降。",
     modelSimilaritySource: "Gemini 数据与验证说明",
     pairsRanking: "结合数字与品牌偏好，对七款已登记的 Gemini 模型排序，并检查支持分数。",
     pairsEmpty: "粘贴 Antigravity 中的完整回答，查看 Gemini 指纹与格式检查结果。",
@@ -299,8 +307,8 @@ const antigravityCopy = {
     ...copy.en,
     copyTitle: "Send it to the Gemini model in Antigravity",
     degradationCopyTitle: "Send it to the model you use in Antigravity",
-    routeNotice: "Seven Gemini models. On the same four-model Low replay, the release scored 70/80 and the new version scored 74/80. Both include five failed calls. Three models use older references.",
-    modelSimilarityNote: "All 30 archived Claude samples returned unknown. TraceAGY reports 17 false accepts among 20 Carbon responses when Carbon was held out. Closely related routes and changes in thinking level can affect the result.",
+    routeNotice: "Seven Gemini models. Helium, Neon, Hydrogen and Carbon have references at multiple effort levels. Three earlier models have historical data only.",
+    modelSimilarityNote: "Claude is used only to test rejection. Similar routes such as Carbon and Argon can still overlap. One fingerprint cannot establish identity or a drop in capability.",
     modelSimilaritySource: "Gemini data and validation",
     pairsRanking: "Rank the seven enrolled Gemini routes by their number and brand choices, then check the support score.",
     pairsEmpty: "Paste the complete Antigravity response to see its Gemini fingerprint and format checks.",
@@ -317,7 +325,7 @@ const automaticCopy = {
     autoOption: "自动识别 · 18 款",
     copyTitle: "发送给需要检测的模型",
     pairsRanking: "先判断回答更符合哪组参考数据，再识别具体型号。证据不足时保留未知。",
-    routeNotice: "一问 48 对，覆盖 11 款 GPT 和 7 款 Gemini。历史混合回放中，旧版手动选择正确平台时为 289/305，自动识别为 293/305，均含 5 次调用失败。",
+    routeNotice: "一问 48 对，识别 11 款 GPT 和 7 款 Gemini。Claude 只在画廊展示，检测时用于验证「未知」。",
     modelSimilarityNote: "平台名称表示回答更接近哪一组参考数据，无法证明实际使用的客户端。不同推理档位或模型更新可能改变结果。",
     modelSimilaritySource: "项目与验证说明",
     pairsEmpty: "粘贴一次完整回答，查看推测的平台和型号。",
@@ -330,7 +338,7 @@ const automaticCopy = {
     autoOption: "Auto · 18 models",
     copyTitle: "Send to the model you want to check",
     pairsRanking: "Compare the response with both platform profiles, then identify the model when the evidence is sufficient.",
-    routeNotice: "One question covers 11 GPT and 7 Gemini models. The mixed historical replay scored 289/305 with the previous manual profiles and 293/305 in Auto. Both include five failed calls.",
+    routeNotice: "One prompt covers 11 GPT and 7 Gemini models. Claude is in the pelican gallery and serves as an out-of-scope control in the identification tests.",
     modelSimilarityNote: "The predicted platform indicates which reference group the answer resembles. Actual clients, model versions and reasoning levels can vary.",
     modelSimilaritySource: "Project and evaluation",
     pairsEmpty: "Paste one complete answer to see the estimated platform and model.",
@@ -457,9 +465,8 @@ function setLanguage(nextLanguage) {
   profileSelect.options[2].textContent = t.historicalProfile;
   setText("modelSimilarityNote", t.modelSimilarityNote);
   setText("modelSimilaritySource", t.modelSimilaritySource);
-  similaritySource.href = platform === "antigravity"
-    ? `https://github.com/wangchao0708/TraceOne/blob/main/docs/antigravity${language === "en" ? ".en" : ""}.md`
-    : platform === "auto" ? "https://github.com/wangchao0708/TraceOne" : codexSimilarityUrl;
+  similaritySource.href = platform === "codex" ? codexSimilarityUrl
+    : "https://github.com/wangchao0708/TraceOne/blob/main/app/docs/review48.md";
   setText("copyKicker", t.copyKicker);
   copyButton.textContent = t.copyButton;
   setText("expandPrompt", t.expandPrompt);
@@ -602,7 +609,7 @@ function resultPresentation(result) {
       pillText: identified ? t.identified : t.unknown,
       title: identified ? MODEL_DISPLAY_NAMES[result.label] : t.unknownTitle,
       comparison: "",
-      warning: t.warning + overlapWarning,
+      warning: result.label?.startsWith("gemini-") ? t.geminiWarning : t.warning + overlapWarning,
     };
   }
 
@@ -622,7 +629,8 @@ function resultPresentation(result) {
     && closelyRelated.includes(expected) && closelyRelated.includes(result.label);
   const unreliableCurrentRoute = profileSelect.value === "current"
     && [expected, result.label].includes("gpt-6.1-sol");
-  if (!identified || ambiguousPair || unreliableCurrentRoute) {
+  const partialMismatch = expected !== result.label && result.pairs && !result.pairs.valid;
+  if (!identified || ambiguousPair || unreliableCurrentRoute || partialMismatch) {
     return {
       pillClass: " unknown",
       pillText: t.degradationUnknown,
@@ -638,8 +646,24 @@ function resultPresentation(result) {
     pillText: matches ? t.noDegradation : t.suspectedDegradation,
     title: matches ? t.noDegradation : t.suspectedDegradation,
     comparison,
-    warning: t.degradationWarning + overlapWarning,
+    warning: gemini ? t.geminiWarning : t.degradationWarning + overlapWarning,
   };
+}
+
+// Only catalogued labels with both Low and High originals have deep links.
+// The hash is constructed from the registered identifier, never the response.
+function galleryLink(model) {
+  const hash = fingerprintPair(model);
+  if (!hash) return "";
+  const name = MODEL_DISPLAY_NAMES[model];
+  const title = language === "zh" ? name + " 的鹈鹕作品对照" : "Pelican comparison for " + name;
+  const label = language === "zh" ? "鹈鹕对照 · Low / High" : "Pelicans · Low / High";
+  const path = "./pelican.html" + (language === "en" ? "?lang=en" : "");
+  return `<a class="gallery-compare" href="${path}${hash}"
+    target="_blank" rel="noopener noreferrer" aria-label="${title} · Low / High" title="${title}">
+    ${label}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+    </svg></a>`;
 }
 
 function renderPairsResult(result) {
@@ -650,9 +674,10 @@ function renderPairsResult(result) {
   const hasContrast = payload.path === "carbon_argon";
   const score = Number.isFinite(payload.support)
     ? `${formatNumber(payload.support, 3)} / ${formatNumber(payload.threshold, 3)}` : "—";
+  const held = ["number_mismatch", "outside_archive", "weak_partial"].includes(payload.path);
   const detail = result.status === "identified" ? (payload.valid ? "" : t.pairsPartial)
-    : payload.path === "invalid" ? t.pairsInvalid : t.pairsUnsupported;
-  const hint = result.status === "unknown"
+    : held ? t[payload.path] : payload.path === "invalid" ? t.pairsInvalid : t.pairsUnsupported;
+  const hint = result.status === "unknown" && !held
     ? (payload.path === "invalid" ? t.invalidPairsHint : t.unsupportedPairsHint) : "";
   resultPanel.dataset.state = "result";
   resultPanel.innerHTML = `<div class="result-content">
@@ -669,7 +694,7 @@ function renderPairsResult(result) {
     ${payload.routes ? geminiRanking(payload, t) : ""}
     ${detail ? `<div class="error-detail">${detail}${hint ? `<p>${hint}</p>` : ""}</div>` : ""}
     <p class="result-warning">${view.warning}</p>
-    <div class="result-actions"><button class="reset-button" id="resetButton" type="button">${t.reset}</button></div>
+    <div class="result-actions">${galleryLink(result.label)}<button class="reset-button" id="resetButton" type="button">${t.reset}</button></div>
   </div>`;
   document.querySelector("#resetButton").addEventListener("click", resetExperience);
 }
@@ -743,7 +768,7 @@ async function runAnalysis(responseText) {
     let result;
     if (profile === "pairs48") {
       const pairs = platform === "auto" ? await identifyMixedOnline(responseText)
-        : platform === "antigravity" ? await identifyGeminiOnline(responseText)
+        : platform === "antigravity" ? await identifyAntigravityOnline(responseText)
         : await identifyCodexOnline(responseText);
       result = {pairs, status: pairs.label ? "identified" : "unknown", label: pairs.label};
     } else {

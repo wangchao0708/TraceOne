@@ -1,4 +1,4 @@
-import { EFFORTS, groupOriginals, stepEffort, pickEffort, pairFragment, parsePairFragment } from "./pelican-models.js?v=09da4578f42a";
+import { EFFORTS, groupOriginals, stepEffort, pickEffort, pairFragment, parsePairFragment } from "./pelican-models.js?v=9118d8f467d5";
 import { clockSource } from "./pelican-preview.js?v=e0399a1f43e6";
 
 const $ = id => document.getElementById(id);

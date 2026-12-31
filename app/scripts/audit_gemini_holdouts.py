@@ -92,7 +92,10 @@ const rows = name => read("data/public/"+name+".jsonl").trim().split("\\n").map(
 const saved = new Map();
 function score(response, id) {
   const load = version => JSON.parse(read(join(directory,version+"-"+id+".json")));
-  if (!saved.has(id)) saved.set(id, [preparePairs48(load("R2")),prepareReview(load("R3"))]);
+  if (!saved.has(id)) {
+    const paired = load("R2");
+    saved.set(id, [preparePairs48(paired),prepareReview(load("R3"),paired)]);
+  }
   const [before,after] = saved.get(id);
   const g = automaticEvidence(response,before);
   const noPair = id === "gemini-pro-orchestrator-argon" && selectPlatform(g) === "antigravity";
@@ -118,8 +121,8 @@ function evaluate(records) {
 }
 const current = rows("confirmation-helium-v1"), active = new Set(current.map(q=>q.requested));
 const past = rows("confirmation-pairs48-gemini-v1").filter(q=>!active.has(q.requested));
-const result = {history:evaluate([...current,...past]),pilot:evaluate(rows("replay-review48"))};
-if (process.argv[2] === "fresh") result.newGroup = evaluate(rows("confirmation-review48"));
+const result = {history:evaluate([...current,...past]),pilot:evaluate(rows("replay-review48")),firstGroup:evaluate(rows("confirmation-review48"))};
+if (process.argv[2] === "fresh") result.newGroup = evaluate(rows("confirmation-review48-r31"));
 console.log(JSON.stringify(result));
 """
 
@@ -140,7 +143,7 @@ def run(upstream, jobs):
                 assert sha == RELEASE["exclusion_sha256"][version]
         group = "fresh" if "confirmation_sha256" in RELEASE else "history"
         if group == "fresh":
-            assert digest(ROOT / "data/public/confirmation-review48.jsonl") == RELEASE["confirmation_sha256"]
+            assert digest(ROOT / "data/public/confirmation-review48-r31.jsonl") == RELEASE["confirmation_sha256"]
         stdout = subprocess.check_output(["node", "--input-type=module", "-e", RUN, directory, group], cwd=ROOT)
     return {"fits": runs, "results": json.loads(stdout)}
 

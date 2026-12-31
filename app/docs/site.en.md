@@ -6,11 +6,15 @@
 
 ## Current website
 
-Auto is selected on first load. It compares the 48-pair answer with platform-specific evidence for eleven GPT and seven Gemini models. Choose Codex or Antigravity explicitly to use one bank. The expected model is only used after scoring. [Auto mode and validation](mixed48.md)
+Auto is selected on first load. It compares the 48-pair answer with platform-specific evidence for eleven GPT and seven Gemini models. Choose Codex or Antigravity explicitly to use one bank. The expected model is only used after scoring. [Auto mode and validation](review48.md)
 
-The gallery has one answer per model. Browse with the arrows, load a sample and run the analysis. The two manual galleries retain their own answers when switching. Only Codex offers the earlier 315-number profiles. Low is the reference setting for newer Gemini models. Flash-Lite, Flash and Argon have archived evidence only.
+The public sample carousel has one answer per model. Browse with the arrows, load a sample and run the analysis. The two manual galleries retain their own answers when switching. Only Codex offers the earlier 315-number profiles. Helium, Neon and Hydrogen have Low through XHigh references. Carbon has Low through High references. The scorer only predicts a model name. Flash-Lite, Flash and Argon have archived evidence only.
 
 [Pelican ride](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en) is a separate comparison of original animated SVG outputs. It uses no fingerprint samples and does not affect the predictions.
+
+After a match, **Pelicans · Low / High** opens a side-by-side view for the 15 registered models with both originals. Only the catalogue ID and efforts appear in the URL fragment. Claude Opus 5.5 and Sonnet 5.5 are available in the gallery. The detector treats both as out of scope.
+
+If a result looks surprising, keep the full reply and check the number of usable pairs. A partial mismatch, weak evidence or a close Carbon/Argon mismatch yields an inconclusive comparison. Replacing the numbers can invalidate the fingerprint.
 
 ## Historical 315-number profiles
 

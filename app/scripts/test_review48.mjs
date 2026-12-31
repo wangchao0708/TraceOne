@@ -1,9 +1,9 @@
-/** Paired R2/R3 checks. Model names and effort are never inputs to the scorers. */
+/** Paired R2, R3 and R3.1 checks. Model names and effort are never inputs to the scorers. */
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {predict, predictR2} from "./identify_mixed.mjs";
-import {identifyMixedOnline, identifyCodexOnline, identifyAntigravityOnline} from "../dist/review48.js";
+import {prepareReview, identifyMixedOnline, identifyCodexOnline, identifyAntigravityOnline} from "../dist/review48.js";
 import {ANTIGRAVITY_SAMPLES} from "../dist/antigravity.js";
 import {PUBLIC_SAMPLES} from "../dist/public-samples.js";
 
@@ -24,6 +24,14 @@ assert.deepEqual(new Set(Object.keys(references.profiles)), registered);
 assert.deepEqual(new Set(references.routes), new Set(ANTIGRAVITY_SAMPLES.map(x => x.model)));
 assert.equal(references.training_summary.total_samples, 502);
 assert(references.legacy.rank.labels.every(k => registered.has(k) && k.startsWith("gemini-")));
+const previousBank = JSON.parse(read("dist/data/pairs48-gemini-v2.json"));
+const originalR3 = prepareReview(references, null);
+const stable = prepareReview(references);
+const steps = ["legacy", "expanded"];
+assert.deepEqual(steps.map(k => previousBank[k].guard.threshold), [.18, .31]);
+assert.deepEqual(steps.map(k => originalR3[k].guard.threshold), [.11, .30]);
+assert.deepEqual(steps.map(k => stable[k].guard.threshold), [.18, .31]);
+assert.throws(() => prepareReview({...references, routes: []}), /paired R2/);
 const development = rows("development-review48");
 assert.equal(development.length, 81);
 assert(development.every(q => q.requested.startsWith("gemini-") && registered.has(canonical(q.requested))));
@@ -40,7 +48,7 @@ assert.deepEqual(new Set(history.map(q => q.requested)), registered);
 
 function describe(values) {
   const count = key => values.filter(r => r[key]).length;
-  const result = {n: values.length, previous: count("before"), correct: count("hit"),
+  const result = {n: values.length, previous: count("before"), initial: count("initial"), correct: count("hit"),
     previousManual: count("beforeManual"), manual: count("manual"),
     previousWrong: count("beforeWrong"), wrong: count("wrong"),
     previousInvalid: count("beforeInvalid"), unknown: count("unknown"),
@@ -89,6 +97,7 @@ async function evaluate(records, outside = false) {
     assert(response, "Missing response without a failure marker");
     const auto = predict(response);
     const prior = predictR2(response);
+    const initial = predict(response, "auto", originalR3);
     const gpt = requested.startsWith("gpt-");
     const mode = gpt ? "codex" : "antigravity";
     const manual = predict(response, mode);
@@ -107,7 +116,7 @@ async function evaluate(records, outside = false) {
     // A parse failure cannot earn a successful rejection.
     const success = r => outside ? !r.label && r.path !== "invalid" : r.label === route;
     const wrong = r => !!r.label && !success(r);
-    values.push({route, effort, before: success(prior), hit: success(auto),
+    values.push({route, effort, before: success(prior), initial: success(initial), hit: success(auto),
       beforeManual: success(priorManual), manual: success(manual),
       beforeWrong: wrong(prior), wrong: wrong(auto), manualWrong: wrong(manual),
       beforeInvalid: prior.path === "invalid", invalid: auto.path === "invalid",
@@ -144,15 +153,22 @@ try {
   const pilotGemini = await evaluate(earlier);
   const pilotClaude = await evaluate(controls, true);
   assert.deepEqual([replay.total.previous, replay.total.correct, replay.total.failed], [293, 294, 5]);
-  const results = {replay, pilotGemini, pilotClaude};
+  // The first 120 replies informed our decision to preserve the R2 floor.
+  // They cannot serve as independent evidence for that change.
+  const first = rows("confirmation-review48");
+  const firstGemini = await evaluate(first.slice(0, 80));
+  const firstClaude = await evaluate(first.slice(80), true);
+  assert.deepEqual([firstGemini.total.previous, firstGemini.total.initial, firstGemini.total.correct], [54, 73, 71]);
+  assert.deepEqual([firstClaude.total.previous, firstClaude.total.initial, firstClaude.total.correct], [40, 39, 40]);
+  const results = {replay, pilotGemini, pilotClaude, firstGemini, firstClaude};
   if (!process.argv.includes("--replay-only")) {
-    const fresh = rows("confirmation-review48");
+    const fresh = rows("confirmation-review48-r31");
     const {gemini, claude: ood} = manifest.protocol.order;
-    assert.deepEqual([gemini.length, ood.length], [80, 40]);
+    assert.deepEqual([gemini.length, ood.length], [80, 16]);
     assert.deepEqual(fresh.map(q => q.requested), [...gemini, ...ood]);
     assert(fresh.every(q => q.requested.endsWith("-" + q.effort)));
     if (!process.argv.includes("--report")) {
-      assert.equal(sha("data/public/confirmation-review48.jsonl"), manifest.confirmation_sha256);
+      assert.equal(sha("data/public/confirmation-review48-r31.jsonl"), manifest.confirmation_sha256);
       for (const {first_start, last_end} of Object.values(manifest.observed_utc)) {
         assert(Date.parse(first_start) > Date.parse(manifest.frozen_utc));
         assert(Date.parse(last_end) >= Date.parse(first_start));

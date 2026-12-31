@@ -5,6 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { identifyCodex, preparePairs48 } from "../dist/pairs48.js";
 import { PUBLIC_SAMPLES } from "../dist/public-samples.js";
+import { ANTIGRAVITY_SAMPLES } from "../dist/antigravity.js";
+import { fingerprintPair, groupOriginals, parsePairFragment } from "../dist/pelican-models.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath));
@@ -83,7 +85,7 @@ if (!visiblePrompt.includes("make 315 independent")
     || !app.includes("identifyCurrentProfile(responseText")
     || !app.includes("await identifyCodexOnline(responseText)")
     || !app.includes("await identifyMixedOnline(responseText)")
-    || !app.includes("await identifyGeminiOnline(responseText)")
+    || !app.includes("await identifyAntigravityOnline(responseText)")
     || !app.includes('profileSelect.value === "pairs48" ? PAIRS48_PROMPT')
     || !html.includes('<option value="pairs48">')
     || app.includes("identifyLongWithArtifacts")) {
@@ -142,3 +144,28 @@ console.log(JSON.stringify({
   oneLineResultTitle: true,
   hostingManifest: true,
 }));
+
+// Gallery deep links cover the intersection of both catalogues and only that set.
+const originals = groupOriginals(JSON.parse(text("dist/pelicans.json")));
+const links = [...PUBLIC_SAMPLES, ...ANTIGRAVITY_SAMPLES].map(sample => sample.model);
+let available = 0;
+for (const id of links) {
+  const works = originals.find(g => g.id === id)?.works ?? [];
+  const fragment = fingerprintPair(id);
+  if (!["low", "high"].every(e => works.some(w => w.effort === e))) {
+    assert.equal(fragment, null);
+    continue;
+  }
+  const targets = parsePairFragment(fragment, originals);
+  assert.deepEqual(targets.map(t => [t.group.id, t.work.effort]), [[id, "low"], [id, "high"]]);
+  available++;
+}
+assert.deepEqual([links.length, available], [18, 15]);
+for (const id of [null, "unknown", "claude-opus-5-5-low", "claude-sonnet-5-5-low"]) {
+  assert.equal(fingerprintPair(id), null);
+}
+assert(app.includes("galleryLink(result.label)") && app.includes("fingerprintPair(model)"));
+assert(html.includes("app.js?v=" + hash("dist/app.js").slice(0, 12)));
+assert(html.includes("styles.css?v=" + hash("dist/styles.css").slice(0, 12)));
+assert(app.includes("pelican-models.js?v=" + hash("dist/pelican-models.js").slice(0, 12)));
+console.log("Verified Low/High comparison links for", available, "identified models");

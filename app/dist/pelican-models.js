@@ -53,3 +53,18 @@ export function parsePairFragment(hash, groups) {
   if (pair.includes(null) || pair[0].work === pair[1].work) return null;
   return pair;
 }
+
+// Small allowlist so the classifier never needs to fetch the artwork catalogue.
+// The site test compares this list with the originals at both effort levels.
+const linked = new Set([
+  "gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol",
+  "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-luna",
+  "gpt-6-sol", "gpt-6-astra", "gpt-5.6-sol",
+  "gpt-5.6-terra", "gpt-5.6-luna", "gemini-helium-low",
+  "gemini-4-neon-low", "gemini-4-hydrogen-low", "gemini-4-carbon-low",
+]);
+
+export function fingerprintPair(id) {
+  if (!linked.has(id)) return null;
+  return pairFragment(["low", "high"].map(effort => ({group: {id}, work: {effort}})), false);
+}

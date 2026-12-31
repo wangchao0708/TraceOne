@@ -53,5 +53,10 @@ jobs:
       - run: node scripts/test_astra63.mjs
       - run: node scripts/test_antigravity.mjs
       - run: node scripts/test_mixed48.mjs
+      - run: node scripts/test_review48.mjs
       - run: node scripts/test_pelicans.mjs
       - run: node scripts/test_site_assets.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/audit_review48.py

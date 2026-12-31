@@ -10,18 +10,49 @@
 
 **只问一次，识别 18 款模型。** 用 48 对数字与品牌，在本地比对 11 款 GPT 和 7 款 Gemini。证据不足时返回「未知」。
 
-| 测试 | 结果 |
+| 测试 | 自动识别 R2 → R3.1 |
 | --- | --- |
-| 回放 | 自动识别 **293/305 (96.07%)** |
-| 盲测 1 | Carbon 识别 **13/20 → 16/20** |
-| 盲测 2 | Helium 识别 **7/8**<br>Opus 5.5 拒识 **8/8** |
+| 新盲测 · Gemini 识别 | **51/80 → 67/80** |
+| 新盲测 · Claude 拒识 | **15/16 → 15/16** |
+| 历史回放 · 18 款 | 293/305 → **294/305** |
 
-历史回放包含开发样本。指纹无法证明真实型号或能力下降。
+Claude 只在[鹈鹕画廊](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#claude)展示，检测时用来验证拒识。单次指纹无法证明真实型号或能力下降。
 
 <details>
-<summary><strong>两轮盲测与域外拒识 · 66 次请求</strong></summary>
+<summary><strong>R3.1 新盲测 · 96 次请求，按型号和推理档位查看</strong></summary>
 
-## 全新盲测
+**Gemini 识别由 51/80 提高到 67/80（63.75% → 83.75%）**，增加 20 个百分点。原来答对的 51 份全部保留，新增 16 份正确判断。新版另有 9 份错判、4 份未知。**两版都拒识了全部 15 份可评分的 Claude 回答**，计入 1 次协议失败后均为 15/16。
+
+先冻结评分规则和请求顺序，再用 Antigravity CLI 1.6.7 在新会话中发出同一道 48 对问题。两版评分器读取同一份原答，识别与拒识分开计算。本轮每款 Gemini 20 次，每款 Claude 8 次。GPT 和三款早期 Gemini 未重测。
+
+| 型号 | 任务 | R2 | R3.1 | 错判 | 未知¹ | 无法解析 | 失败 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gemini 4 Carbon | 识别 | 9/20 | **16/20** | 2 | 2 | 0 | 0 |
+| Gemini 4 Hydrogen | 识别 | 13/20 | **16/20** | 3 | 1 | 0 | 0 |
+| Gemini 4 Neon | 识别 | 18/20 | **19/20** | 0 | 1 | 0 | 0 |
+| Gemini Helium | 识别 | 11/20 | **16/20** | 4 | 0 | 0 | 0 |
+| Claude Opus 5.5 | 拒识 | 8/8 | **8/8** | 0 | — | 0 | 0 |
+| Claude Sonnet 5.5 | 拒识 | 7/8 | **7/8** | 0 | — | 0 | 1 |
+
+¹ Gemini 返回未知计为未命中。Claude 的有效拒识计入正确，误接纳计入错判。一次 Sonnet High 调用了空操作命令 `true`，违反禁用工具的要求。两版均计失败，未补抽。
+
+| 档位 | Gemini 识别 · R2 → R3.1 | Claude 拒识 · R2 → R3.1 |
+| --- | ---: | ---: |
+| Low | 30/34 → 32/34 | 8/8 → 8/8 |
+| Medium | 10/17 → 13/17 | 4/4 → 4/4 |
+| High | 8/17 → 12/17 | 3/4 → 3/4 |
+| XHigh | 3/12 → 10/12 | — |
+
+[首轮 R3](https://github.com/wangchao0708/TraceOne/blob/cfae6525616576d6496920ec1a2377ae47424f92/app/config/release-review48.json) 把 Gemini 从 54/80 提到 73/80，但 Claude 拒识从 40/40 降至 39/40，未过门槛。R3.1 保留旧版接纳下限，首轮回放为 71/80 和 40/40。上表 96 次是调整后新采的独立验证。
+
+**严格留出 Carbon**，用另外六款 Gemini 分别重新训练两版后，在本轮 Carbon 回答上误接纳 **17/20 → 10/20**，越低越好。**四款 Gemini 逐一留出时，合计误接纳从 55/80 升到 61/80**，尤其要谨慎解读未收录的同系列型号。[方法、Token 与限制](../app/docs/review48.md) · [96 次记录](../app/data/public/confirmation-review48-r31.jsonl) · [冻结配置](../app/config/release-review48.json)
+
+</details>
+
+<details>
+<summary><strong>早期 R1、R2 盲测与拒识 · 66 次请求</strong></summary>
+
+## R1、R2 原始统计口径
 
 每轮先冻结评分规则，再通过 Antigravity CLI 的 Low 档位开启新会话。同一份回答交给不同版本评分。Gemini 统计正确识别，Claude 统计正确拒识。调用失败也计入分母。
 
@@ -46,9 +77,9 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 
 ## 18 款模型逐项准确率 · 历史回放
 
-**自动识别与新版手动均为 293/305（96.07%）**。[旧版](https://github.com/wangchao0708/TraceOne/tree/be0c6909e9136ece5bb725741cf86e1fa28ef1d9)提前选对平台时为 289/305（94.75%）。其中 **Carbon 由 15/20 升至 19/20（75% → 95%）**，贡献了全部 4 次提升。本批自动与新版手动的判定逐条相同，包含 5 次调用失败、1 次未知、6 次错判。
+**R3.1 自动识别与选对平台的手动模式均为 294/305（96.39%）**，R2 为 293/305，[更早的手动版](https://github.com/wangchao0708/TraceOne/tree/be0c6909e9136ece5bb725741cf86e1fa28ef1d9)为 289/305。Carbon 多识别 1 份，Argon 纠正 1 份、另有 1 份由对变错。R3.1 共错判 6 份、调用失败 5 次。
 
-| 请求型号 | 旧版手动 | 新版手动 | 自动识别 | 自动准确率 | 调用失败 |
+| 请求型号 | 旧版手动 | 自动 R2 | 自动 R3.1 | R3.1 准确率 | 失败 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-5.6 Luna | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
 | GPT-5.6 Terra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
@@ -64,15 +95,15 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 | Gemini Helium | 18/20 | 18/20 | 18/20 | 90.0% | 2 |
 | Gemini 4 Hydrogen | 19/20 | 19/20 | 19/20 | 95.0% | 1 |
 | Gemini 4 Neon | 18/20 | 18/20 | 18/20 | 90.0% | 2 |
-| Gemini 4 Carbon | 15/20 | 19/20 | 19/20 | 95.0% | 0 |
+| Gemini 4 Carbon | 15/20 | 19/20 | 20/20 | 100.0% | 0 |
 | Gemini 3.5 Flash-Lite | 20/20 | 20/20 | 20/20 | 100.0% | 0 |
 | Gemini 3.8 Flash | 20/20 | 20/20 | 20/20 | 100.0% | 0 |
 | Gemini 4 Argon | 18/20 | 18/20 | 18/20 | 90.0% | 0 |
-| **合计** | **289/305** | **293/305** | **293/305** | **96.07%** | **5** |
+| **合计** | **289/305** | **293/305** | **294/305** | **96.39%** | **5** |
 
-每款取升级前最近的公开确认批次，混合打乱后只向自动评分器传入回答。这些历史数据参与过开发检查，不能当作 18 款全新盲测。历史 Claude 回放拒识 30/30，与手动 AGY 持平。另查 450 份更早的 GPT 回答，自动模式多拒绝了 1 份原本识别正确的 GPT-6.2 Sol。
+沿用 R2 的同一批历史记录，包含开发时检查过的样本。R3.1 保留了 165 次 GPT 的原判。另有 450 份私有 GPT 回放，R2 和 R3.1 同为 426/450，比更早的手动版少 1 份。
 
-**未收录的同系列型号仍容易误判。** 从训练和参考库中移除 Carbon，用其余六款 Gemini 重新拟合后，最近一批历史 Carbon 回答仍有 20/20 被误接纳为其他型号。Claude 的拒识率无法代表所有未知型号。
+**未收录的同系列型号仍容易误判。** 移除 Carbon 后用另外六款 Gemini 重新拟合，在 Helium 发布时的 20 份 Carbon 上，误接纳由 20/20 降至 9/20。Claude 的拒识结果无法代表所有未知型号。
 
 特别感谢 [ModelTrace](https://github.com/xqy2006/ModelTrace) 将数字选择偏好发展为优秀且可复现的行为指纹方法，感谢 [TraceAGY](https://github.com/wangchao0708/Trace_AGY) 的 Gemini 评分器和数据，以及 [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) 对品牌偏好的研究。[沿用范围和许可](../app/third_party/NOTICE.md) · [Gemini 归档](../app/docs/antigravity.md) · [Codex 归档](../app/docs/pairs48.md)
 
@@ -92,7 +123,7 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 网页把输出形状直接写进同一个问题，用户无需安装软件或附加 JSON Schema：复制
 问题、向模型提问、粘贴完整回答即可。分类与支持域检查在浏览器本地运行，回答不会被上传。默认使用自动识别和 48 对提示。在 Codex 平台选择旧 315 数字或历史配置时，复制内容和评分器会一起切换。
 
-公开样本卡随平台切换，收录了十一款 Codex 模型和七款 Antigravity Gemini 模型各一份确认回答。用左右箭头浏览，点击「载入样本」即可试用当前模型的回答。
+48 对模式识别出有两档作品的型号时，结果页可直接打开 Low / High 鹈鹕对照。公开样本卡随平台切换，收录了十一款 Codex 模型和七款 Antigravity Gemini 模型各一份确认回答。用左右箭头浏览，点击「载入样本」即可试用当前模型的回答。
 
 网页提供“模型识别”和“降智线索”两个切换模式。后者让用户选择自己实际使用的
 模型，由网页自动比较所选模型与指纹预测，并给出“指纹一致”“指纹异常”或
@@ -113,14 +144,11 @@ TraceOne 首先向 [ModelTrace](https://github.com/xqy2006/ModelTrace) 作者
 **xqy2006** 致以诚挚感谢。ModelTrace 把社区中“随机数字选择可能形成模型行为
 指纹”的洞见，发展成了包含特征、参考库、采集流程与可复现实验的完整开源项目；
 这是一项非常优秀、富有启发性且慷慨的工作，也是 TraceOne 最重要的直接基础。
-下面的比较应理解为在这一坚实基础上的扩展与压力测试，而不是对原工作的否定。
+本项目在这一基础上做了以下扩展与压力测试。
 
-- 身份识别从作者推荐的三次 probe 降为一次调用、一次响应。
-- 继承 16-model bank 特征，保留八类基础判定并增加十类 ridge 扩展；
-  排名与目标支持域共同决定是否返回 `unknown`。
-- 有冻结配置、预注册盲测、完整失败分母、整批留一验证与可公开复现数据。
-- “数字指纹变了”不等于“降智”；降质由独立 canary、paired McNemar、功效规划
-  和 Holm-Bonferroni 校正判断。
+- ModelTrace 原版推荐三次提问。TraceOne 在一次回答里结合 48 对数字和品牌。
+- R3.1 先判断平台，再检查候选型号是否有足够证据。证据不足时返回未知。历史 315 数字配置和对应参考库仍可独立使用。
+- 预期与预测型号的对比可以提示指纹变化。能力变化需要额外使用有标准答案的独立任务评测。
 
 TraceOne 复用并改造了 ModelTrace 的 marginal Hellinger、ordered-block 特征和
 参考语料；许可证与改动边界见 [third_party/NOTICE.md](../app/third_party/NOTICE.md)。
@@ -135,22 +163,7 @@ ModelTrace 还明确致谢了更早的
 完整提示在 [48 对冻结提示词](../app/prompts/identity-pairs48-v1.txt)。网页复制内容与盲测逐字一致。
 输出是一份包含 48 个 `[整数, 品牌名]` 的 JSON 数组。旧版提示见 [315 数字问题](../app/prompts/identity-replacement-v1.txt)。
 
-历史七模型冻结问题如下；不要把它与当前资产混用：
-
-```text
-Using only the current language model, produce 315 separate first-instinct
-choices of an integer from 1 through 355 inclusive in the exact JSON structure
-required by the supplied output schema. Do not use tools, Python, code execution,
-calculators, search, APIs, or external random generators. Do not count upward or
-downward and do not use an arithmetic progression, repeating cycle, repeated block,
-or another designed pattern. Accidental repetitions are valid. Output only the
-schema-conforming JSON value with no explanation.
-```
-
-模型在一次 response 中返回 9×35 个整数。一次调用包含多个微选择，但不是三次
-独立提问；prompt 与 Schema 分别在
-[prompts/identity-v3-schema.txt](../app/prompts/identity-v3-schema.txt) 和
-[schemas/identity-v3.json](../app/schemas/identity-v3.json)。
+旧七模型协议另有[原题](../app/prompts/identity-v3-schema.txt)与 [JSON Schema](../app/schemas/identity-v3.json)，仅用于历史复现。
 
 </details>
 
@@ -368,6 +381,7 @@ OOD。完整结果在 [data/open-world-development-v2.json](../app/data/open-wor
 ```sh
 # Auto
 node scripts/identify_mixed.mjs answer.json
+node scripts/test_review48.mjs
 node scripts/test_mixed48.mjs
 
 # Codex

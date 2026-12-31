@@ -170,7 +170,10 @@ html:is([data-platform="antigravity"], [data-platform="auto"]) .comparison-card 
 .result-warning, .error-detail { margin: 24px 0 0; padding: 14px 16px; border-radius: 12px; font-size: .8125rem; line-height: 1.55; }
 .result-warning { background: var(--inset); color: var(--muted); }
 .error-detail p { margin: 7px 0 0; }
-.result-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+.result-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+.gallery-compare { display: inline-flex; align-items: center; gap: 7px; margin-right: auto; padding: 10px 0; font-size: .875rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.gallery-compare:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
+.gallery-compare svg { flex: none; }
 .reset-button { border: 0; padding: 8px 0 8px 12px; background: transparent; color: var(--accent); font-size: .875rem; }
 
 .confidence-orbit { position: relative; display: grid; place-items: center; width: 154px; height: 154px; margin: 34px auto 28px; border-radius: 50%; background: conic-gradient(var(--accent) var(--orbit), var(--line) 0); }
