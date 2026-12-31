@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {predict} from "./identify_mixed.mjs";
+import {predictR2 as predict} from "./identify_mixed.mjs";
 import {preparePairs48} from "../dist/antigravity-pairs48.js";
 import {combine, identifyMixedOnline, identifyGeminiOnline} from "../dist/mixed48.js";
 import {ANTIGRAVITY_SAMPLES} from "../dist/antigravity.js";

@@ -4,21 +4,42 @@ import {pathToFileURL} from "node:url";
 import {preparePairs48 as prepareCodex, identifyCodex} from "../dist/pairs48.js";
 import {preparePairs48 as prepareGemini, identifyPairs48} from "../dist/antigravity-pairs48.js";
 import {automaticEvidence, selectPlatform, combine, refineGemini} from "../dist/mixed48.js";
+import {prepareReview, finishReview, checkCodex} from "../dist/review48.js";
 
 const asset = name => JSON.parse(readFileSync(new URL("../dist/data/" + name + ".json", import.meta.url)));
-const codex = prepareCodex(asset("pairs48-v1"));
-const astra = asset("astra63-v1");
-const gemini = prepareGemini(asset("pairs48-gemini-v2"));
-const guard = asset("codex-support-v1");
+let codex, astra, guards, gemini, reviewData;
 
-export function predict(text, mode = "auto") {
-  if (mode === "codex") return identifyCodex(text, codex, astra);
-  const g = mode === "auto" ? automaticEvidence(text, gemini) : identifyPairs48(text, gemini);
+function codexCandidate(text) {
+  codex ??= prepareCodex(asset("pairs48-v1"));
+  astra ??= asset("astra63-v1");
+  return identifyCodex(text, codex, astra);
+}
+const support = () => guards ??= asset("codex-support-v1");
+
+export function predictR2(text, mode = "auto", data) {
+  if (mode === "codex") return codexCandidate(text);
+  data ??= gemini ??= prepareGemini(asset("pairs48-gemini-v2"));
+  const g = mode === "auto" ? automaticEvidence(text, data) : identifyPairs48(text, data);
   if (mode === "previous") return g;
-  if (mode === "antigravity") return refineGemini(text, gemini, g);
+  // The Carbon exclusion has no Carbon references for the pairwise check.
+  const omitted = !data.routes.includes("gemini-4-carbon-low");
+  if (mode === "antigravity") return omitted ? g : refineGemini(text, data, g);
   if (mode !== "auto") throw new Error("Unrecognized mode");
-  const c = selectPlatform(g) === "codex" ? identifyCodex(text, codex, astra) : null;
-  return combine(text, gemini, guard, g, c);
+  if (omitted && selectPlatform(g) === "antigravity") {
+    return {...g, platform: g.label ? "antigravity" : null};
+  }
+  const c = selectPlatform(g) === "codex" ? codexCandidate(text) : null;
+  return combine(text, data, c ? support() : null, g, c);
+}
+
+export function predict(text, mode = "auto", data) {
+  if (mode === "codex") return checkCodex(text, codexCandidate(text), support());
+  if (mode === "previous") return predictR2(text, mode);
+  if (mode !== "auto" && mode !== "antigravity") throw Error("Unrecognized mode");
+  data ??= reviewData ??= prepareReview(asset("pairs48-gemini-v3"));
+  const g = automaticEvidence(text, data);
+  const c = mode === "auto" && selectPlatform(g) === "codex" ? codexCandidate(text) : null;
+  return finishReview(text, mode, data, g, c ? support() : null, c);
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
