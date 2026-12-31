@@ -1,7 +1,7 @@
 // Ship only default SVG documents on the first visit. Keep the canonical
 // collection and every downloaded byte independent of the gallery scheduler.
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { groupOriginals } from "../dist/pelican-models.js";
 import { clockSource } from "../dist/pelican-preview.js";
 
@@ -9,7 +9,16 @@ const dist = new URL("../dist/", import.meta.url);
 const read = name => readFileSync(new URL(name, dist), "utf8");
 const write = (name, text) => writeFileSync(new URL(name, dist), text);
 const catalog = JSON.parse(read("pelicans.json"));
-const initial = new Set(groupOriginals(catalog).map(group => group.defaultWork));
+const groups = groupOriginals(catalog);
+const initial = new Set(groups.map(group => group.defaultWork));
+mkdirSync(new URL("pelicans/", dist), {recursive: true});
+for (const group of groups) {
+  if (!/^[a-z0-9.-]+$/.test(group.id)) throw Error("Invalid gallery model ID");
+  const sources = Object.fromEntries(group.works
+    .filter(item => !initial.has(item))
+    .map(({sha256, source}) => [sha256, source]));
+  if (Object.keys(sources).length) write("pelicans/" + group.id + ".json", JSON.stringify(sources) + "\n");
+}
 function entry(work) {
   if (initial.has(work)) return work;
   const {source, ...metadata} = work;
@@ -27,7 +36,17 @@ for (const item of [...catalog.items, ...catalog.variants]) {
   for (const match of item.source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) allow(match[1]);
 }
 allow(clockSource);
-const page = read("pelican.html");
+// Keep the entry point and static imports on the same revision after upgrades.
+function revision(text, name) {
+  const stamp = createHash("sha256").update(read(name)).digest("hex").slice(0, 12);
+  const link = new RegExp(name.replaceAll(".", "[.]") + "(?:[?]v=[0-9a-f]+)?", "g");
+  if (!text.includes(name)) throw Error("Missing asset reference " + name);
+  return text.replace(link, name + "?v=" + stamp);
+}
+const code = ["pelican-models.js", "pelican-preview.js", "pelican-wall.json"]
+  .reduce(revision, read("pelican.js"));
+write("pelican.js", code);
+const page = ["pelican.js", "pelican.css"].reduce(revision, read("pelican.html"));
 const policy = /script-src 'self' [^;]+; connect-src/;
 if (!policy.test(page)) throw Error("Missing gallery script policy");
 write("pelican.html", page.replace(policy, "script-src 'self' " + [...hashes].join(" ") + "; connect-src"));

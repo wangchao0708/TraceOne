@@ -1,19 +1,31 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFileSync} from "node:fs";
+import {readFileSync, readdirSync} from "node:fs";
 import {Script} from "node:vm";
 import {PUBLIC_SAMPLES} from "../dist/public-samples.js";
 import {ANTIGRAVITY_MODEL_NAMES} from "../dist/antigravity.js";
 import {clockSource} from "../dist/pelican-preview.js";
-import {EFFORTS, groupOriginals, pickEffort, stepEffort} from "../dist/pelican-models.js";
+import {EFFORTS, groupOriginals, pickEffort, stepEffort, pairFragment, parsePairFragment} from "../dist/pelican-models.js";
 
 const read = path => readFileSync(new URL("../dist/" + path, import.meta.url), "utf8");
 const hash = (s, encoding = "hex") => createHash("sha256").update(s).digest(encoding);
 const page = read("pelican.html");
+for (const [entry, files] of [
+  [page, ["pelican.js", "pelican.css"]],
+  [read("pelican.js"), ["pelican-models.js", "pelican-preview.js", "pelican-wall.json"]],
+]) {
+  for (const file of files) assert(entry.includes(file + "?v=" + hash(read(file)).slice(0, 12)),
+    "Run node scripts/sync_pelican_previews.mjs to update " + file);
+}
 const gallery = JSON.parse(read("pelicans.json"));
 assert.equal(gallery.prompt, "创建一个 HTML，内容是 SVG 绘制一个鹈鹕骑自行车的 2D 动画，你不需要任何测试，不要有任何限制");
 assert.equal(hash(gallery.prompt), gallery.promptSHA256);
-const routes = new Set([...PUBLIC_SAMPLES.map(item => item.model), ...Object.keys(ANTIGRAVITY_MODEL_NAMES)]);
+const galleryNames = {
+  ...ANTIGRAVITY_MODEL_NAMES,
+  "claude-opus-5-5-low": "Claude Opus 5.5",
+  "claude-sonnet-5-5-low": "Claude Sonnet 5.5",
+};
+const routes = new Set([...PUBLIC_SAMPLES.map(item => item.model), ...Object.keys(galleryNames)]);
 assert.equal(gallery.items.length + gallery.missing.length, routes.size);
 assert(read("index.html").includes('href="./pelican.html"'));
 assert(read("index.html").includes('src="./pelican-rider.svg"'));
@@ -25,7 +37,7 @@ assert(!banner.includes('href="#compare"'));
 assert(!page.includes('id="promptButton"'));
 assert.equal(banner.match(/<p id="original"[^>]*>([^<]+)<\/p>/)[1], gallery.prompt);
 assert(banner.includes('id="copyOriginal"'));
-for (const id of ["codex", "gemini", "effort", "compare", "tile", "viewer"]) assert(page.includes('id="' + id + '"'));
+for (const id of ["codex", "gemini", "claude", "compareEfforts", "effort", "compare", "tile", "viewer"]) assert(page.includes('id="' + id + '"'));
 assert.equal((page.match(/sandbox="allow-scripts"/g) ?? []).length, 2);
 assert(!page.includes("allow-same-origin"));
 assert(!page.includes("unsafe-eval"));
@@ -34,14 +46,19 @@ for (const item of gallery.items) {
   assert(routes.delete(item.id), "Unknown or repeated model " + item.id);
   assert.equal(item.effort, "low");
   assert.equal(item.client, item.id.startsWith("gpt-") ? "Codex" : "Antigravity");
-  if (item.client === "Antigravity") assert.equal(item.name, ANTIGRAVITY_MODEL_NAMES[item.id]);
+  if (item.client === "Antigravity") assert.equal(item.name, galleryNames[item.id]);
 }
-assert.deepEqual([...routes].map(m => ANTIGRAVITY_MODEL_NAMES[m]).sort(), [...gallery.missing].sort());
+assert.deepEqual([...routes].map(m => galleryNames[m]).sort(), [...gallery.missing].sort());
 const levels = ["low", "medium", "high", "xhigh", "max"];
 assert.deepEqual(Object.keys(EFFORTS), levels);
 const models = groupOriginals(gallery);
 const originals = models.flatMap(g => g.works);
 const wall = JSON.parse(read("pelican-wall.json"));
+assert.equal(originals.length, 76);
+assert.equal(models.length, 17);
+assert.deepEqual(gallery.missing, ["Gemini 4 Argon", "Gemini 3.8 Flash", "Gemini 3.5 Flash-Lite"]);
+assert.deepEqual(readdirSync(new URL("../dist/pelicans/", import.meta.url)).sort(),
+  models.map(g => g.id + ".json").sort(), "Keep the per-model bundles synchronized");
 const defaults = new Set(models.map(g => g.defaultWork.sha256));
 function previewEntry({source, ...properties}) {
   return defaults.has(properties.sha256) ? {...properties, source} : properties;
@@ -121,7 +138,18 @@ for (const group of models) {
   assert.equal(group.defaultWork.effort, group.client === "Codex" ? "high" : "low");
   assert.equal(list[0].effort, "low"); // Blinded pairs use the common baseline.
   const names = list.map(w => w.effort);
-  assert.deepEqual(names, group.client === "Codex" ? levels : ["low"], group.name);
+  const threeLevels = group.id.startsWith("claude-") || group.id === "gemini-4-carbon-low";
+  const expected = group.client === "Codex" ? levels : levels.slice(0, threeLevels ? 3 : 4);
+  assert.deepEqual(names, expected, group.name);
+  const bundle = read("pelicans/" + group.id + ".json");
+  assert.deepEqual(JSON.parse(bundle), Object.fromEntries(list
+    .filter(item => item !== group.defaultWork)
+    .map(item => [item.sha256, item.source])), "Use the archived HTML byte for byte");
+  assert(bundle.length < read("pelicans.json").length / 4);
+  for (const item of list) {
+    if (group.client === "Antigravity" &&
+        (item.effort !== "low" || threeLevels)) assert.equal(item.version, "1.6.7");
+  }
   for (const current of list) {
     const next = stepEffort(group, current, 1);
     assert.equal(stepEffort(group, next, -1), current);
@@ -141,6 +169,18 @@ for (const group of models) {
       assert.equal(work, next);
     }
   }
+}
+const catalogPairs = models.flatMap(group => group.works.map(work => ({group, work})));
+for (const left of catalogPairs) {
+  const right = catalogPairs.find(x => x.group === left.group && x.work !== left.work);
+  const pair = [left, right];
+  assert.deepEqual(parsePairFragment(pairFragment(pair, false), models), pair);
+  assert.equal(pairFragment(pair, true), "#compare");
+  assert.equal(parsePairFragment(pairFragment([left, left], false), models), null);
+}
+for (const hash of ["#compare", "#compare/gpt-6-sol/low/oops/low",
+                    "#compare/claude-sonnet-5-5/low/claude-sonnet-5-5/ultra"]) {
+  assert.equal(parsePairFragment(hash, models), null);
 }
 const sample = gallery.variants[0];
 for (const invalid of [sample, {...sample, id:"unregistered"}, {...sample, effort:"ultra"}]) {

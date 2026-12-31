@@ -81,9 +81,9 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 <details>
 <summary><strong>网页用法、降智线索与鹈鹕测智</strong></summary>
 
-**[鹈鹕测智 · 观看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html)**　同一道中文题，按 Codex 和 Gemini 分区看作品。点击可放大，用左右箭头切换同一模型的推理强度。也可[双屏对照](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare)不同档位、盲看两款模型或下载原作。动画不参与指纹识别，也不用于给模型打分。
+**[鹈鹕测智 · 观看动画](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html)**　同一道中文题，按 Codex、Gemini 和 Claude 分区看作品。点开放大图，选择「对比档位」就能并排查看同款模型的两种推理强度。也可[双屏对照](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare)不同档位、盲看两款模型或下载原作。动画不参与指纹识别，也不用于给模型打分。
 
-已收录 14/18 款模型的 58 份原作。Carbon 原作待补录，另三款旧 Gemini 暂时无法调用。[原题与来源](../app/docs/pelicans.md)
+已收录 **17 款模型的 76 份原作**，包括 Codex 55 份、Gemini 15 份（含 Carbon）和 Claude 6 份。另三款旧 Gemini 目前无法调用。[原题与来源](../app/docs/pelicans.md)
 
 ## 在线使用
 

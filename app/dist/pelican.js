@@ -1,18 +1,18 @@
-import { EFFORTS, groupOriginals, stepEffort, pickEffort } from "./pelican-models.js";
-import { clockSource } from "./pelican-preview.js";
+import { EFFORTS, groupOriginals, stepEffort, pickEffort, pairFragment, parsePairFragment } from "./pelican-models.js?v=09da4578f42a";
+import { clockSource } from "./pelican-preview.js?v=e0399a1f43e6";
 
 const $ = id => document.getElementById(id);
 const copy = {
   zh: {
     homeLabel: "返回模型识别", here: "鹈鹕测智", language: "EN", title: "鹈鹕测智", edition: "TRACEONE　/　SVG 画廊",
     intro: "同一道题，看看谁的鹈鹕骑得最自然。", compareTitle: "双屏对照",
-    prev: "上一款", next: "下一款", restart: "重播", save: "下载原作", back: "全部作品",
+    share: "复制对照链接", address: "请复制地址栏链接", compareEfforts: "对比档位", prev: "上一款", next: "下一款", restart: "重播", save: "下载原作", back: "全部作品",
     replayText: "同时重播", blind: "盲看一组", reveal: "揭晓型号", shuffleText: "换一组",
     hidden: "隐藏型号", waiting: "揭晓后可下载原作", select: "选择模型", zoom: "放大查看",
     questionTitle: "生成原题", copy: "复制原题", done: "已复制", manual: "请手动复制", close: "关闭",
     hint: "留意脚蹼与踏板、车轮与路面是否同步。单份动画无法代表模型的整体能力。",
     info: "同一道中文题，每个档位展示一份原始 HTML。推理强度是生成时请求的设置。盲看从两款不同模型各抽取一份 Low 原作，揭晓前隐藏型号与档位。",
-    missing: "暂无原作的型号：", pending: "待补录", absent: "暂无原作", effort: "推理强度",
+    missing: "暂无原作的型号：", effort: "推理强度",
     lower: "上一个推理档位", higher: "下一个推理档位", show: "播放预览", hide: "暂停预览",
     retry: "加载失败，请重试", loading: "正在载入动画…",
     coverage: (n, total) => n + " 款模型 · " + total + " 份原作 · 查看说明",
@@ -22,13 +22,13 @@ const copy = {
   en: {
     homeLabel: "Back to model check", here: "Pelican ride", language: "中文", title: "Pelican ride", edition: "TRACEONE　/　SVG GALLERY",
     intro: "One prompt. Whose pelican pedals best?", compareTitle: "Side by side",
-    prev: "Previous", next: "Next", restart: "Replay", save: "Download", back: "All works",
+    share: "Copy link", address: "Copy the address bar URL", compareEfforts: "Compare efforts", prev: "Previous", next: "Next", restart: "Replay", save: "Download", back: "All works",
     replayText: "Replay both", blind: "Blind pair", reveal: "Reveal models", shuffleText: "Shuffle",
     hidden: "Model hidden", waiting: "Reveal to download", select: "Select a model", zoom: "Enlarge",
     questionTitle: "Original prompt in Chinese", copy: "Copy prompt", done: "Copied", manual: "Select to copy", close: "Close",
     hint: "Watch the feet, pedals and wheels. A single animation cannot establish a model’s overall ability.",
     info: "One Chinese prompt, one original HTML file per setting. Effort is the requested setting. Blind mode picks two different models at Low and hides their names and efforts until reveal.",
-    missing: "No original available for ", pending: "Pending", absent: "Unavailable", effort: "Reasoning effort",
+    missing: "No original available for ", effort: "Reasoning effort",
     lower: "Previous effort", higher: "Next effort", show: "Play previews", hide: "Pause previews",
     retry: "Failed to load. Retry", loading: "Loading animation…",
     coverage: (n, total) => n + " models · " + total + " originals · Details",
@@ -40,6 +40,7 @@ let language = new URL(location.href).searchParams.get("lang") === "en" ? "en" :
 const t = () => copy[language];
 let catalog, groups, expanded, comparing = false, blind = false;
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const families = ["codex", "gemini", "claude"];
 const cards = [], players = [];
 const viewer = $("viewer");
 const childPolicy = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; form-action \'none\'; base-uri \'none\'">';
@@ -50,16 +51,24 @@ async function readAsset(file) {
   if (!response.ok) throw Error("Missing " + file);
   return response.json();
 }
-let originals;
+// A level change loads only the selected model's other originals.
+// Cache in-flight requests too, but let a transient failure be retried.
+const wallAsset = "pelican-wall.json?v=51ab1dba6a52";
+const originals = new Map();
 function sourceFor(work) {
   if (work.source) return work.source;
-  originals ??= readAsset("pelicans.json").then(data =>
-    new Map([...data.items, ...data.variants].map(item => [item.sha256, item.source]))
-  ).catch(error => { originals = null; throw error; });
-  return originals.then(sources => {
-    const html = sources.get(work.sha256);
-    if (!html) throw Error("Unknown original");
-    return html;
+  const {id, sha256} = work;
+  if (!originals.has(id)) {
+    const request = readAsset("pelicans/" + encodeURIComponent(id) + ".json" + wallAsset.slice(wallAsset.indexOf("?")))
+      .catch(error => { originals.delete(id); throw error; });
+    originals.set(id, request);
+  }
+  return originals.get(id).then(sources => {
+    if (!Object.hasOwn(sources, sha256)) {
+      originals.delete(id);
+      throw Error("Unknown original");
+    }
+    return sources[sha256];
   });
 }
 const pending = new WeakMap();
@@ -105,7 +114,7 @@ async function download(work) {
   try { source = await sourceFor(work); }
   catch { window.alert(t().retry); return; }
   const link = document.createElement("a");
-  link.download = [work.id, work.effort, "pelican.html"].join("-");
+  link.download = [work.id.replace(/-low$/, ""), work.effort, "pelican.html"].join("-");
   link.href = URL.createObjectURL(new Blob([source], {type: "text/html;charset=utf-8"}));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
@@ -151,6 +160,7 @@ function renderViewer() {
   if (!hide) strength(viewer, expanded, comparing ? players.find(p => p !== expanded).work : null);
   $("prev").hidden = $("next").hidden = comparing;
   $("save").hidden = hide;
+  $("compareEfforts").hidden = comparing || group.works.length < 2;
   mount(viewer.querySelector("iframe"), work, hide ? t().hidden : label(expanded));
 }
 function openViewer(state) {
@@ -168,6 +178,17 @@ function moveViewer(delta) {
 $("prev").onclick = () => moveViewer(-1);
 $("next").onclick = () => moveViewer(1);
 $("restart").onclick = renderViewer;
+$("compareEfforts").onclick = () => {
+  if (comparing || !expanded) return;
+  const {group, work} = expanded;
+  const other = pickEffort(group, work.effort === "low" ? "high" : "low", work);
+  if (!other) return;
+  blind = false;
+  Object.assign(players[0], {group, work});
+  Object.assign(players[1], {group, work: other});
+  viewer.close();
+  location.hash = pairFragment(players, false);
+};
 $("save").onclick = () => { if (!concealed()) download(expanded.work); };
 viewer.addEventListener("keydown", event => {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -185,7 +206,7 @@ viewer.addEventListener("click", e => {
 });
 viewer.addEventListener("close", () => {
   release(viewer.querySelector("iframe"));
-  if (comparing && !document.hidden) updatePair("both");
+  if (comparing && expanded?.side && !document.hidden) updatePair("both");
   updateCards();
 });
 
@@ -295,21 +316,9 @@ function newCard(group) {
   inView.observe(box);
   return el;
 }
-function addMissing(name) {
-  const el = document.createElement("article");
-  el.className = "tile absent";
-  const box = document.createElement("div");
-  box.className = "canvas";
-  const status = document.createElement("span");
-  status.dataset.message = name.includes("Carbon") ? "pending" : "absent";
-  box.append(status);
-  const caption = document.createElement("h3");
-  caption.textContent = name;
-  el.append(box, caption);
-  $("gemini").querySelector(".tiles").append(el);
-}
 function motion() {
   $("motionText").textContent = paused ? t().show : t().hide;
+  $("motion").title = $("motionText").textContent;
   $("motion").querySelector("path").setAttribute("d", paused ? "M7 4l12 8-12 8z" : "M8 5v14M16 5v14");
   $("motion").setAttribute("aria-pressed", String(paused));
   updateCards();
@@ -345,7 +354,27 @@ function updatePair(changed = null) {
   players.forEach((state, i) => renderPlayer(state, players[1-i], changed === state || changed === "both"));
   $("blind").setAttribute("aria-pressed", String(blind));
   $("blindText").textContent = blind ? t().reveal : t().blind;
+  $("share").hidden = blind || location.protocol === "file:";
+  if (comparing && location.protocol !== "file:") {
+    const hash = pairFragment(players, blind);
+    if (hash !== location.hash) history.replaceState(null, "", hash);
+  }
 }
+let shareReset;
+$("share").onclick = async () => {
+  if (blind || !comparing) return;
+  const url = new URL(location.pathname, location.origin);
+  if (language === "en") url.searchParams.set("lang", "en");
+  url.hash = pairFragment(players, false);
+  try {
+    await navigator.clipboard.writeText(url.href);
+    $("share").textContent = t().done;
+  } catch {
+    $("share").textContent = t().address;
+  }
+  clearTimeout(shareReset);
+  shareReset = setTimeout(() => { $("share").textContent = t().share; }, 1800);
+};
 function player(i, group) {
   const el = $("card").content.firstElementChild.cloneNode(true);
   const state = {el, group, work: group.defaultWork, side: i ? "B" : "A"};
@@ -381,14 +410,19 @@ function route() {
   // Back/forward navigation should not leave a fullscreen work covering another view.
   if (viewer.open) viewer.close();
   const wasComparing = comparing;
-  comparing = location.hash === "#compare";
+  const requested = parsePairFragment(location.hash, groups);
+  comparing = location.hash === "#compare" || Boolean(requested);
+  if (requested) {
+    blind = false;
+    players.forEach((player, i) => Object.assign(player, requested[i]));
+  }
   $("gallery").hidden = $("wall").hidden = comparing;
   $("compare").hidden = !comparing;
   if (comparing) updatePair("both");
   else if (wasComparing) releasePair();
   updateCards();
-  const section = location.hash.slice(1);
-  if (["codex", "gemini", "compare", "gallery"].includes(section)) $(section).scrollIntoView();
+  const section = comparing ? "compare" : location.hash.slice(1);
+  if ([...families, "compare", "gallery"].includes(section)) $(section).scrollIntoView();
 }
 window.addEventListener("hashchange", route);
 for (const [id, target] of [["copy", "question"], ["copyOriginal", "original"]]) {
@@ -411,20 +445,20 @@ function translate() {
   document.title = t().title + " · TraceOne";
   for (const id of [
     "homeLabel", "here", "language", "title", "edition", "intro", "compareTitle",
-    "prev", "next", "restart", "save", "back", "replayText", "shuffleText",
+    "prev", "next", "restart", "compareEfforts", "share", "save", "back", "replayText", "shuffleText",
     "questionTitle", "copy", "close", "hint", "info",
   ]) $(id).textContent = t()[id];
   $("copyOriginal").textContent = t().copy;
   $("brand").href = $("home").href = language === "zh" ? "./" : "./?lang=en";
   motion();
   if (!catalog) return;
-  for (const id of ["codex", "gemini"]) {
+  for (const id of families) {
     const count = $(id).querySelectorAll(".open-work").length;
-    const total = $(id).querySelectorAll(".tile").length;
-    $(id + "Count").textContent = total;
+    const total = count + (id === "gemini" ? catalog.missing.length : 0);
+    $(id + "Count").textContent = count;
     $(id).querySelector("header span").textContent = t().count(count, total);
   }
-  document.querySelectorAll(".absent [data-message]").forEach(el => { el.textContent = t()[el.dataset.message]; });
+  $("missing").hidden = !catalog.missing.length;
   cards.forEach(renderCard);
   $("coverage").textContent = t().coverage(groups.length, groups.reduce((n, g) => n + g.works.length, 0));
   $("missing").textContent = catalog.missing.length ? t().missing + catalog.missing.join(" · ") : "";
@@ -439,13 +473,12 @@ $("language").onclick = () => {
 };
 translate();
 try {
-  catalog = await readAsset("pelican-wall.json");
+  catalog = await readAsset(wallAsset);
   groups = groupOriginals(catalog);
   for (const group of groups) {
-    const family = group.client === "Codex" ? "codex" : "gemini";
+    const family = group.client === "Codex" ? "codex" : group.id.startsWith("claude-") ? "claude" : "gemini";
     $(family).querySelector(".tiles").append(newCard(group));
   }
-  for (const name of catalog.missing) addMissing(name);
   player(0, groups[0]);
   player(1, groups.find(g => g.client === "Antigravity") ?? groups[1]);
   $("question").textContent = catalog.prompt;

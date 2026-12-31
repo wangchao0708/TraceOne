@@ -33,3 +33,23 @@ export function pickEffort(group, preferred, other) {
   const choices = group.works.filter(w => w !== other);
   return choices.find(w => w.effort === preferred) ?? choices[0];
 }
+
+// A public comparison contains only catalogue keys. Never put HTML or
+// the identity of a hidden pair in the URL.
+const routeKey = group => group.id.replace(/-low$/, "");
+export function pairFragment(players, blind) {
+  if (blind) return "#compare";
+  return "#compare/" + players.map(({group, work}) => routeKey(group) + "/" + work.effort).join("/");
+}
+
+export function parsePairFragment(hash, groups) {
+  const parts = hash.split("/");
+  if (parts[0] !== "#compare" || parts.length !== 5) return null;
+  const pair = [1, 3].map(i => {
+    const group = groups.find(g => routeKey(g) === parts[i]);
+    const work = group?.works.find(w => w.effort === parts[i+1]);
+    return work ? {group, work} : null;
+  });
+  if (pair.includes(null) || pair[0].work === pair[1].work) return null;
+  return pair;
+}

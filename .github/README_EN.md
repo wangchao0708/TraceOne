@@ -81,9 +81,9 @@ We thank [ModelTrace](https://github.com/xqy2006/ModelTrace) for its excellent, 
 <details>
 <summary><strong>Web guide and pelican gallery</strong></summary>
 
-**[Pelican comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)** groups animated SVGs by Codex and Gemini. Enlarge a work or use the arrows to change reasoning effort for the same model. [Compare two efforts](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#compare), try a blind pair or download the originals. This visual comparison is separate from the classifier and carries no intelligence score.
+**[Pelican comparison](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en)** groups the original animations by Codex, Gemini and Claude. Open a work and choose **Compare efforts** to place two settings of the same model side by side. [Compare two efforts](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#compare), try a blind pair or download the originals. This visual comparison is separate from the classifier and carries no intelligence score.
 
-Gallery coverage is 14/18 models with 58 original animations. Carbon is pending. Three older Gemini models were unavailable. [Prompt and provenance](../app/docs/pelicans.md)
+The gallery has **76 originals from 17 models**. There are 55 Codex animations, 15 Gemini animations including Carbon, and 6 Claude animations. Three older Gemini models were unavailable. [Prompt and provenance](../app/docs/pelicans.md)
 
 ## Use it online
 
