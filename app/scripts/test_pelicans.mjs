@@ -60,6 +60,11 @@ assert.deepEqual(gallery.missing, ["Gemini 4 Argon", "Gemini 3.8 Flash", "Gemini
 assert.deepEqual(readdirSync(new URL("../dist/pelicans/", import.meta.url)).sort(),
   models.map(g => g.id + ".json").sort(), "Keep the per-model bundles synchronized");
 const defaults = new Set(models.map(g => g.defaultWork.sha256));
+for (const group of groupOriginals(wall)) {
+  assert.equal(group.defaultWork.effort, "high", group.name);
+  assert.equal(typeof group.defaultWork.source, "string", group.name);
+  assert.deepEqual(group.works.filter(w => w.source).map(w => w.effort), ["high"], group.name);
+}
 function previewEntry({source, ...properties}) {
   return defaults.has(properties.sha256) ? {...properties, source} : properties;
 }
@@ -135,8 +140,8 @@ for (const item of originals) {
 assert.deepEqual(new Set(page.match(/'sha256-[A-Za-z0-9+/=]+'/g)), scripts);
 for (const group of models) {
   const list = group.works;
-  assert.equal(group.defaultWork.effort, group.client === "Codex" ? "high" : "low");
-  assert.equal(list[0].effort, "low"); // Blinded pairs use the common baseline.
+  assert.equal(group.defaultWork.effort, "high", group.name);
+  assert.equal(list[0].effort, "low"); // Effort order is independent of the default preview.
   const names = list.map(w => w.effort);
   const threeLevels = group.id.startsWith("claude-") || group.id === "gemini-4-carbon-low";
   const expected = group.client === "Codex" ? levels : levels.slice(0, threeLevels ? 3 : 4);

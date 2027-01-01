@@ -46,6 +46,9 @@ function revision(text, name) {
 const code = ["pelican-models.js", "pelican-preview.js", "pelican-wall.json"]
   .reduce(revision, read("pelican.js"));
 write("pelican.js", code);
+// The identification page imports the same model list for comparison links.
+write("app.js", revision(read("app.js"), "pelican-models.js"));
+write("index.html", revision(read("index.html"), "app.js"));
 const page = ["pelican.js", "pelican.css"].reduce(revision, read("pelican.html"));
 const policy = /script-src 'self' [^;]+; connect-src/;
 if (!policy.test(page)) throw Error("Missing gallery script policy");

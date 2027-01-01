@@ -6,7 +6,7 @@ import {
 } from "./traceone.js";
 import { identifyCurrentProfile, loadCurrentProfile } from "./current.js";
 import { PAIRS48_PROMPT } from "./pairs48-prompt.js";
-import { fingerprintPair } from "./pelican-models.js?v=9118d8f467d5";
+import { fingerprintPair } from "./pelican-models.js?v=473dfdc82269";
 import { PUBLIC_SAMPLES } from "./public-samples.js";
 import { ANTIGRAVITY_MODEL_NAMES, ANTIGRAVITY_SAMPLES } from "./antigravity.js";
 

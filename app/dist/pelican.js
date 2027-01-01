@@ -1,4 +1,4 @@
-import { EFFORTS, groupOriginals, stepEffort, pickEffort, pairFragment, parsePairFragment } from "./pelican-models.js?v=9118d8f467d5";
+import { EFFORTS, groupOriginals, stepEffort, pickEffort, pairFragment, parsePairFragment } from "./pelican-models.js?v=473dfdc82269";
 import { clockSource } from "./pelican-preview.js?v=e0399a1f43e6";
 
 const $ = id => document.getElementById(id);
@@ -11,7 +11,7 @@ const copy = {
     hidden: "隐藏型号", waiting: "揭晓后可下载原作", select: "选择模型", zoom: "放大查看",
     questionTitle: "生成原题", copy: "复制原题", done: "已复制", manual: "请手动复制", close: "关闭",
     hint: "留意脚蹼与踏板、车轮与路面是否同步。单份动画无法代表模型的整体能力。",
-    info: "同一道中文题，每个档位展示一份原始 HTML。推理强度是生成时请求的设置。盲看从两款不同模型各抽取一份 Low 原作，揭晓前隐藏型号与档位。",
+    info: "所有模型默认展示 High，可用左右箭头切换档位。推理强度是生成时请求的设置。盲看随机抽取两款不同模型的 High 原作，揭晓前隐藏型号与档位。",
     missing: "暂无原作的型号：", effort: "推理强度",
     lower: "上一个推理档位", higher: "下一个推理档位", show: "播放预览", hide: "暂停预览",
     retry: "加载失败，请重试", loading: "正在载入动画…",
@@ -27,7 +27,7 @@ const copy = {
     hidden: "Model hidden", waiting: "Reveal to download", select: "Select a model", zoom: "Enlarge",
     questionTitle: "Original prompt in Chinese", copy: "Copy prompt", done: "Copied", manual: "Select to copy", close: "Close",
     hint: "Watch the feet, pedals and wheels. A single animation cannot establish a model’s overall ability.",
-    info: "One Chinese prompt, one original HTML file per setting. Effort is the requested setting. Blind mode picks two different models at Low and hides their names and efforts until reveal.",
+    info: "All models start at High. Use the arrows to change the requested reasoning effort. Blind mode picks two different models at High and hides both names and efforts until reveal.",
     missing: "No original available for ", effort: "Reasoning effort",
     lower: "Previous effort", higher: "Next effort", show: "Play previews", hide: "Pause previews",
     retry: "Failed to load. Retry", loading: "Loading animation…",
@@ -53,7 +53,7 @@ async function readAsset(file) {
 }
 // A level change loads only the selected model's other originals.
 // Cache in-flight requests too, but let a transient failure be retried.
-const wallAsset = "pelican-wall.json?v=51ab1dba6a52";
+const wallAsset = "pelican-wall.json?v=3c6ccdc383fe";
 const originals = new Map();
 function sourceFor(work) {
   if (work.source) return work.source;
@@ -181,7 +181,7 @@ $("restart").onclick = renderViewer;
 $("compareEfforts").onclick = () => {
   if (comparing || !expanded) return;
   const {group, work} = expanded;
-  const other = pickEffort(group, work.effort === "low" ? "high" : "low", work);
+  const other = pickEffort(group, work === group.defaultWork ? "low" : group.defaultWork.effort, work);
   if (!other) return;
   blind = false;
   Object.assign(players[0], {group, work});
@@ -398,7 +398,7 @@ function shuffle() {
   const current = players.map(p => p.group);
   do { a = draw(); b = draw(); }
   while (a === b || (groups.length > 2 && current.includes(a) && current.includes(b)));
-  players.forEach((p, i) => { p.group = i ? b : a; p.work = blind ? p.group.works[0] : p.group.defaultWork; });
+  players.forEach((p, i) => { p.group = i ? b : a; p.work = p.group.defaultWork; });
   updatePair("both");
 }
 $("blind").onclick = () => { blind = !blind; if (blind) shuffle(); else updatePair(); };

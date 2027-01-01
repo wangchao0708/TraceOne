@@ -4,7 +4,7 @@ export const EFFORTS = { low: "Low", medium: "Medium", high: "High", xhigh: "XHi
 export function groupOriginals({items, variants = []}) {
   const groups = new Map();
   for (const item of items) {
-    if (item.effort !== "low" || groups.has(item.id)) throw Error("Invalid default original");
+    if (item.effort !== "low" || groups.has(item.id)) throw Error("Invalid base original");
     groups.set(item.id, {id: item.id, name: item.name, client: item.client, works: [item]});
   }
   for (const item of variants) {
@@ -17,7 +17,7 @@ export function groupOriginals({items, variants = []}) {
   const order = Object.keys(EFFORTS);
   for (const group of groups.values()) {
     group.works.sort((a, b) => order.indexOf(a.effort) - order.indexOf(b.effort));
-    group.defaultWork = pickEffort(group, group.client === "Codex" ? "high" : "low");
+    group.defaultWork = pickEffort(group, "high");
   }
   return [...groups.values()];
 }

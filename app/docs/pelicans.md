@@ -10,10 +10,12 @@
 
 同一道题生成了 76 份可展示的动画，覆盖 17 款模型。作品墙顶部直接展示原题，可一键复制。列表直接展示原作的 SVG 动画。滚动时和离开视野后暂停预览，停下后自动播放可见作品。开启系统的减少动态效果选项时，预览默认暂停。点开一幅作品，可以观察脚蹼有没有踩在踏板上、车轮和路面是否同步、翅膀和车架的遮挡关系是否合理。
 
-- Codex 的 11 款模型默认显示 High。用左右箭头在 Low、Medium、High、XHigh、Max 之间循环切换。每款每档各一份，合计 55 份。未调用 Ultra。
+作品墙、不同型号的双屏对照和盲看均默认展示 **High**。放大时沿用卡片当前档位，分享链接保留指定的档位。
+
+- Codex 的 11 款模型可用左右箭头在 Low、Medium、High、XHigh、Max 之间循环切换。每款每档各一份，合计 55 份。未调用 Ultra。
 - Gemini 共有 15 份。Helium、Neon 和 Hydrogen 各有 Low、Medium、High、XHigh 四档，Carbon 有 Low、Medium、High 三档。三款早期型号 Argon、3.8 Flash 和 3.5 Flash-Lite 在本次客户端列表中不可用。
-- Claude Opus 5.5 和 Sonnet 5.5 各有 Low、Medium、High 三档，共 6 份。Gemini 和 Claude 均通过 Antigravity 的单模型选项采集，默认展示 Low。
-- 打开原作，选择「对比档位」即可在双屏保留当前档位，另一侧默认选 Low 或 High。也可以切换成不同模型。「复制对照链接」保留两侧型号与档位，例如 [Opus 5.5 的 Low 和 High](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare/claude-opus-5-5/low/claude-opus-5-5/high)。「盲看一组」隐藏分享入口和地址栏中的型号，随机抽取两款不同模型的 Low 原作，揭晓时保持播放进度。「同时重播」会重新加载两份页面。
+- Claude Opus 5.5 和 Sonnet 5.5 各有 Low、Medium、High 三档，共 6 份。Gemini 和 Claude 均通过 Antigravity 的单模型选项采集。
+- 打开原作，选择「对比档位」即可在双屏保留当前档位，另一侧默认选 Low 或 High。也可以切换成不同模型。「复制对照链接」保留两侧型号与档位，例如 [Opus 5.5 的 Low 和 High](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#compare/claude-opus-5-5/low/claude-opus-5-5/high)。「盲看一组」隐藏分享入口和地址栏中的型号，随机抽取两款不同模型的 High 原作，揭晓时保持播放进度。「同时重播」会重新加载两份页面。
 
 ## 来源和限制
 
@@ -33,11 +35,13 @@ Fifteen of the 18 fingerprint labels have a direct Low / High comparison. The tw
 
 The gallery contains 76 originals from 17 models. Every work uses the Chinese prompt above, in a separate empty directory. Copy the prompt directly from the gallery banner. The gallery displays the original SVG animations. Previews pause during scrolling and off screen. When scrolling stops, visible previews resume. Reduced motion starts the gallery paused. The label records the requested reasoning effort. It does not establish how much reasoning actually occurred.
 
-The 11 Codex models start at High. Use the arrows to cycle through Low, Medium, High, XHigh and Max. There is one example per model per setting. Ultra was excluded. Antigravity starts at Low. Helium, Neon and Hydrogen span Low through XHigh. Carbon, Claude Opus 5.5 and Claude Sonnet 5.5 span Low through High. This gives 15 Gemini and 6 Claude originals. Argon, 3.8 Flash and 3.5 Flash-Lite were unavailable.
+All 17 models start at **High** on the wall and in comparisons between models. The viewer keeps the selected effort, and shared links preserve their specified settings.
+
+For the 11 Codex models, use the arrows to cycle through Low, Medium, High, XHigh and Max. There is one example per model per setting. Ultra was excluded. Helium, Neon and Hydrogen span Low through XHigh. Carbon, Claude Opus 5.5 and Claude Sonnet 5.5 span Low through High. This gives 15 Gemini and 6 Claude originals. Argon, 3.8 Flash and 3.5 Flash-Lite were unavailable.
 
 The three earlier Gemini works came from agy 1.6.4. The 18 new originals came from agy 1.6.7. Carbon Low succeeded on the first run this round after six previous CLI attempts and two desktop attempts. A client's internal retries count as part of the same attempt. GPT-6 Astra at Medium was retried because the first file referenced an external font. The first GPT-6.2 Astra run at Max timed out without a complete session record and was repeated.
 
-Open any work and select **Compare efforts** to see the current setting beside High or Low. **Copy link** saves the comparison, for example [Opus 5.5 at Low and High](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#compare/claude-opus-5-5/low/claude-opus-5-5/high). Blind mode removes model names from the address bar and draws two different models at Low, hiding both names and efforts until reveal. The examples preserve visual mistakes. Client instructions, tools and sampling can affect the result. One sample cannot measure general ability or establish degradation.
+Open any work and select **Compare efforts** to see the current setting beside High or Low. **Copy link** saves the comparison, for example [Opus 5.5 at Low and High](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html?lang=en#compare/claude-opus-5-5/low/claude-opus-5-5/high). Blind mode removes model names from the address bar and draws two different models at High, hiding both names and efforts until reveal. The examples preserve visual mistakes. Client instructions, tools and sampling can affect the result. One sample cannot measure general ability or establish degradation.
 
 The catalog stores Low originals in `items` and additional settings in `variants`. For Antigravity, the Low route ID identifies the model group. Read `effort` for the requested setting. Each record retains its original HTML, version, requested effort, attempt count and SHA-256 digest. The viewer scales a 1152 × 792 viewport. Only the sandboxed display copy receives a restrictive content policy. Downloads contain the original HTML. Review generated code before running it locally.
 
