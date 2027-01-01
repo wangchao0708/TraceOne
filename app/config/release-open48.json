@@ -1,0 +1,1463 @@
+{
+  "version": "R4.3",
+  "columns": [
+    "R3.1",
+    "R4.3"
+  ],
+  "independent": "C",
+  "protocolSHA256": "cea2ec31e0aebc4a45bd9b3cbe835754eb24362ebf1874d07ee6767f618977b3",
+  "captureSHA256": "447385eb5c088433affe3f18055e65e161e91f60b7a58c8dc2139326fe8a2976",
+  "refs": 767,
+  "C_criteria": {
+    "correct": true,
+    "total": true,
+    "Neon": true,
+    "Helium": true,
+    "controls": true
+  },
+  "panels": {
+    "C": {
+      "role": "independent",
+      "sources": {
+        "confirmation-open48.jsonl": "bdbcfb8ffb4490c84721ea74e01c67b438fb490ab1b552ef4bb06e2ef8061696"
+      },
+      "total": {
+        "attempts": 80,
+        "returned": 80,
+        "id": [
+          72,
+          74
+        ],
+        "wrong": [
+          5,
+          3
+        ],
+        "unknown": [
+          2,
+          2
+        ],
+        "idInvalid": [
+          1,
+          1
+        ],
+        "rejected": [
+          31,
+          64
+        ],
+        "fa": [
+          48,
+          15
+        ],
+        "outInvalid": [
+          1,
+          1
+        ]
+      },
+      "byModel": {
+        "Carbon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            16,
+            18
+          ],
+          "wrong": [
+            3,
+            2
+          ],
+          "unknown": [
+            1,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            10,
+            16
+          ],
+          "fa": [
+            10,
+            4
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Hydrogen": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            17,
+            16
+          ],
+          "wrong": [
+            1,
+            1
+          ],
+          "unknown": [
+            1,
+            2
+          ],
+          "idInvalid": [
+            1,
+            1
+          ],
+          "rejected": [
+            7,
+            15
+          ],
+          "fa": [
+            12,
+            4
+          ],
+          "outInvalid": [
+            1,
+            1
+          ]
+        },
+        "Neon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            19,
+            20
+          ],
+          "wrong": [
+            1,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            0,
+            16
+          ],
+          "fa": [
+            20,
+            4
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Helium": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            20,
+            20
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            14,
+            17
+          ],
+          "fa": [
+            6,
+            3
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        }
+      },
+      "byEffort": {
+        "low": {
+          "attempts": 34,
+          "returned": 34,
+          "id": [
+            33,
+            33
+          ],
+          "wrong": [
+            1,
+            1
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            11,
+            29
+          ],
+          "fa": [
+            23,
+            5
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "medium": {
+          "attempts": 17,
+          "returned": 17,
+          "id": [
+            14,
+            15
+          ],
+          "wrong": [
+            1,
+            1
+          ],
+          "unknown": [
+            1,
+            0
+          ],
+          "idInvalid": [
+            1,
+            1
+          ],
+          "rejected": [
+            7,
+            11
+          ],
+          "fa": [
+            9,
+            5
+          ],
+          "outInvalid": [
+            1,
+            1
+          ]
+        },
+        "high": {
+          "attempts": 17,
+          "returned": 17,
+          "id": [
+            15,
+            15
+          ],
+          "wrong": [
+            1,
+            0
+          ],
+          "unknown": [
+            1,
+            2
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            9,
+            15
+          ],
+          "fa": [
+            8,
+            2
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "xhigh": {
+          "attempts": 12,
+          "returned": 12,
+          "id": [
+            10,
+            11
+          ],
+          "wrong": [
+            2,
+            1
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            4,
+            9
+          ],
+          "fa": [
+            8,
+            3
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        }
+      },
+      "usage": {
+        "input_tokens": 13842.3,
+        "output_tokens": 2832.7,
+        "thinking_tokens": 2317.0,
+        "total_tokens": 16674.9,
+        "seconds": 22.1
+      },
+      "retainedStrict": {
+        "Carbon": {
+          "n": 60,
+          "full": [
+            56,
+            56
+          ],
+          "retained": [
+            52,
+            54
+          ]
+        },
+        "Hydrogen": {
+          "n": 60,
+          "full": [
+            55,
+            58
+          ],
+          "retained": [
+            51,
+            53
+          ]
+        },
+        "Neon": {
+          "n": 60,
+          "full": [
+            53,
+            54
+          ],
+          "retained": [
+            50,
+            47
+          ]
+        },
+        "Helium": {
+          "n": 60,
+          "full": [
+            52,
+            54
+          ],
+          "retained": [
+            52,
+            50
+          ]
+        },
+        "Argon": {
+          "n": 80,
+          "full": [
+            72,
+            74
+          ],
+          "retained": [
+            72,
+            72
+          ]
+        },
+        "3.8 Flash": {
+          "n": 80,
+          "full": [
+            72,
+            74
+          ],
+          "retained": [
+            71,
+            72
+          ]
+        },
+        "3.5 Flash-Lite": {
+          "n": 80,
+          "full": [
+            72,
+            74
+          ],
+          "retained": [
+            66,
+            73
+          ]
+        }
+      },
+      "paired": {
+        "idChanges": {
+          "wins": 3,
+          "losses": 1,
+          "twoSidedExactP": 0.625
+        },
+        "faChanges": {
+          "wins": 34,
+          "losses": 1,
+          "twoSidedExactP": 2.09548e-09
+        },
+        "idWilson95": [
+          [
+            0.81489,
+            0.94845
+          ],
+          [
+            0.84588,
+            0.96517
+          ]
+        ],
+        "faWilson95": [
+          [
+            0.49045,
+            0.70038
+          ],
+          [
+            0.11705,
+            0.28658
+          ]
+        ]
+      },
+      "secondary": {
+        "R4.0": {
+          "protocolSHA256": "2b7ecb84a0d33dcdd6a7fdcd6cceeae2830db543ff841555d6ff807d219b27c1",
+          "id": 73,
+          "fa": 19
+        },
+        "R4.2": {
+          "protocolSHA256": "58b65899c7d4f8cee67dea910210da8721f70e0a4696299f0f19fac016eb77a4",
+          "id": 72,
+          "fa": 15
+        }
+      },
+      "first": "2027-01-01T12:03:15.264927+00:00",
+      "last": "2027-01-01T12:19:08.061434+00:00",
+      "segments": [
+        {
+          "name": "C · 1–80",
+          "start": 0,
+          "stop": 80,
+          "subscriber": "S2"
+        }
+      ]
+    },
+    "replay": {
+      "role": "replay",
+      "sources": {
+        "confirmation-review48-r31.jsonl": "d9b06908a50e24cdbb2cc233a158d6a3936738eded0597216af0b5703de1c710"
+      },
+      "total": {
+        "attempts": 80,
+        "returned": 80,
+        "id": [
+          67,
+          70
+        ],
+        "wrong": [
+          9,
+          4
+        ],
+        "unknown": [
+          4,
+          6
+        ],
+        "idInvalid": [
+          0,
+          0
+        ],
+        "rejected": [
+          19,
+          63
+        ],
+        "fa": [
+          61,
+          17
+        ],
+        "outInvalid": [
+          0,
+          0
+        ]
+      },
+      "byModel": {
+        "Carbon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            16,
+            18
+          ],
+          "wrong": [
+            2,
+            1
+          ],
+          "unknown": [
+            2,
+            1
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            10,
+            15
+          ],
+          "fa": [
+            10,
+            5
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Hydrogen": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            16,
+            16
+          ],
+          "wrong": [
+            3,
+            1
+          ],
+          "unknown": [
+            1,
+            3
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            4,
+            18
+          ],
+          "fa": [
+            16,
+            2
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Neon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            19,
+            20
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            1,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            0,
+            16
+          ],
+          "fa": [
+            20,
+            4
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Helium": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            16,
+            16
+          ],
+          "wrong": [
+            4,
+            2
+          ],
+          "unknown": [
+            0,
+            2
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            5,
+            14
+          ],
+          "fa": [
+            15,
+            6
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "A": {
+      "role": "replay",
+      "sources": {
+        "replay-open48-a.jsonl": "b6c6af329d2040494998691a0f828946b115b58927b0d91ef1fee17ee777457e"
+      },
+      "total": {
+        "attempts": 80,
+        "returned": 80,
+        "id": [
+          70,
+          71
+        ],
+        "wrong": [
+          5,
+          2
+        ],
+        "unknown": [
+          5,
+          7
+        ],
+        "idInvalid": [
+          0,
+          0
+        ],
+        "rejected": [
+          27,
+          66
+        ],
+        "fa": [
+          53,
+          14
+        ],
+        "outInvalid": [
+          0,
+          0
+        ]
+      },
+      "byModel": {
+        "Carbon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            14,
+            17
+          ],
+          "wrong": [
+            3,
+            0
+          ],
+          "unknown": [
+            3,
+            3
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            11,
+            16
+          ],
+          "fa": [
+            9,
+            4
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Hydrogen": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            18,
+            16
+          ],
+          "wrong": [
+            1,
+            1
+          ],
+          "unknown": [
+            1,
+            3
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            4,
+            16
+          ],
+          "fa": [
+            16,
+            4
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Neon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            20,
+            20
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            1,
+            17
+          ],
+          "fa": [
+            19,
+            3
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Helium": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            18,
+            18
+          ],
+          "wrong": [
+            1,
+            1
+          ],
+          "unknown": [
+            1,
+            1
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            11,
+            17
+          ],
+          "fa": [
+            9,
+            3
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        }
+      },
+      "first": "2027-01-01T06:09:31.921540+00:00",
+      "last": "2027-01-01T11:19:29.294581+00:00",
+      "segments": [
+        {
+          "name": "A1 · 1–60",
+          "start": 0,
+          "stop": 60,
+          "subscriber": "S1",
+          "id": [
+            54,
+            55
+          ],
+          "fa": [
+            38,
+            10
+          ],
+          "rejected": [
+            22,
+            50
+          ]
+        },
+        {
+          "name": "A2 · 61–80",
+          "start": 60,
+          "stop": 80,
+          "subscriber": "S2",
+          "id": [
+            16,
+            16
+          ],
+          "fa": [
+            15,
+            4
+          ],
+          "rejected": [
+            5,
+            16
+          ]
+        }
+      ]
+    },
+    "B": {
+      "role": "replay",
+      "sources": {
+        "replay-open48-b.jsonl": "3bc8d0ba0416740dfa4a08d30eb9f933556ea86667e8a5e47951e8c2a8cba413"
+      },
+      "total": {
+        "attempts": 80,
+        "returned": 80,
+        "id": [
+          64,
+          71
+        ],
+        "wrong": [
+          10,
+          3
+        ],
+        "unknown": [
+          6,
+          6
+        ],
+        "idInvalid": [
+          0,
+          0
+        ],
+        "rejected": [
+          24,
+          67
+        ],
+        "fa": [
+          56,
+          13
+        ],
+        "outInvalid": [
+          0,
+          0
+        ]
+      },
+      "byModel": {
+        "Carbon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            14,
+            19
+          ],
+          "wrong": [
+            3,
+            1
+          ],
+          "unknown": [
+            3,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            9,
+            19
+          ],
+          "fa": [
+            11,
+            1
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Hydrogen": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            13,
+            14
+          ],
+          "wrong": [
+            6,
+            2
+          ],
+          "unknown": [
+            1,
+            4
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            6,
+            18
+          ],
+          "fa": [
+            14,
+            2
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Neon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            18,
+            18
+          ],
+          "wrong": [
+            1,
+            0
+          ],
+          "unknown": [
+            1,
+            2
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            0,
+            16
+          ],
+          "fa": [
+            20,
+            4
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Helium": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            19,
+            20
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            1,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            9,
+            14
+          ],
+          "fa": [
+            11,
+            6
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        }
+      },
+      "first": "2027-01-01T11:19:58.339138+00:00",
+      "last": "2027-01-01T11:37:41.606927+00:00",
+      "segments": [
+        {
+          "name": "B · 1–80",
+          "start": 0,
+          "stop": 80,
+          "subscriber": "S2"
+        }
+      ]
+    },
+    "archive": {
+      "role": "replay",
+      "sources": {
+        "confirmation-helium-v1.jsonl": "512cf54fba4b8ae769eea68fea8fff0f197740196ecb5f08fcfcc456f9a19f89",
+        "confirmation-pairs48-gemini-v1.jsonl": "237dc406b169b96fbef22ab4e377c3db71c1acdf259820254ffdd03e07bc435a"
+      },
+      "total": {
+        "attempts": 140,
+        "returned": 135,
+        "id": [
+          133,
+          133
+        ],
+        "wrong": [
+          2,
+          2
+        ],
+        "unknown": [
+          0,
+          0
+        ],
+        "idInvalid": [
+          0,
+          0
+        ],
+        "rejected": [
+          59,
+          98
+        ],
+        "fa": [
+          76,
+          37
+        ],
+        "outInvalid": [
+          0,
+          0
+        ]
+      },
+      "byModel": {
+        "Carbon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            20,
+            20
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            11,
+            17
+          ],
+          "fa": [
+            9,
+            3
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Hydrogen": {
+          "attempts": 20,
+          "returned": 19,
+          "id": [
+            19,
+            19
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            8,
+            17
+          ],
+          "fa": [
+            11,
+            2
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Neon": {
+          "attempts": 20,
+          "returned": 18,
+          "id": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            0,
+            11
+          ],
+          "fa": [
+            18,
+            7
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Helium": {
+          "attempts": 20,
+          "returned": 18,
+          "id": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            11,
+            16
+          ],
+          "fa": [
+            7,
+            2
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "Argon": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            18,
+            18
+          ],
+          "wrong": [
+            2,
+            2
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            0,
+            1
+          ],
+          "fa": [
+            20,
+            19
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "3.8 Flash": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            20,
+            20
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            9,
+            16
+          ],
+          "fa": [
+            11,
+            4
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        },
+        "3.5 Flash-Lite": {
+          "attempts": 20,
+          "returned": 20,
+          "id": [
+            20,
+            20
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "unknown": [
+            0,
+            0
+          ],
+          "idInvalid": [
+            0,
+            0
+          ],
+          "rejected": [
+            20,
+            20
+          ],
+          "fa": [
+            0,
+            0
+          ],
+          "outInvalid": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "names": {
+    "gemini-4-carbon-low": "Carbon",
+    "gemini-4-hydrogen-low": "Hydrogen",
+    "gemini-4-neon-low": "Neon",
+    "gemini-helium-low": "Helium",
+    "gemini-pro-orchestrator-argon": "Argon",
+    "gemini-3.8-flash-tiered": "3.8 Flash",
+    "gemini-3.5-flash-lite": "3.5 Flash-Lite"
+  },
+  "predictionsSHA256": "ccd8c35a8be128410df57eefa200cb8e36ab1316a0bd62da96d294e4ab77ea20",
+  "historical305": [
+    294,
+    294
+  ],
+  "controls": {
+    "GPT": {
+      "attempts": 165,
+      "returned": 165,
+      "auto": [
+        {
+          "labels": 165,
+          "invalid": 3,
+          "validRejections": 0,
+          "correctID": 161
+        },
+        {
+          "labels": 165,
+          "invalid": 3,
+          "validRejections": 0,
+          "correctID": 161
+        }
+      ],
+      "autoChanges": 0,
+      "manual": [
+        {
+          "labels": 0,
+          "invalid": 3,
+          "validRejections": 162,
+          "correctID": 0
+        },
+        {
+          "labels": 0,
+          "invalid": 3,
+          "validRejections": 162,
+          "correctID": 0
+        }
+      ],
+      "manualChanges": 0
+    },
+    "Claude": {
+      "attempts": 151,
+      "returned": 150,
+      "auto": [
+        {
+          "labels": 0,
+          "invalid": 16,
+          "validRejections": 134,
+          "correctID": 0
+        },
+        {
+          "labels": 0,
+          "invalid": 16,
+          "validRejections": 134,
+          "correctID": 0
+        }
+      ],
+      "autoChanges": 0,
+      "manual": [
+        {
+          "labels": 0,
+          "invalid": 16,
+          "validRejections": 134,
+          "correctID": 0
+        },
+        {
+          "labels": 0,
+          "invalid": 16,
+          "validRejections": 134,
+          "correctID": 0
+        }
+      ],
+      "manualChanges": 0
+    },
+    "constant": {
+      "attempts": 90,
+      "returned": 90,
+      "auto": [
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        },
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        }
+      ],
+      "autoChanges": 0,
+      "manual": [
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        },
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        }
+      ],
+      "manualChanges": 0
+    },
+    "uniform": {
+      "attempts": 90,
+      "returned": 90,
+      "auto": [
+        {
+          "labels": 4,
+          "invalid": 0,
+          "validRejections": 86,
+          "correctID": 0
+        },
+        {
+          "labels": 4,
+          "invalid": 0,
+          "validRejections": 86,
+          "correctID": 0
+        }
+      ],
+      "autoChanges": 0,
+      "manual": [
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        },
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        }
+      ],
+      "manualChanges": 0
+    },
+    "offset": {
+      "attempts": 90,
+      "returned": 90,
+      "auto": [
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        },
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        }
+      ],
+      "autoChanges": 0,
+      "manual": [
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        },
+        {
+          "labels": 0,
+          "invalid": 0,
+          "validRejections": 90,
+          "correctID": 0
+        }
+      ],
+      "manualChanges": 0
+    }
+  }
+}

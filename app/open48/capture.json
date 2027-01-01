@@ -1,0 +1,21 @@
+{
+  "first": "2027-01-01T12:03:15.264927+00:00",
+  "last": "2027-01-01T12:19:08.061434+00:00",
+  "attempts": 80,
+  "distinct_sessions": 80,
+  "valid": 80,
+  "complete": 79,
+  "distinct_grids": 80,
+  "digest": "bdbcfb8ffb4490c84721ea74e01c67b438fb490ab1b552ef4bb06e2ef8061696",
+  "failures": {},
+  "duplicateResponsesAcrossPanels": 0,
+  "segments": [
+    {
+      "name": "C · 1–80",
+      "start": 0,
+      "stop": 80,
+      "subscriber": "S2"
+    }
+  ],
+  "pauseNote": "80 次按冻结顺序使用本机已确认的同一订阅，来源与 A 后段及 B 批一致。"
+}

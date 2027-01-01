@@ -2,7 +2,7 @@
 
 [中文结果](../../.github/README.md) · [English results](../../.github/README_EN.md) · [试用 / Try it](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/)
 
-> [R3.1 多档位评测 / Current evaluation](review48.md) · 以下为 R1、R2 的历史实验。This page preserves the R1 and R2 protocols.
+> [R4.3 当前评测 / Current evaluation](open48.md) · 以下为 R1、R2 的历史实验。This page preserves the R1 and R2 protocols.
 
 ## 从回答到判定
 

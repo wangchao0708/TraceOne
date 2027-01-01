@@ -13,9 +13,9 @@
       name="description"
       content="TraceOne 默认自动识别平台。用一问 48 对在浏览器本地对比 18 款 GPT 与 Gemini 指纹，也可手动选择 Codex 或 Antigravity。"
     />
-    <title>TraceOne — 一次响应，识别模型行为指纹</title>
+    <title>TraceOne R4.3 — 一次响应，识别模型行为指纹</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=252238ac2c53" />
+    <link rel="stylesheet" href="./styles.css?v=f66732873d71" />
   </head>
   <body>
     <header class="site-nav" aria-label="主导航">
@@ -50,6 +50,7 @@
           <div class="intro-text">
             <h1 id="page-title">一次提问<br />看见模型的行为指纹</h1>
             <p class="intro-copy" id="introCopy">分析在你的浏览器中完成，不会上传回答。</p>
+            <a id="resultsJump" class="results-jump" href="#validation"><b>R4.3</b><span id="resultsLabel">Gemini 盲测结果</span></a>
           </div>
           <figure class="sample-figure" id="sampleFigure">
             <figcaption class="sample-navigation" id="sampleCaption">
@@ -234,9 +235,24 @@
           <article><h3 id="principle2Title">分层判断</h3><p id="principle2Copy">结合数字和品牌行为排序，支持证据不足时保留未知。</p></article>
           <article><h3 id="principle3Title">允许未知</h3><p id="principle3Copy">证据不足时返回 unknown，而不是强行指定模型。</p></article>
         </div>
-        <details class="notes">
+        <details class="notes" id="validation">
           <summary id="validationSummary">验证条件与参考资料</summary>
           <div class="route-notice" role="note">
+            <div id="geminiTest">
+              <p id="testIntro"></p>
+              <table>
+                <caption id="testCaption">C 批 · 四款型号各 20 次</caption>
+                <thead><tr><th scope="col">型号</th><th scope="col">认对</th><th scope="col">拒识</th><th scope="col">误接纳</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Carbon</th><td>18/20</td><td>16/20</td><td>4/20</td></tr>
+                  <tr><th scope="row">Hydrogen</th><td>16/20</td><td>15/20</td><td>4/20</td></tr>
+                  <tr><th scope="row">Neon</th><td>20/20</td><td>16/20</td><td>4/20</td></tr>
+                  <tr><th scope="row">Helium</th><td>20/20</td><td>17/20</td><td>3/20</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">合计</th><td>74/80</td><td>64/80</td><td>15/80</td></tr></tfoot>
+              </table>
+              <p id="testLimit"></p>
+            </div>
             <span id="routeNotice">一问 48 对，识别 11 款 GPT 和 7 款 Gemini。</span>
             <span id="modelSimilarityNote">OpenAI 说明 GPT-6.1 Sol 与 GPT-6 Astra 使用同类数据和训练方法及同一套 safeguards stack（安全防护体系）；这可能是行为指纹相近的背景因素，但不是混淆原因的证明。</span>
             <a id="modelSimilaritySource" href="https://deploymentsafety.openai.com/gpt-6-1-sol" target="_blank" rel="noopener noreferrer">官方说明</a>
@@ -255,6 +271,6 @@
 
     <footer><span>TraceOne</span><span id="footerCopy">Local-first behavioral evidence</span></footer>
     <noscript>TraceOne 需要 JavaScript 在浏览器中本地完成分析。</noscript>
-    <script type="module" src="./app.js?v=003ca602303d"></script>
+    <script type="module" src="./app.js?v=7d75e6e5a48c"></script>
   </body>
 </html>

@@ -4,7 +4,7 @@
 
 Select Antigravity at the upper left, send the 48-pair question to the Gemini route under test, and paste its complete answer. The browser uses Gemini-specific references, ranking and support thresholds. The sample carousel contains one recorded answer per Gemini route. “Degradation signal” compares the fingerprint with the route you select. A claim about capability loss requires a separate capability evaluation. [Exact prompt](../prompts/identity-pairs48-v1.txt) · [Web guide](site.en.md)
 
-> **Current version** · The [R3.1 evaluation](review48.md) uses seven Gemini profiles with multiple efforts for four active models. The results below document earlier Low and archival releases.
+> **Current version** · The [R4.3 evaluation](open48.md) uses seven Gemini profiles with multiple efforts for four active models. The results below document earlier Low and archival releases.
 
 ## Gemini Helium · Four-model blind test
 

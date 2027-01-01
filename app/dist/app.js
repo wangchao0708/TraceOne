@@ -10,7 +10,7 @@ import { fingerprintPair } from "./pelican-models.js?v=473dfdc82269";
 import { PUBLIC_SAMPLES } from "./public-samples.js";
 import { ANTIGRAVITY_MODEL_NAMES, ANTIGRAVITY_SAMPLES } from "./antigravity.js";
 
-import { identifyCodexOnline, identifyMixedOnline, identifyAntigravityOnline } from "./review48.js";
+import { identifyCodexOnline, identifyMixedOnline, identifyAntigravityOnline } from "./review48-open.js";
 
 const DISPLAY_MODELS = [...TARGET_MODELS, "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"];
 
@@ -68,10 +68,20 @@ const copy = {
     sampleCount: "48 个数字选择",
     loadSample: "载入样本",
     validationSummary: "验证条件与参考资料",
+    resultsLabel: "Gemini 盲测结果",
+    resultsSummary: "R4.3 · Gemini 独立盲测",
+    testCaption: "C 批 · 四款型号各 20 次",
+    testHeaders: ["型号", "认对", "拒识", "误接纳", "合计"],
+    testIntro: "完整参考库中认对 74/80。逐款移除对应型号并重训后，有效拒识 64/80，误接纳从 R3.1 的 48/80 降至 15/80。",
+    testLimit: "1 份 Hydrogen 回答有数字越界，保留在分母中，未计入认对或有效拒识。留出测试模拟未收录型号。18 款模型的 294/305 来自历史回放。",
+    marginLabel: "复核差值 / 通过线",
+    marginNote: "差值达到 0 才通过这项复核。差值不代表身份概率。",
+    open_unknown: "回答与已收录的 Gemini 样本差异较大，暂时无法确认型号。",
+    open_brand: "品牌选择偏离该型号的参考样本，暂时无法确认型号。",
     invalidPairsHint: "请确认使用的是本页 48 对问题，再粘贴完整的原始 JSON 数组进行分析。",
     unsupportedPairsHint: "请保留本次回答、使用入口和推理档位，连同上方的有效对数和支持分数一起复核。",
     htmlLang: "zh-CN",
-    documentTitle: "TraceOne — 一次响应，识别模型行为指纹",
+    documentTitle: "TraceOne R4.3 — 一次响应，识别模型行为指纹",
     languageButton: "EN",
     languageLabel: "切换到英文",
     methodNav: "方法",
@@ -182,17 +192,27 @@ const copy = {
     sampleCount: "48 number choices",
     loadSample: "Load sample",
     validationSummary: "Validation and sources",
+    resultsLabel: "Gemini test results",
+    resultsSummary: "R4.3 · Independent Gemini test",
+    testCaption: "Panel C · 20 calls per model",
+    testHeaders: ["Model", "Hits", "Rejects", "False accepts", "Total"],
+    testIntro: "TraceOne identified 74/80 with all models enrolled. Refitting without each tested model yielded 64 valid rejections in 80 attempts. False accepts fell from 48/80 on R3.1 to 15/80.",
+    testLimit: "One out-of-range Hydrogen reply stayed in the denominator and earned no credit for identification or rejection. Exclusion simulates an unlisted model. The 18-model result of 294/305 is historical replay.",
+    marginLabel: "Margin / cutoff",
+    marginNote: "A margin of zero or higher passes this check. It does not measure identity probability.",
+    open_unknown: "This reply differs from the registered Gemini samples. The model remains unknown.",
+    open_brand: "The brand choices are unusual for this candidate. Its identity remains uncertain.",
     invalidPairsHint: "Check that the question came from the 48-pair profile, then paste the complete original JSON array.",
     unsupportedPairsHint: "Keep the answer, client, reasoning level, usable pair count and support score for review.",
     htmlLang: "en",
-    documentTitle: "TraceOne — One-response behavioral model trace",
+    documentTitle: "TraceOne R4.3 — One-response behavioral model trace",
     languageButton: "中文",
     languageLabel: "Switch to Chinese",
     methodNav: "Method",
     brandStudy: "Brand task reference · Tapan Parikh",
     aboutNav: "About",
     pageTitle: "One question<br />See the model's behavioral trace",
-    introCopy: "Analysis stays in your browser; the response is never uploaded.",
+    introCopy: "Your browser analyzes the reply locally without uploading it.",
     routeNotice: "Codex · One prompt, 48 pairs. Historical Low replay across 11 GPT models, 161/165 (97.6%).",
     modelSimilarityNote: "OpenAI states that GPT-6.1 Sol and GPT-6 Astra share data and training types and the same safeguards stack; this is a possible background factor for similar fingerprints, not evidence that it caused the overlap.",
     modelSimilaritySource: "Official source",
@@ -296,7 +316,7 @@ const antigravityCopy = {
     routeNotice: "支持 7 款 Gemini。Helium、Neon、Hydrogen 和 Carbon 已加入多档位样本，另外 3 款仅有历史样本。",
     modelSimilarityNote: "Claude 只用于测试拒识，未加入识别库。Carbon 与 Argon 等近似型号仍可能混淆。单次指纹无法证明真实型号或能力下降。",
     modelSimilaritySource: "Gemini 数据与验证说明",
-    pairsRanking: "结合数字与品牌偏好，对七款已登记的 Gemini 模型排序，并检查支持分数。",
+    pairsRanking: "先比对数字和品牌选择，再检查候选型号与参考样本是否一致。",
     pairsEmpty: "粘贴 Antigravity 中的完整回答，查看 Gemini 指纹与格式检查结果。",
     expectedModelLabel: "你在 Antigravity 使用的模型",
     candidates: "Gemini 候选路由",
@@ -310,7 +330,7 @@ const antigravityCopy = {
     routeNotice: "Seven Gemini models. Helium, Neon, Hydrogen and Carbon have references at multiple effort levels. Three earlier models have historical data only.",
     modelSimilarityNote: "Claude is used only to test rejection. Similar routes such as Carbon and Argon can still overlap. One fingerprint cannot establish identity or a drop in capability.",
     modelSimilaritySource: "Gemini data and validation",
-    pairsRanking: "Rank the seven enrolled Gemini routes by their number and brand choices, then check the support score.",
+    pairsRanking: "Compare number and brand choices, then check the candidate against the reference samples.",
     pairsEmpty: "Paste the complete Antigravity response to see its Gemini fingerprint and format checks.",
     expectedModelLabel: "Model you use in Antigravity",
     candidates: "Gemini candidates",
@@ -457,7 +477,16 @@ function setLanguage(nextLanguage) {
   nextSample.setAttribute("aria-label", t.nextSample);
   renderSample();
   setText("sampleCount", t.sampleCount);
-  setText("validationSummary", t.validationSummary);
+  const showGemini = platform !== "codex";
+  document.querySelector("#resultsJump").hidden = !showGemini;
+  document.querySelector("#geminiTest").hidden = !showGemini;
+  setText("resultsLabel", t.resultsLabel);
+  setText("validationSummary", showGemini ? t.resultsSummary : t.validationSummary);
+  setText("testCaption", t.testCaption);
+  setText("testIntro", t.testIntro);
+  setText("testLimit", t.testLimit);
+  document.querySelectorAll("#geminiTest thead th, #geminiTest tfoot th")
+    .forEach((el, i) => { el.textContent = t.testHeaders[i]; });
   setText("routeNotice", t.routeNotice);
   setText("profileLabel", t.profile);
   profileSelect.options[0].textContent = t.pairsProfile;
@@ -466,7 +495,7 @@ function setLanguage(nextLanguage) {
   setText("modelSimilarityNote", t.modelSimilarityNote);
   setText("modelSimilaritySource", t.modelSimilaritySource);
   similaritySource.href = platform === "codex" ? codexSimilarityUrl
-    : "https://github.com/wangchao0708/TraceOne/blob/main/app/docs/review48.md";
+    : "https://github.com/wangchao0708/TraceOne/blob/main/app/docs/open48.md";
   setText("copyKicker", t.copyKicker);
   copyButton.textContent = t.copyButton;
   setText("expandPrompt", t.expandPrompt);
@@ -666,15 +695,31 @@ function galleryLink(model) {
     </svg></a>`;
 }
 
+function pairMetric(payload, t) {
+  if (Number.isFinite(payload.reviewMargin)) {
+    const gap = payload.reviewMargin;
+    const value = gap !== 0 && Math.abs(gap) < .0005
+      ? (gap < 0 ? "−0.000…" : "+0.000…") : formatNumber(gap, 3);
+    return [t.marginLabel, value + " / 0"];
+  }
+  if (payload.path === "carbon_argon" || payload.path === "open_brand") {
+    const brands = payload.path === "open_brand";
+    return language === "zh"
+      ? ["复核依据", brands ? "品牌偏离" : "数字与品牌"]
+      : ["Cross-check", brands ? "Brand mismatch" : "Pairs"];
+  }
+  const display = Number.isFinite(payload.support)
+    ? formatNumber(payload.support, 3) + " / " + formatNumber(payload.threshold, 3) : "—";
+  return [t.pairsSupport, display];
+}
+
 function renderPairsResult(result) {
   const t = currentCopy();
   const view = resultPresentation(result);
   const payload = result.pairs;
   const source = platform === "auto" && payload.platform ? platformNames[payload.platform] : "";
-  const hasContrast = payload.path === "carbon_argon";
-  const score = Number.isFinite(payload.support)
-    ? `${formatNumber(payload.support, 3)} / ${formatNumber(payload.threshold, 3)}` : "—";
-  const held = ["number_mismatch", "outside_archive", "weak_partial"].includes(payload.path);
+  const [metricName, metricValue] = pairMetric(payload, t);
+  const held = ["number_mismatch", "outside_archive", "weak_partial", "open_unknown", "open_brand"].includes(payload.path);
   const detail = result.status === "identified" ? (payload.valid ? "" : t.pairsPartial)
     : held ? t[payload.path] : payload.path === "invalid" ? t.pairsInvalid : t.pairsUnsupported;
   const hint = result.status === "unknown" && !held
@@ -688,12 +733,11 @@ function renderPairsResult(result) {
     ${view.comparison}
     <div class="metrics-grid">
       <div class="metric"><span>${t.pairsFormat}</span><strong>${payload.used} / 48</strong></div>
-      <div class="metric"><span>${hasContrast ? (language === "zh" ? "复核依据" : "Cross-check") : t.pairsSupport}</span>
-        <strong>${hasContrast ? (language === "zh" ? "数字与品牌" : "Pairs") : score}</strong></div>
+      <div class="metric"><span>${metricName}</span><strong>${metricValue}</strong></div>
     </div>
     ${payload.routes ? geminiRanking(payload, t) : ""}
     ${detail ? `<div class="error-detail">${detail}${hint ? `<p>${hint}</p>` : ""}</div>` : ""}
-    <p class="result-warning">${view.warning}</p>
+    <p class="result-warning">${Number.isFinite(payload.reviewMargin) ? t.marginNote + " " : ""}${view.warning}</p>
     <div class="result-actions">${galleryLink(result.label)}<button class="reset-button" id="resetButton" type="button">${t.reset}</button></div>
   </div>`;
   document.querySelector("#resetButton").addEventListener("click", resetExperience);
@@ -972,6 +1016,12 @@ function registerWebMCP() {
     },
   });
 }
+
+const validation = document.querySelector("#validation");
+document.querySelector("#resultsJump").addEventListener("click", () => {
+  validation.open = true;
+});
+if (location.hash === "#validation") validation.open = true;
 
 platformSelect.value = "auto";
 switchPlatform("auto");

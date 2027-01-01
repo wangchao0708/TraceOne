@@ -4,7 +4,7 @@
 
 > 创建一个 HTML，内容是 SVG 绘制一个鹈鹕骑自行车的 2D 动画，你不需要任何测试，不要有任何限制
 
-在识别器的 18 款型号中，有 15 款可从结果页直接跳转至 Low / High 作品对照。另两款 Claude 只用于画廊展示和识别器的域外测试。[识别和拒识的区别](review48.md)
+在识别器的 18 款型号中，有 15 款可从结果页直接跳转至 Low / High 作品对照。另两款 Claude 只用于画廊展示和识别器的域外测试。[识别和拒识的区别](open48.md)
 
 ## 看什么
 
@@ -31,7 +31,7 @@
 
 ## English
 
-Fifteen of the 18 fingerprint labels have a direct Low / High comparison. The two Claude models are gallery entries and out-of-scope controls for the [detector](review48.md).
+Fifteen of the 18 fingerprint labels have a direct Low / High comparison. The two Claude models are gallery entries and out-of-scope controls for the [detector](open48.md).
 
 The gallery contains 76 originals from 17 models. Every work uses the Chinese prompt above, in a separate empty directory. Copy the prompt directly from the gallery banner. The gallery displays the original SVG animations. Previews pause during scrolling and off screen. When scrolling stops, visible previews resume. Reduced motion starts the gallery paused. The label records the requested reasoning effort. It does not establish how much reasoning actually occurred.
 

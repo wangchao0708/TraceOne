@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 · [R4.3](open48.md)
+
+- Updated Gemini verification in Auto and Antigravity with the original one-prompt, 48-pair question. Codex scoring and the 315-number profiles remain available.
+- On independent panel C, correct identifications rose from 72 to 74 of 80. Strict model exclusions produced 64 valid rejections, 15 false accepts and one invalid response. The earlier panels are listed as replays for R4.3.
+- Added the offline entry point `scripts/identify_open.mjs` and a reproducible exclusion check. The earlier `identify_mixed.mjs` continues to reproduce R3.1.
+
 ## 2026-11-28 · 48-pair profile
 
 - Default website and offline Node classifier now use the frozen one-question, 48-pair prompt.

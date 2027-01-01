@@ -205,6 +205,24 @@ html:is([data-platform="antigravity"], [data-platform="auto"]) .comparison-card 
 .principles h3 { margin: 0 0 8px; font-size: 1.5rem; letter-spacing: -.025em; }
 .principles p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 1.0625rem; }
 .notes { max-width: 920px; margin: 26px auto 0; font-size: .9375rem; }
+.results-jump:not([hidden]) { display: inline-flex; align-items: center; gap: 9px; margin-top: 13px; color: var(--accent); font-weight: 600; font-size: .9375rem; text-decoration: none; }
+.results-jump:hover #resultsLabel { text-decoration: underline; text-underline-offset: 4px; }
+.results-jump > b { font: 700 .875rem var(--mono); letter-spacing: .02em; padding: 3px 7px; border-radius: 5px; background: var(--soft); }
+#geminiTest { border-bottom: 1px solid var(--line); margin-bottom: 14px; font-size: 1rem; }
+#geminiTest p { margin: 0 0 14px; }
+#geminiTest table { width: 100%; border-collapse: collapse; margin-bottom: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+#geminiTest caption { color: var(--ink); font-weight: 650; text-align: left; margin-bottom: 5px; }
+#geminiTest th, #geminiTest td { border-top: 1px solid var(--line); padding: 8px 4px; }
+#geminiTest tr > :first-child { text-align: left; }
+#geminiTest tbody { color: var(--ink); }
+#geminiTest tfoot { color: var(--accent); font-weight: 650; }
+#geminiTest #testLimit { font-size: .875rem; }
+@media (max-width: 520px) {
+  #geminiTest table { font-size: .875rem; line-height: 1.4; }
+  #geminiTest th, #geminiTest td { padding: 8px 2px; }
+  #geminiTest thead th { max-width: 4.25rem; }
+  .notes .route-notice { padding: 12px 10px; }
+}
 .notes summary { width: fit-content; margin: auto; color: var(--accent); }
 .route-notice { margin: 12px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--inset); color: var(--muted); font-size: .9375rem; line-height: 1.65; text-align: left; }
 .route-notice span { display: block; }

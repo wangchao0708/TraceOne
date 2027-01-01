@@ -6,7 +6,9 @@
 
 ## Current website
 
-Auto is selected on first load. It compares the 48-pair answer with platform-specific evidence for eleven GPT and seven Gemini models. Choose Codex or Antigravity explicitly to use one bank. The expected model is only used after scoring. [Auto mode and validation](review48.md)
+Open **R4.3 · Gemini test results** on the page to see panel C. The 80 new calls cover four Gemini models. The 18-model result is historical replay. R4.3 checks complete Gemini replies in Auto and Antigravity. A review margin of zero or higher passes that check. The number does not express a probability of model identity.
+
+Auto is selected on first load. It compares the 48-pair answer with platform-specific evidence for eleven GPT and seven Gemini models. Choose Codex or Antigravity explicitly to use one bank. The expected model is only used after scoring. [Auto mode and validation](open48.md)
 
 The public sample carousel has one answer per model. Browse with the arrows, load a sample and run the analysis. The two manual galleries retain their own answers when switching. Only Codex offers the earlier 315-number profiles. Helium, Neon and Hydrogen have Low through XHigh references. Carbon has Low through High references. The scorer only predicts a model name. Flash-Lite, Flash and Argon have archived evidence only.
 

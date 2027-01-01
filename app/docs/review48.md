@@ -1,5 +1,7 @@
 # TraceOne R3.1 · 一问 48 对 / Multi-effort Gemini evaluation
 
+> 历史版本 / Archive · [R4.3 当前识别与留出评测 / Current evaluation](open48.md)
+
 [试用](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/) · [冻结题面](../prompts/identity-pairs48-v1.txt) · [采样顺序、文件摘要和结果](../config/release-review48.json) · [96 次新验证](../data/public/confirmation-review48-r31.jsonl) · [R1 / R2](mixed48.md)
 
 **识别库有 11 款 GPT、7 款 Gemini。** 两款 Claude 只在[鹈鹕画廊](pelicans.md)展示作品。这里用它们验证识别器是否愿意回答「未知」。测到型号特征相近，无法证明提供方、底层权重、推理强度或能力变化。

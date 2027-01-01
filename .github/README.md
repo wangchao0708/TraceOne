@@ -8,18 +8,59 @@
 
 [English](README_EN.md) · [鹈鹕测智](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html) · [使用说明](../app/docs/site.md) · [源代码](../app) · [致谢](../app/docs/ACKNOWLEDGEMENTS.md)
 
-**只问一次，识别 18 款模型。** 用 48 对数字与品牌，在本地比对 11 款 GPT 和 7 款 Gemini。证据不足时返回「未知」。
+**R4.3 · 只问一次，识别 18 款模型。** 粘贴 [48 对数字与品牌](../app/prompts/identity-pairs48-v1.txt)，在浏览器里比对 11 款 GPT 和 7 款 Gemini。证据不足时返回「未知」。
 
-| 测试 | 自动识别 R2 → R3.1 |
-| --- | --- |
-| 新盲测 · Gemini 识别 | **51/80 → 67/80** |
-| 新盲测 · Claude 拒识 | **15/16 → 15/16** |
-| 历史回放 · 18 款 | 293/305 → **294/305** |
+| C 批 · Gemini 独立盲测 | R3.1 | R4.3 |
+| --- | ---: | ---: |
+| 认对型号 | 72/80 (90%) | **74/80 (92.5%)** |
+| 有效拒识 | 31/80 (38.75%) | **64/80 (80%)** |
+| 误接纳 | 48/80 (60%) | **15/80 (18.75%)** |
 
-Claude 只在[鹈鹕画廊](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#claude)展示，检测时用来验证拒识。单次指纹无法证明真实型号或能力下降。
+四款 Gemini 各 20 次。完整库看能否认对，移除对应型号并重训后看能否拒识。1 份数字越界，两项都未得分。**18 款的 294/305 是历史回放。**
 
 <details>
-<summary><strong>R3.1 新盲测 · 96 次请求，按型号和推理档位查看</strong></summary>
+<summary><strong>R4.3 新盲测 · 逐型号识别率和域外拒识</strong></summary>
+
+先[固定评分规则和请求顺序](../app/open48/protocol.json)，再用 Antigravity 的独立会话采集 [C 批 80 份回答](../app/data/public/confirmation-open48.jsonl)。各行从 R3.1 到 R4.3，百分比为 R4.3 的结果。识别和逐型号留出共用相同回答。
+
+| Gemini | 正确识别 ↑ | 有效拒识 ↑ | 误接纳 ↓ |
+| --- | ---: | ---: | ---: |
+| Carbon | 16/20 → 18/20 (90%) | 10/20 → 16/20 (80%) | 10/20 → 4/20 (20%) |
+| Hydrogen | 17/20 → 16/20 (80%) | 7/20 → 15/20 (75%) | 12/20 → 4/20 (20%) |
+| Neon | 19/20 → 20/20 (100%) | 0/20 → 16/20 (80%) | 20/20 → 4/20 (20%) |
+| Helium | 20/20 → 20/20 (100%) | 14/20 → 17/20 (85%) | 6/20 → 3/20 (15%) |
+| **合计** | 72/80 → 74/80 (92.5%) | 31/80 → 64/80 (80%) | 48/80 → 15/80 (18.75%) |
+
+Neon 和 Helium 均认对 20/20。Hydrogen 少认对 1 份。新版本共认对 74 份、错判 3 份、返回未知 2 份。另 1 份 Hydrogen Medium 第 35 项越界，保留分母，既未记作正确识别，也未记作有效拒识。
+
+同批 R4.0 认对 73/80、误接纳 19/80，R4.2 认对 72/80、误接纳 15/80。R4.3 与 R4.2 的误接纳持平，多认对 2 份。每款仅 20 次，结果无法保证对未来型号同样有效。
+
+[档位、Token 和留出代价](../app/docs/open48.md) · [逐条预测](../app/data/public/predictions-open48.jsonl) · [完整统计](../app/config/release-open48.json)
+
+</details>
+
+<details>
+<summary><strong>R4.3 历史回放 · 原 80 份、A 批、B 批与早期 Low</strong></summary>
+
+以下各批在确定 R4.3 前已看过结果，只作回放。回答没有用于拟合参数。各行均为 R3.1 → R4.3。
+
+| 回放 | 正确识别 | 有效拒识 | 误接纳 |
+| --- | ---: | ---: | ---: |
+| 原 80 份 | 67/80 → 70/80 | 19/80 → 63/80 | 61/80 → 17/80 |
+| A | 70/80 → 71/80 | 27/80 → 66/80 | 53/80 → 14/80 |
+| B | 64/80 → 71/80 | 24/80 → 67/80 | 56/80 → 13/80 |
+| 早期 Low | 133/140 → 133/140 | 59/135 → 98/135 | 76/135 → 37/135 |
+
+[A 批](../app/data/public/replay-open48-a.jsonl) 分两段采集。前 60 次认对 54 → 55、误接纳 38 → 10。更换订阅后的 20 次认对 16 → 16、误接纳 15 → 4。两段的型号和档位比例不同。[B 批](../app/data/public/replay-open48-b.jsonl) 当时用于独立验证 R4.2。没有把这些结果并入 C 批。
+
+早期 Low 有 140 次请求、135 份返回。留出 Argon 后，仍有 19/20 被误接纳。历史 Claude 对照中，150 份返回均未被认成库内型号，其中 134 份有效拒识、16 份格式无效。另有 1 次调用失败。Claude 只在[鹈鹕画廊](https://traceone-model-check.nutmeg-basil-6747.chatgpt.site/pelican.html#claude)展示，未加入识别库。
+
+</details>
+
+感谢 [xqy2006 的 ModelTrace](https://github.com/xqy2006/ModelTrace) 将数字偏好、特征实现和参考数据一起开源，为可复现的模型溯源奠定了扎实基础。指纹只能提供行为线索，无法证明真实型号或能力下降。
+
+<details>
+<summary><strong>历史版本 · R3.1 当时的 96 次盲测</strong></summary>
 
 **Gemini 识别由 51/80 提高到 67/80（63.75% → 83.75%）**，增加 20 个百分点。原来答对的 51 份全部保留，新增 16 份正确判断。新版另有 9 份错判、4 份未知。**两版都拒识了全部 15 份可评分的 Claude 回答**，计入 1 次协议失败后均为 15/16。
 
@@ -77,9 +118,9 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 
 ## 18 款模型逐项准确率 · 历史回放
 
-**R3.1 自动识别与选对平台的手动模式均为 294/305（96.39%）**，R2 为 293/305，[更早的手动版](https://github.com/wangchao0708/TraceOne/tree/be0c6909e9136ece5bb725741cf86e1fa28ef1d9)为 289/305。Carbon 多识别 1 份，Argon 纠正 1 份、另有 1 份由对变错。R3.1 共错判 6 份、调用失败 5 次。
+**R4.3 和 R3.1 均认对 294/305（96.39%）**，逐型号命中数也相同。GPT 的既有 165 次判定逐条不变。下表只统计历史原始口径下的完整库识别，包括 6 份错判和 5 次调用失败。[旧版手动对照](https://github.com/wangchao0708/TraceOne/tree/be0c6909e9136ece5bb725741cf86e1fa28ef1d9)
 
-| 请求型号 | 旧版手动 | 自动 R2 | 自动 R3.1 | R3.1 准确率 | 失败 |
+| 请求型号 | 旧版手动 | 自动 R2 | 自动 R4.3 | R4.3 准确率 | 失败 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-5.6 Luna | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
 | GPT-5.6 Terra | 15/15 | 15/15 | 15/15 | 100.0% | 0 |
@@ -101,9 +142,7 @@ R1 拒识 Claude **27/30**，其中 1 份格式无法解析。3 份 Opus 被误�
 | Gemini 4 Argon | 18/20 | 18/20 | 18/20 | 90.0% | 0 |
 | **合计** | **289/305** | **293/305** | **294/305** | **96.39%** | **5** |
 
-沿用 R2 的同一批历史记录，包含开发时检查过的样本。R3.1 保留了 165 次 GPT 的原判。另有 450 份私有 GPT 回放，R2 和 R3.1 同为 426/450，比更早的手动版少 1 份。
-
-**未收录的同系列型号仍容易误判。** 移除 Carbon 后用另外六款 Gemini 重新拟合，在 Helium 发布时的 20 份 Carbon 上，误接纳由 20/20 降至 9/20。Claude 的拒识结果无法代表所有未知型号。
+这批样本包含开发时检查过的回答。本轮只对四款 Gemini 开展了独立盲测。另有 450 份私有 GPT 回放，R2 和 R3.1 均为 426/450，仅作历史记录。
 
 特别感谢 [ModelTrace](https://github.com/xqy2006/ModelTrace) 将数字选择偏好发展为优秀且可复现的行为指纹方法，感谢 [TraceAGY](https://github.com/wangchao0708/Trace_AGY) 的 Gemini 评分器和数据，以及 [Tapan Parikh](https://arxiv.org/abs/2610.28272v1) 对品牌偏好的研究。[沿用范围和许可](../app/third_party/NOTICE.md) · [Gemini 归档](../app/docs/antigravity.md) · [Codex 归档](../app/docs/pairs48.md)
 
@@ -147,7 +186,7 @@ TraceOne 首先向 [ModelTrace](https://github.com/xqy2006/ModelTrace) 作者
 本项目在这一基础上做了以下扩展与压力测试。
 
 - ModelTrace 原版推荐三次提问。TraceOne 在一次回答里结合 48 对数字和品牌。
-- R3.1 先判断平台，再检查候选型号是否有足够证据。证据不足时返回未知。历史 315 数字配置和对应参考库仍可独立使用。
+- R4.3 保留原有平台判断，使用 767 份 Gemini 开发样本复核型号。证据不足时返回未知。历史 315 数字配置仍可独立使用。
 - 预期与预测型号的对比可以提示指纹变化。能力变化需要额外使用有标准答案的独立任务评测。
 
 TraceOne 复用并改造了 ModelTrace 的 marginal Hellinger、ordered-block 特征和
@@ -380,19 +419,22 @@ OOD。完整结果在 [data/open-world-development-v2.json](../app/data/open-wor
 
 ```sh
 # Auto
-node scripts/identify_mixed.mjs answer.json
+node scripts/identify_open.mjs answer.json
+node scripts/test_open48.mjs
 node scripts/test_review48.mjs
 node scripts/test_mixed48.mjs
 
 # Codex
-node scripts/identify_mixed.mjs --platform codex codex-answer.json
+node scripts/identify_open.mjs --platform codex codex-answer.json
 node scripts/test_astra63.mjs
 node scripts/test_pairs48.mjs
 
 # Antigravity
-node scripts/identify_mixed.mjs --platform antigravity gemini-answer.json
+node scripts/identify_open.mjs --platform antigravity gemini-answer.json
 node scripts/test_antigravity.mjs
 ```
+
+旧入口 `scripts/identify_mixed.mjs` 保留用于复现 R3.1。[从头重建留出库](../app/docs/open48.md#reproduce)。
 
 下面的 Python CLI 继续支持旧 315 数字配置，需要 Python 3.11 或更新版本。
 

@@ -35,3 +35,9 @@ The six-route archive uses the Gemini scorer, fitted model and archived public r
 The seven-route Gemini extension uses TraceAGY’s 358 normalized references and training functions at the commit above. TraceOne adds its own Helium and control responses, fits new parameters and adds a platform check using Codex development references. We thank the TraceAGY contributors for publishing the code, parameters and per-response evidence that made this extension reproducible. The new measurements belong to TraceOne.
 
 TraceOne R3.1 adds 81 Gemini development answers collected at multiple reasoning levels, adjusts the brand/number kernel weights, and introduces additional number checks and a Carbon/Argon contrast. The seven-model Gemini reference now has 502 examples. The new Antigravity CLI confirmation records and the paired rejection checks are TraceOne experiments. No Claude response is used to train the R3.1 detector. R3.1 preserves the previous support floors across all Gemini labels. See the [R3.1 evaluation](../docs/review48.md).
+
+[TraceOne R4.3](../docs/open48.md) retains that earlier branch and uses 265
+additional TraceOne development replies to fit the expanded 767-example
+branch and its verification layer. The base refit uses the same pinned
+TraceAGY trainer. The new thresholds, panel C and model-exclusion results
+are TraceOne work. Claude replies are controls only.

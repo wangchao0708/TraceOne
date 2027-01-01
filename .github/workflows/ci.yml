@@ -54,6 +54,7 @@ jobs:
       - run: node scripts/test_antigravity.mjs
       - run: node scripts/test_mixed48.mjs
       - run: node scripts/test_review48.mjs
+      - run: node scripts/test_open48.mjs
       - run: node scripts/test_pelicans.mjs
       - run: node scripts/test_site_assets.mjs
       - uses: actions/setup-python@v5

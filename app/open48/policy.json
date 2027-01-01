@@ -1,0 +1,92 @@
+{
+  "id": "TraceOne-open48-4.3",
+  "heads": {
+    "rank": {
+      "kernel": {
+        "brand": 1.0,
+        "sh10": 0.3,
+        "g3": 0.175,
+        "g6": 0.175,
+        "h10": 0.175,
+        "h20": 0.175,
+        "num": 0.075,
+        "pair": 0.075,
+        "range": 0.075,
+        "section": 0.075,
+        "diff": 0.3
+      },
+      "weight": 3.0,
+      "balance": 0,
+      "lambda": 0.5,
+      "rawQuantile": 0.1
+    },
+    "direct": {
+      "kernel": {
+        "brand": 1.0,
+        "pair": 1.0,
+        "range": 1.0,
+        "section": 1.0,
+        "num": 1.0
+      },
+      "weight": 1.0,
+      "balance": 0.5,
+      "lambda": 0.5
+    },
+    "broad": {
+      "kernel": {
+        "brand": 1.0,
+        "g3": 0.375,
+        "g6": 0.375,
+        "h10": 0.375,
+        "h20": 0.375
+      },
+      "weight": 3,
+      "balance": 0,
+      "lambda": 1,
+      "temperature": 3,
+      "quantile": 0.15,
+      "offset": 0.0
+    },
+    "early": {
+      "kernel": {
+        "brand": 1.0,
+        "num": 1.0,
+        "pair": 1.0,
+        "g6": 1.0
+      },
+      "weight": 1,
+      "balance": 1,
+      "lambda": 1.0,
+      "historical": true,
+      "temperature": 3,
+      "quantile": 0.1,
+      "offset": 0.02
+    }
+  },
+  "policy": {
+    "prior": 0.08,
+    "absolute": true,
+    "neighbor": {
+      "routes": [
+        "gemini-4-hydrogen-low",
+        "gemini-4-neon-low",
+        "gemini-helium-low"
+      ],
+      "temperature": 3,
+      "quantile": 0.1,
+      "ceiling": 0.25,
+      "buffer": 0.07,
+      "second": 0.02,
+      "allowance": 0.02,
+      "minimumBrand": -3.5
+    },
+    "adjustment": {
+      "center": 0.79,
+      "lower": -0.04,
+      "upper": 0.02,
+      "offset": 0.05,
+      "limit": 0.05,
+      "weight": 0.25
+    }
+  }
+}

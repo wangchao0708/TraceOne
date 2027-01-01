@@ -20,7 +20,7 @@ const mirroredAssets = [
   "codex_low_gpt62.json",
 ];
 const requiredAssets = [
-  ...mirroredAssets, "pairs48-gemini-v3.json", "codex-support-v1.json", "astra63-v1.json", "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json", "pairs48-gemini-v2.json",
+  ...mirroredAssets, "open48.json", "open48-prior.json", "pairs48-gemini-v3.json", "codex-support-v1.json", "astra63-v1.json", "pairs48-v1.json", "pairs48-v1-core.json", "pairs48-v1-expanded.json", "pairs48-gemini-v1.json", "pairs48-gemini-v2.json",
 ];
 const deployedAssets = fs.readdirSync(path.join(root, "dist/data")).filter((name) => name.endsWith(".json"));
 if (JSON.stringify(deployedAssets.sort()) !== JSON.stringify(requiredAssets.sort())) {
@@ -35,6 +35,19 @@ for (const asset of mirroredAssets) {
 const html = text("dist/index.html");
 const css = text("dist/styles.css");
 const app = text("dist/app.js");
+assert(app.includes('from "./review48-open.js"'), "The website must use the R4.3 scorer");
+assert(html.includes('id="geminiTest"') && app.includes("open_unknown") && app.includes("open_brand"));
+assert(app.includes("Number.isFinite(payload.reviewMargin)"), "Use the actual review margin");
+const panel = JSON.parse(text("config/release-open48.json")).panels.C;
+const comparison = html.match(/<div id="geminiTest">([\s\S]*?)<\/table>/)?.[1];
+const cells = [...comparison.matchAll(/<th scope="row">([^<]+)<\/th>(.*)<\/tr>/g)];
+assert.equal(cells.length, 5);
+for (const [,name,markup] of cells) {
+  const stats = name === "合计" ? panel.total : panel.byModel[name];
+  assert(stats && stats.attempts === stats.returned, name);
+  const expected = ["id", "rejected", "fa"].map(key => stats[key][1] + "/" + stats.attempts);
+  assert.deepEqual([...markup.matchAll(/<td>([^<]+)<\/td>/g)].map(row => row[1]), expected, name);
+}
 const platformOptions = html.match(/<select\b[^>]*\bid="platformSelect"[^>]*>([\s\S]*?)<\/select>/)?.[1];
 assert(platformOptions, "the platform selector must be available in the page header");
 assert.deepEqual(
